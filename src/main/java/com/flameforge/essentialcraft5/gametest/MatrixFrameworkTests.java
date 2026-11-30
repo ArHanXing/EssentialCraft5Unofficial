@@ -534,7 +534,7 @@ public final class MatrixFrameworkTests {
         files.put(EssentialCraft5.id("rank_10"), json("{" + echoes + "}"));
         files.put(EssentialCraft5.id("rank_3"), json("{\"forge:conditions\": [{\"type\": \"forge:item_exists\", \"item\": \"essentialcraft5:no_such_item\"}], "
                 + echoes + "}"));
-        files.put(ResourceLocation.fromNamespaceAndPath("zzpack", "rank_1"), json("{\"codex\": {\"total\": 6}, " + echoes + "}"));
+        files.put(new ResourceLocation("zzpack", "rank_1"), json("{\"codex\": {\"total\": 6}, " + echoes + "}"));
         List<String> warnings = new ArrayList<>();
         Map<Integer, MatrixRankData.Entry> table = MatrixRankData.load(files, warnings::add);
         helper.assertTrue(table.keySet().equals(java.util.Set.of(1)), "只剩一阶：" + table.keySet());
@@ -1012,13 +1012,13 @@ public final class MatrixFrameworkTests {
         CommandSourceStack source = source(helper);
         List<ServerPlayer> targets = List.of(player);
         helper.assertTrue(MatrixCommands.setRank(source, targets, 3) == 1 && MatrixCommands.getRank(source, targets) == 3, "设成三阶");
-        helper.assertTrue(MatrixCommands.addCodex(source, targets, ResourceLocation.withDefaultNamespace("zombie"), true) == 1
+        helper.assertTrue(MatrixCommands.addCodex(source, targets, new ResourceLocation("zombie"), true) == 1
                 && data.getMatrixCodex().contains(zombieId()) && data.getMatrixCodexHoanna().contains(zombieId()), "带 hoanna 两份都记");
-        helper.assertTrue(MatrixCommands.addCodex(source, targets, ResourceLocation.withDefaultNamespace("zombie"), false) == 0, "记过的不重复");
+        helper.assertTrue(MatrixCommands.addCodex(source, targets, new ResourceLocation("zombie"), false) == 0, "记过的不重复");
         helper.assertTrue(MatrixCommands.listCodex(source, targets) == 1, "list 返回总数");
         boolean threw = false;
         try {
-            MatrixCommands.addCodex(source, targets, ResourceLocation.withDefaultNamespace("no_such_mob"), false);
+            MatrixCommands.addCodex(source, targets, new ResourceLocation("no_such_mob"), false);
         } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
             threw = true;
         }

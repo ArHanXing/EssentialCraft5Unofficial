@@ -569,7 +569,7 @@ public final class VoidTests {
         int total = 0;
         for (JsonElement element : entries) {
             JsonObject entry = element.getAsJsonObject();
-            ResourceLocation id = ResourceLocation.parse(entry.get("name").getAsString());
+            ResourceLocation id = new ResourceLocation(entry.get("name").getAsString());
             helper.assertTrue(ForgeRegistries.ITEMS.containsKey(id), "表里的 " + id + " 应已注册（未知物品会让整张表加载失败）");
             total += entry.get("weight").getAsInt();
             int[] range = {1, 1};

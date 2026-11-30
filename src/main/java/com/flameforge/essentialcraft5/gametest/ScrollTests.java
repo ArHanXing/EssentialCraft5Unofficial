@@ -369,10 +369,10 @@ public final class ScrollTests {
             ECScrolls.Config.setTestOverrides(null);
         }
         helper.assertTrue(ScrollChestModifier.isChestTable(BuiltInLootTables.END_CITY_TREASURE)
-                        && ScrollChestModifier.isChestTable(ResourceLocation.fromNamespaceAndPath("somemod", "chests/tower"))
+                        && ScrollChestModifier.isChestTable(new ResourceLocation("somemod", "chests/tower"))
                         && !ScrollChestModifier.isChestTable(EssentialCraft5.id("chests/elder_mrucu"))
                         && !ScrollChestModifier.isChestTable(BuiltInLootTables.SPAWN_BONUS_CHEST)
-                        && !ScrollChestModifier.isChestTable(ResourceLocation.withDefaultNamespace("entities/zombie")),
+                        && !ScrollChestModifier.isChestTable(new ResourceLocation("entities/zombie")),
                 "只管别人的 chests/ 表，本模组的表、出生奖励箱、生物掉落不算");
         helper.succeed();
     }

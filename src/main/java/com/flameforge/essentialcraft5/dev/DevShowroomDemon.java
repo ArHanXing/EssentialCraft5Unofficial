@@ -88,7 +88,7 @@ public final class DevShowroomDemon {
 
     private static final DyeColor[] COLORS = DyeColor.values();
     private static final double FULL_ESPE = 10_000D;
-    private static final ResourceLocation VILLAGER = ResourceLocation.withDefaultNamespace("villager");
+    private static final ResourceLocation VILLAGER = new ResourceLocation("villager");
 
     /** 召唤出来的那只恶魔（只在服务端线程读写） */
     @Nullable

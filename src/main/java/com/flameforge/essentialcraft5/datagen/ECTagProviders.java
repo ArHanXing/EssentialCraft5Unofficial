@@ -88,14 +88,14 @@ public final class ECTagProviders {
                 continue;
             }
             for (Map.Entry<String, JsonElement> tagEntry : root.getAsJsonObject(section).entrySet()) {
-                TagKey<T> tag = TagKey.create(registry, ResourceLocation.parse(tagEntry.getKey()));
+                TagKey<T> tag = TagKey.create(registry, new ResourceLocation(tagEntry.getKey()));
                 TagsProvider.TagAppender<T> tagAppender = appender.apply(tag);
                 for (JsonElement member : tagEntry.getValue().getAsJsonArray()) {
                     String value = member.getAsString();
                     if (value.startsWith("#")) {
-                        tagAppender.addTag(TagKey.create(registry, ResourceLocation.parse(value.substring(1))));
+                        tagAppender.addTag(TagKey.create(registry, new ResourceLocation(value.substring(1))));
                     } else {
-                        ResourceLocation id = ResourceLocation.parse(value);
+                        ResourceLocation id = new ResourceLocation(value);
                         if (id.getNamespace().equals(EssentialCraft5.MODID) || id.getNamespace().equals("minecraft")) {
                             tagAppender.add(ResourceKey.create(registry, id));
                         } else {

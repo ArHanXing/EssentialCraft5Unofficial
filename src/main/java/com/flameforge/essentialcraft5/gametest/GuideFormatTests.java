@@ -206,15 +206,15 @@ public final class GuideFormatTests {
         List<String> warnings = new ArrayList<>();
         List<ResourceLocation> closed = items.visible(conditions(false, warnings)::test);
         List<ResourceLocation> open = items.visible(conditions(true, warnings)::test);
-        helper.assertTrue(closed.equals(List.of(ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "magic_plating"),
-                        ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "pale_plating"))),
+        helper.assertTrue(closed.equals(List.of(new ResourceLocation(EssentialCraft5.MODID, "magic_plating"),
+                        new ResourceLocation(EssentialCraft5.MODID, "pale_plating"))),
                 "门关着时应只有 magic_plating 和 !门 组里的 pale_plating，实际 " + closed);
-        helper.assertTrue(open.equals(List.of(ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "magic_plating"),
-                        ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "void_stone"),
-                        ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "void_glass"))),
+        helper.assertTrue(open.equals(List.of(new ResourceLocation(EssentialCraft5.MODID, "magic_plating"),
+                        new ResourceLocation(EssentialCraft5.MODID, "void_stone"),
+                        new ResourceLocation(EssentialCraft5.MODID, "void_glass"))),
                 "门开着时应是 magic_plating、void_stone、void_glass（if 写坏的组不成立、缺 if 的组跳过），实际 " + open);
         // 条件全当成立时拿到的就是解析出来的全部物品
-        helper.assertTrue(!items.visible(c -> true).contains(ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "void_fabric")),
+        helper.assertTrue(!items.visible(c -> true).contains(new ResourceLocation(EssentialCraft5.MODID, "void_fabric")),
                 "缺 if 的组应整组跳过");
 
         // 没有条件组时 visible 原样返回，不受条件求值影响

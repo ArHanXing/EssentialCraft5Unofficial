@@ -123,7 +123,7 @@ public final class MatrixShadeTests {
     private static final double FULL = 10000D;
     private static final double EPS = 1.0E-3D;
     private static final ECMatrixShade.Config.Values DEFAULTS = ECMatrixShade.Config.DEFAULTS;
-    private static final TagKey<DamageType> IS_MAGIC = TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "is_magic"));
+    private static final TagKey<DamageType> IS_MAGIC = TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("forge", "is_magic"));
 
     private MatrixShadeTests() {
     }

@@ -62,7 +62,7 @@ public final class SpellFx {
         if (!(texture instanceof TextureAtlas atlas)) {
             return null;
         }
-        return atlas.getSprite(ResourceLocation.withDefaultNamespace("generic_" + Math.max(0, Math.min(7, index))));
+        return atlas.getSprite(new ResourceLocation("generic_" + Math.max(0, Math.min(7, index))));
     }
 
     private static final class Spell extends TextureSheetParticle {

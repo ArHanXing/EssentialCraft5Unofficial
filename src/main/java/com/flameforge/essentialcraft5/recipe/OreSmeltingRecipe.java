@@ -341,14 +341,14 @@ public class OreSmeltingRecipe implements Recipe<Container> {
             if (output.isJsonPrimitive()) {
                 String text = output.getAsString();
                 if (text.startsWith("#")) {
-                    outputTag = TagKey.create(Registries.ITEM, ResourceLocation.parse(text.substring(1)));
+                    outputTag = TagKey.create(Registries.ITEM, new ResourceLocation(text.substring(1)));
                 } else {
-                    outputItem = itemStack(ResourceLocation.parse(text));
+                    outputItem = itemStack(new ResourceLocation(text));
                 }
             } else {
                 JsonObject object = GsonHelper.convertToJsonObject(output, "output");
                 if (object.has("tag")) {
-                    outputTag = TagKey.create(Registries.ITEM, ResourceLocation.parse(GsonHelper.getAsString(object, "tag")));
+                    outputTag = TagKey.create(Registries.ITEM, new ResourceLocation(GsonHelper.getAsString(object, "tag")));
                 } else {
                     outputItem = CraftingHelper.getItemStack(object, true).copyWithCount(1);
                 }
@@ -370,7 +370,7 @@ public class OreSmeltingRecipe implements Recipe<Container> {
             }
             if (element.isJsonPrimitive()) {
                 String text = element.getAsString();
-                return Ingredient.of(TagKey.create(Registries.ITEM, ResourceLocation.parse(text.startsWith("#") ? text.substring(1) : text)));
+                return Ingredient.of(TagKey.create(Registries.ITEM, new ResourceLocation(text.startsWith("#") ? text.substring(1) : text)));
             }
             return Ingredient.fromJson(element, false);
         }

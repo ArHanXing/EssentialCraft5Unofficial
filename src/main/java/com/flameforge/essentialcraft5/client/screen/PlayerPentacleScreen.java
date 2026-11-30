@@ -46,8 +46,8 @@ import java.util.List;
  */
 public class PlayerPentacleScreen extends AbstractContainerScreen<PlayerPentacleMenu> {
 
-    private static final ResourceLocation END_SKY = ResourceLocation.withDefaultNamespace("textures/environment/end_sky.png");
-    private static final ResourceLocation END_PORTAL = ResourceLocation.withDefaultNamespace("textures/entity/end_portal.png");
+    private static final ResourceLocation END_SKY = new ResourceLocation("textures/environment/end_sky.png");
+    private static final ResourceLocation END_PORTAL = new ResourceLocation("textures/entity/end_portal.png");
     private static final ResourceLocation RUNE = EssentialCraft5.id("textures/block/model/pentacle.png");
 
     /** 原作 initGui 的 15 个按钮位置（相对 k、l） */

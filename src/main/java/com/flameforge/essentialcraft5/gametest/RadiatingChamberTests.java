@@ -266,8 +266,8 @@ public final class RadiatingChamberTests {
     public static void radiatingChamberHopperRemembersLastRecipe(GameTestHelper helper) {
         RadiatingChamberBlockEntity be = place(helper, new BlockPos(2, 1, 2), 1F);
         IItemHandler handler = be.getCapability(ForgeCapabilities.ITEM_HANDLER).orElseThrow(IllegalStateException::new);
-        ResourceLocation magnetId = ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "radiating_chamber/mru_magnet");
-        ResourceLocation stoneId = ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "radiating_chamber/fortified_stone");
+        ResourceLocation magnetId = new ResourceLocation(EssentialCraft5.MODID, "radiating_chamber/mru_magnet");
+        ResourceLocation stoneId = new ResourceLocation(EssentialCraft5.MODID, "radiating_chamber/fortified_stone");
         Item magnet = ECTesla.MRU_MAGNET.get();
         Item fortifiedStone = ECMaterials.FORTIFIED_STONE.get().asItem();
 

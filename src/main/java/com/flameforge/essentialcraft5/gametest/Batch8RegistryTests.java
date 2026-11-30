@@ -174,7 +174,7 @@ public final class Batch8RegistryTests {
         helper.assertTrue(disc.is(ItemTags.MUSIC_DISCS), "全息唱片应在 minecraft:music_discs 里");
         helper.assertFalse(disc.is(ItemTags.CREEPER_DROP_MUSIC_DISCS), "全息唱片不该在 creeper_drop_music_discs 里（原作苦力怕不掉它）");
         EntityType<?> hologram = ForgeRegistries.ENTITY_TYPES.getValue(id("hologram"));
-        helper.assertTrue(hologram.is(TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "bosses"))),
+        helper.assertTrue(hologram.is(TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("forge", "bosses"))),
                 "全息投影应在 forge:bosses 里");
         helper.assertTrue(hologram.is(TagKey.create(Registries.ENTITY_TYPE, id("divider_immune"))), "全息投影应在 essentialcraft5:divider_immune 里");
         TagKey<Item> vision = TagKey.create(Registries.ITEM, id("mru_vision"));

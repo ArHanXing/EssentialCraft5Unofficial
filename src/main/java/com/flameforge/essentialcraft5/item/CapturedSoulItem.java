@@ -40,8 +40,8 @@ public class CapturedSoulItem extends Item implements CreativeVariants {
 
     /** 创造栏列出的三种（原作 DemonTrade.ALL_MOBS 的村民、末影人、风法师），没注册的跳过 */
     private static final List<ResourceLocation> CREATIVE_ENTITIES = List.of(
-            ResourceLocation.withDefaultNamespace("villager"),
-            ResourceLocation.withDefaultNamespace("enderman"),
+            new ResourceLocation("villager"),
+            new ResourceLocation("enderman"),
             EssentialCraft5.id("wind_mage"));
 
     public CapturedSoulItem(Properties properties) {

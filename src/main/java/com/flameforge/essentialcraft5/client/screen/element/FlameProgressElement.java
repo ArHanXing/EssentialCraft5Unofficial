@@ -15,7 +15,7 @@ import java.util.function.IntSupplier;
 public record FlameProgressElement(int x, int y, IntSupplier burnTime, IntSupplier maxBurnTime) implements ScreenElement {
 
     /** 1.20.1 的熔炉界面还是整张贴图（1.20.2 才拆成精灵） */
-    private static final ResourceLocation FURNACE = ResourceLocation.withDefaultNamespace("textures/gui/container/furnace.png");
+    private static final ResourceLocation FURNACE = new ResourceLocation("textures/gui/container/furnace.png");
 
     @Override
     public void render(GuiGraphics graphics, int left, int top) {

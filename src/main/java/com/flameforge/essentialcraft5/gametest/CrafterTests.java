@@ -63,8 +63,8 @@ public final class CrafterTests {
     private static final BlockPos MACHINE = new BlockPos(2, 1, 2);
     private static final BlockPos POWER = new BlockPos(3, 1, 2);
 
-    private static final ResourceLocation STICK = ResourceLocation.withDefaultNamespace("stick");
-    private static final ResourceLocation FURNACE = ResourceLocation.withDefaultNamespace("furnace");
+    private static final ResourceLocation STICK = new ResourceLocation("stick");
+    private static final ResourceLocation FURNACE = new ResourceLocation("furnace");
 
     /** 菜单槽号：样本 0~8、产物 9，背包 27 格从 10 起，快捷栏 k 是 37 + k */
     private static final int MENU_INVENTORY_START = CraftingFrameMenu.SLOT_RESULT + 1;
@@ -568,7 +568,7 @@ public final class CrafterTests {
             helper.assertTrue(corner ? samples[i].is(ItemTags.PLANKS) : samples[i].isEmpty(),
                     "工作台的样本应在左上 2×2，第 " + i + " 格实际 " + samples[i]);
         }
-        helper.assertTrue(ResourceLocation.withDefaultNamespace("crafting_table").equals(CraftingPattern.recipeId(frame)), "应记下工作台的配方");
+        helper.assertTrue(new ResourceLocation("crafting_table").equals(CraftingPattern.recipeId(frame)), "应记下工作台的配方");
         helper.assertTrue(menu.slots.get(CraftingFrameMenu.SLOT_RESULT).getItem().is(Items.CRAFTING_TABLE), "产物格应显示工作台");
         // 空手点产物格：清空整个样板
         menu.setCarried(ItemStack.EMPTY);
@@ -726,7 +726,7 @@ public final class CrafterTests {
      */
     @GameTest(template = EMPTY, batch = BATCH)
     public static void frameTooltipSpecialRecipe(GameTestHelper helper) {
-        ResourceLocation tippedArrow = ResourceLocation.withDefaultNamespace("tipped_arrow");
+        ResourceLocation tippedArrow = new ResourceLocation("tipped_arrow");
         requireRecipe(helper, tippedArrow);
         ItemStack potion = PotionUtils.setPotion(new ItemStack(Items.LINGERING_POTION), Potions.POISON);
         ItemStack[] samples = CraftingPattern.emptySamples();

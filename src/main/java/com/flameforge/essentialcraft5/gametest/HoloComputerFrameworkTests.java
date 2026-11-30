@@ -150,7 +150,7 @@ public final class HoloComputerFrameworkTests {
         helper.assertTrue(advancement.getDisplay() != null && advancement.getDisplay().getFrame() == FrameType.GOAL, "goal 框");
         helper.assertTrue(advancement.getCriteria().size() == 1, "只有一个条件");
         Criterion criterion = advancement.getCriteria().values().iterator().next();
-        helper.assertTrue(criterion.getTrigger() != null && ResourceLocation.withDefaultNamespace("impossible").equals(criterion.getTrigger().getCriterion()),
+        helper.assertTrue(criterion.getTrigger() != null && new ResourceLocation("impossible").equals(criterion.getTrigger().getCriterion()),
                 "条件是 minecraft:impossible（Boss 死时由代码发）");
         helper.succeed();
     }

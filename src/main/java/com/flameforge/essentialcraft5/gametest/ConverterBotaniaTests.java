@@ -76,7 +76,7 @@ public final class ConverterBotaniaTests {
     // ---------------- 工具 ----------------
 
     private static Block botania(String path) {
-        Block block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(ManaBridge.MODID, path));
+        Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(ManaBridge.MODID, path));
         if (block == null || block == Blocks.AIR) {
             throw new IllegalStateException("植物魔法里找不到方块 " + path);
         }
@@ -84,7 +84,7 @@ public final class ConverterBotaniaTests {
     }
 
     private static Item botaniaItem(String path) {
-        Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(ManaBridge.MODID, path));
+        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(ManaBridge.MODID, path));
         if (item == null) {
             throw new IllegalStateException("植物魔法里找不到物品 " + path);
         }

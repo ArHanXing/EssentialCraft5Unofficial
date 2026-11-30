@@ -160,7 +160,7 @@ public final class Batch10cRegistryTests {
     @GameTest(template = EMPTY)
     public static void batch10cTags(GameTestHelper helper) {
         EntityType<?> sentinel = ECInquisitorium.INQUISITORIUM_SENTINEL.get();
-        TagKey<EntityType<?>> bosses = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "bosses"));
+        TagKey<EntityType<?>> bosses = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("forge", "bosses"));
         helper.assertTrue(sentinel.is(bosses), "审判庭哨兵应在 forge:bosses 里");
         helper.assertTrue(sentinel.is(ECHoloWeapons.DIVIDER_IMMUNE), "审判庭哨兵应在 divider_immune 里");
         helper.assertTrue(BuiltInRegistries.ENTITY_TYPE.getTag(ECCombatModules.ANCHOR_IMMUNE).isPresent(), "anchor_immune 没加载");

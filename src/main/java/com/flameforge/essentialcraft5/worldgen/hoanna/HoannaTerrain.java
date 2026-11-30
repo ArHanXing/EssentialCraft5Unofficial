@@ -63,7 +63,7 @@ public final class HoannaTerrain {
         if (!EssentialCraft5.MODID.equals(copy.getNamespace()) || !copy.getPath().startsWith(COPY_PREFIX)) {
             return null;
         }
-        return ResourceLocation.withDefaultNamespace(copy.getPath().substring(COPY_PREFIX.length()));
+        return new ResourceLocation(copy.getPath().substring(COPY_PREFIX.length()));
     }
 
     public static <T> ResourceKey<T> copyKey(ResourceKey<T> vanilla) {

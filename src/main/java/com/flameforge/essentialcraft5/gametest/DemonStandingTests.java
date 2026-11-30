@@ -67,7 +67,7 @@ public final class DemonStandingTests {
     private static final String EMPTY = "empty";
     private static final Vec3 PLAYER_AT = new Vec3(4.5D, 2D, 5.5D);
     private static final Vec3 DEMON_AT = new Vec3(5.5D, 2D, 5.5D);
-    private static final ResourceLocation VILLAGER = ResourceLocation.withDefaultNamespace("villager");
+    private static final ResourceLocation VILLAGER = new ResourceLocation("villager");
 
     private DemonStandingTests() {
     }

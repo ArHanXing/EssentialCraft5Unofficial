@@ -387,7 +387,7 @@ public final class DecorationsTests {
         control.setItem(0, pickA);
         control.setItem(4, pickB);
         Optional<CraftingRecipe> repair = recipes.getRecipeFor(RecipeType.CRAFTING, control, level);
-        helper.assertTrue(repair.isPresent() && repair.get().getId().equals(ResourceLocation.withDefaultNamespace("repair_item")),
+        helper.assertTrue(repair.isPresent() && repair.get().getId().equals(new ResourceLocation("repair_item")),
                 "对照：两把铁镐应匹配原版修理配方，实际 " + repair.map(r -> r.getId().toString()).orElse("没有"));
         helper.succeed();
     }

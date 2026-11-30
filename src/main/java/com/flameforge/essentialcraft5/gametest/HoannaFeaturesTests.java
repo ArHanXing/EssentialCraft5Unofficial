@@ -188,7 +188,7 @@ public final class HoannaFeaturesTests {
         checkHotspot(placed.get(ECHoannaFeatures.SCORCHED_GROUND), 4, "scorched_ground", problems);
         Biome sea = biomes.getOrThrow(ECHoanna.HOANNA_SEA);
         for (String vanilla : List.of("seagrass_normal", "kelp_cold")) {
-            PlacedFeature feature = placed.get(ResourceLocation.withDefaultNamespace(vanilla));
+            PlacedFeature feature = placed.get(new ResourceLocation(vanilla));
             if (feature == null || !sea.getGenerationSettings().hasFeature(feature)) {
                 problems.add("海纳尔之海应有原版 " + vanilla);
             }

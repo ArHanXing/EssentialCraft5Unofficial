@@ -33,7 +33,7 @@ public class ECItemModelProvider extends ItemModelProvider {
     }
 
     public ResourceLocation tex(String texture) {
-        return texture.contains(":") ? ResourceLocation.parse(texture) : modLoc(texture);
+        return texture.contains(":") ? new ResourceLocation(texture) : modLoc(texture);
     }
 
     public ItemModelBuilder generated(Item item, String texture) {

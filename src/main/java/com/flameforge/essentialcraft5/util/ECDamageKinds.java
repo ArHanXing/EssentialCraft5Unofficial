@@ -61,7 +61,7 @@ public final class ECDamageKinds {
      * 数据包里不存在时 {@link DamageSource#is(TagKey)} 只会返回 false。
      */
     public static final TagKey<DamageType> FORGE_IS_MAGIC =
-            TagKey.create(Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "is_magic"));
+            TagKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("forge", "is_magic"));
 
     private ECDamageKinds() {
     }

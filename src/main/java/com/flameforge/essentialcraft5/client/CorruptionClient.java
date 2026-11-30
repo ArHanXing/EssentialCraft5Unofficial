@@ -108,7 +108,7 @@ public final class CorruptionClient {
     }
 
     private static ResourceLocation shader(String name) {
-        return ResourceLocation.withDefaultNamespace("shaders/post/" + name + ".json");
+        return new ResourceLocation("shaders/post/" + name + ".json");
     }
 
     // ---------------------------------------------------------------- 每 tick

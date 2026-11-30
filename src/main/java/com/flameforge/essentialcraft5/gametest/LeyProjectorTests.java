@@ -87,8 +87,8 @@ public final class LeyProjectorTests {
     private static final String EMPTY = "empty";
     private static final String EMPTY_LARGE = "empty_large";
     private static final BlockPos CENTER = new BlockPos(2, 1, 2);
-    private static final ResourceLocation OVERWORLD = ResourceLocation.withDefaultNamespace("overworld");
-    private static final ResourceLocation NETHER = ResourceLocation.withDefaultNamespace("the_nether");
+    private static final ResourceLocation OVERWORLD = new ResourceLocation("overworld");
+    private static final ResourceLocation NETHER = new ResourceLocation("the_nether");
 
     private LeyProjectorTests() {
     }
@@ -163,7 +163,7 @@ public final class LeyProjectorTests {
     /** 读一张表的 JSON（战利品表 id → data/<ns>/loot_tables/<path>.json） */
     private static JsonObject readTable(GameTestHelper helper, ResourceLocation id) {
         MinecraftServer server = helper.getLevel().getServer();
-        ResourceLocation file = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "loot_tables/" + id.getPath() + ".json");
+        ResourceLocation file = new ResourceLocation(id.getNamespace(), "loot_tables/" + id.getPath() + ".json");
         Optional<Resource> resource = server.getResourceManager().getResource(file);
         helper.assertTrue(resource.isPresent(), "找不到投影表文件 " + file);
         try (Reader reader = resource.get().openAsReader()) {
@@ -505,7 +505,7 @@ public final class LeyProjectorTests {
     /** 表 id 的拼法：先维度 id、再维度类型，都是 {@code ley_projector/<ores|rock>/<ns>/<path>} */
     @GameTest(template = EMPTY)
     public static void leyTableIdLayout(GameTestHelper helper) {
-        ResourceLocation id = LeyProjectorBlockEntity.tableId(LeyProjectorBlockEntity.ORES_DIR, ResourceLocation.fromNamespaceAndPath("mymod", "mining_world"));
+        ResourceLocation id = LeyProjectorBlockEntity.tableId(LeyProjectorBlockEntity.ORES_DIR, new ResourceLocation("mymod", "mining_world"));
         helper.assertTrue(id.equals(EssentialCraft5.id("ley_projector/ores/mymod/mining_world")), "表 id 拼错了：" + id);
         ServerLevel level = helper.getLevel();
         helper.assertTrue(level.dimension() == Level.OVERWORLD && level.dimensionTypeId().location().equals(OVERWORLD),

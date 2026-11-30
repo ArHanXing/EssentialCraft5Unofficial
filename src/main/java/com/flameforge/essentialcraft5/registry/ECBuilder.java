@@ -85,7 +85,7 @@ public final class ECBuilder {
             ECRecipes.serializer("builder_module_install", () -> new SimpleCraftingRecipeSerializer<>(BuilderModuleRecipe::new));
 
     /** 物品属性：魔杖档位（1 ~ 3）。5 个模式物品共用，值 ≥ 3 时换三阶外观（模型 item/magical_builder_ascended） */
-    public static final ResourceLocation TIER_PREDICATE = ResourceLocation.fromNamespaceAndPath("essentialcraft5", "builder_tier");
+    public static final ResourceLocation TIER_PREDICATE = new ResourceLocation("essentialcraft5", "builder_tier");
 
     private ECBuilder() {
     }

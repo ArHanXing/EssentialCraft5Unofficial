@@ -553,7 +553,7 @@ public final class VoidArmorTests {
                         && ECDamageKinds.Config.DEFAULT_MAGIC_EXCEPTIONS.equals(List.of("goety:summon", "goety:sword", "goety:loot_explode",
                         "goety:loot_explode_owned", "goety:dismissed")),
                 "默认的魔法命名空间 / 例外表不对");
-        helper.assertTrue(ECDamageKinds.isMagicById(ResourceLocation.fromNamespaceAndPath("goety", "direct_shock")),
+        helper.assertTrue(ECDamageKinds.isMagicById(new ResourceLocation("goety", "direct_shock")),
                 "服务端配置里的默认值：goety:direct_shock 算魔法");
         Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, new BlockPos(3, 1, 3));
         DamageSource demon = ECDamageTypes.demon(zombie);
@@ -561,13 +561,13 @@ public final class VoidArmorTests {
         ItemStack[] stacks = wear(victim, 5000, 5000, 5000, 5000);
         ECDamageKinds.Config.setTestOverrides(ECDamageKinds.Config.DEFAULT_MAGIC_NAMESPACES, ECDamageKinds.Config.DEFAULT_MAGIC_EXCEPTIONS);
         try {
-            helper.assertTrue(ECDamageKinds.isMagicById(ResourceLocation.fromNamespaceAndPath("goety", "direct_shock"))
-                    && ECDamageKinds.isMagicById(ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "fire_magic"))
-                    && ECDamageKinds.isMagicById(ResourceLocation.fromNamespaceAndPath("ars_nouveau", "spell")), "法术模组命名空间里的算魔法");
-            helper.assertFalse(ECDamageKinds.isMagicById(ResourceLocation.fromNamespaceAndPath("goety", "sword"))
-                    || ECDamageKinds.isMagicById(ResourceLocation.fromNamespaceAndPath("goety", "summon"))
-                    || ECDamageKinds.isMagicById(ResourceLocation.fromNamespaceAndPath("goety", "loot_explode")), "例外表里的不算魔法");
-            helper.assertFalse(ECDamageKinds.isMagicById(ResourceLocation.withDefaultNamespace("mob_attack"))
+            helper.assertTrue(ECDamageKinds.isMagicById(new ResourceLocation("goety", "direct_shock"))
+                    && ECDamageKinds.isMagicById(new ResourceLocation("irons_spellbooks", "fire_magic"))
+                    && ECDamageKinds.isMagicById(new ResourceLocation("ars_nouveau", "spell")), "法术模组命名空间里的算魔法");
+            helper.assertFalse(ECDamageKinds.isMagicById(new ResourceLocation("goety", "sword"))
+                    || ECDamageKinds.isMagicById(new ResourceLocation("goety", "summon"))
+                    || ECDamageKinds.isMagicById(new ResourceLocation("goety", "loot_explode")), "例外表里的不算魔法");
+            helper.assertFalse(ECDamageKinds.isMagicById(new ResourceLocation("mob_attack"))
                     || ECDamageKinds.isMagicById(EssentialCraft5.id("demon")), "别的命名空间不受影响");
             helper.assertTrue(ECDamageKinds.isPhysical(demon) && ECDamageKinds.isPhysical(victim.damageSources().mobAttack(zombie)), "默认表下 demon、怪物近战都算物理");
 

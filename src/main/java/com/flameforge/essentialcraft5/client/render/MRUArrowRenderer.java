@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
  */
 public class MRUArrowRenderer extends ArrowRenderer<MRUArrowEntity> {
 
-    private static final ResourceLocation TEXTURE = ResourceLocation.withDefaultNamespace("textures/entity/projectiles/arrow.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("textures/entity/projectiles/arrow.png");
 
     public MRUArrowRenderer(EntityRendererProvider.Context context) {
         super(context);

@@ -752,7 +752,7 @@ public final class InquisitoriumTests {
         ItemStack hoanna = InquisitoriumCoordinatesItem.create(new InquisitoriumCoordinatesItem.Target(ECHoanna.ID, origin.getX(), origin.getZ()));
         helper.assertFalse(InquisitoriumCoordinatesItem.checkArrival(player, hoanna), "人不在海纳尔不算到了");
         ItemStack nether = InquisitoriumCoordinatesItem.create(new InquisitoriumCoordinatesItem.Target(
-                ResourceLocation.withDefaultNamespace("the_nether"), origin.getX(), origin.getZ()));
+                new ResourceLocation("the_nether"), origin.getX(), origin.getZ()));
         ECHoanna.setTestHoannaOverride(level);
         try {
             helper.assertFalse(InquisitoriumCoordinatesItem.checkArrival(player, nether), "坐标写的是下界，在海纳尔里不算");

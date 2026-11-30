@@ -264,7 +264,7 @@ public class CultivatorRecipe implements Recipe<Container> {
      */
     public static CultivatorRecipe generic(CropBlock crop, Item input, int ticks, int mruPerPlant, int maxPlants, int maxItemsPerPlant) {
         ResourceLocation key = ForgeRegistries.ITEMS.getKey(input);
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID,
+        ResourceLocation id = new ResourceLocation(EssentialCraft5.MODID,
                 "cultivator_generic/" + (key == null ? "unknown" : key.getNamespace() + "/" + key.getPath()));
         return new CultivatorRecipe(id, Kind.CROP, Ingredient.of(input), Math.max(1, ticks), Math.max(0, mruPerPlant),
                 Math.max(1, maxPlants), true, true, List.of(), crop, Math.max(1, maxItemsPerPlant));
@@ -495,7 +495,7 @@ public class CultivatorRecipe implements Recipe<Container> {
             List<Output> outputs = new ArrayList<>();
             for (JsonElement element : array) {
                 JsonObject object = GsonHelper.convertToJsonObject(element, "outputs[]");
-                ResourceLocation itemId = ResourceLocation.parse(GsonHelper.getAsString(object, "item"));
+                ResourceLocation itemId = new ResourceLocation(GsonHelper.getAsString(object, "item"));
                 if (!ForgeRegistries.ITEMS.containsKey(itemId)) {
                     throw new JsonParseException("没有物品 " + itemId);
                 }

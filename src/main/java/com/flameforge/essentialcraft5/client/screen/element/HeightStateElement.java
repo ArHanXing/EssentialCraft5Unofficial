@@ -19,18 +19,18 @@ import java.util.Random;
  */
 public record HeightStateElement(int x, int y, int blockY) implements ScreenElement {
 
-    private static final ResourceLocation GRASS = ResourceLocation.withDefaultNamespace("block/grass_block_top");
-    private static final ResourceLocation DIRT = ResourceLocation.withDefaultNamespace("block/dirt");
-    private static final ResourceLocation STONE = ResourceLocation.withDefaultNamespace("block/stone");
-    private static final ResourceLocation BEDROCK = ResourceLocation.withDefaultNamespace("block/bedrock");
-    private static final ResourceLocation GRAVEL = ResourceLocation.withDefaultNamespace("block/gravel");
-    private static final ResourceLocation DIAMOND = ResourceLocation.withDefaultNamespace("block/diamond_block");
-    private static final ResourceLocation COAL = ResourceLocation.withDefaultNamespace("block/coal_block");
+    private static final ResourceLocation GRASS = new ResourceLocation("block/grass_block_top");
+    private static final ResourceLocation DIRT = new ResourceLocation("block/dirt");
+    private static final ResourceLocation STONE = new ResourceLocation("block/stone");
+    private static final ResourceLocation BEDROCK = new ResourceLocation("block/bedrock");
+    private static final ResourceLocation GRAVEL = new ResourceLocation("block/gravel");
+    private static final ResourceLocation DIAMOND = new ResourceLocation("block/diamond_block");
+    private static final ResourceLocation COAL = new ResourceLocation("block/coal_block");
     /** 原作 STAINED_HARDENED_CLAY meta 8（淡灰色） */
-    private static final ResourceLocation CLAY = ResourceLocation.withDefaultNamespace("block/light_gray_terracotta");
-    private static final ResourceLocation GOLD = ResourceLocation.withDefaultNamespace("block/gold_block");
-    private static final ResourceLocation LAVA = ResourceLocation.withDefaultNamespace("block/lava_still");
-    private static final ResourceLocation EMERALD = ResourceLocation.withDefaultNamespace("block/emerald_block");
+    private static final ResourceLocation CLAY = new ResourceLocation("block/light_gray_terracotta");
+    private static final ResourceLocation GOLD = new ResourceLocation("block/gold_block");
+    private static final ResourceLocation LAVA = new ResourceLocation("block/lava_still");
+    private static final ResourceLocation EMERALD = new ResourceLocation("block/emerald_block");
 
     @Override
     public void render(GuiGraphics graphics, int left, int top) {

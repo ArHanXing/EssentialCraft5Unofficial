@@ -220,7 +220,7 @@ public final class DevShowroomModules {
     /** 手里拿着审判庭坐标（维度写成主世界、在东北方约 300 格）：开 HUD 拍动作栏上的方位行 */
     private static void buildHeadingScene(BlockPos base) {
         Consumer<ServerPlayer> give = p -> hold(p, InquisitoriumCoordinatesItem.create(
-                new InquisitoriumCoordinatesItem.Target(ResourceLocation.withDefaultNamespace("overworld"), base.getX() + 212, base.getZ() - 212)));
+                new InquisitoriumCoordinatesItem.Target(new ResourceLocation("overworld"), base.getX() + 212, base.getZ() - 212)));
         scene("c10_coordinates_heading", give, at(base, 0.5, 1.62, 2.5), at(base, 0.5, 1.4, -6), 45, mc -> {
             mc.options.hideGui = false;
             mc.getToasts().clear();

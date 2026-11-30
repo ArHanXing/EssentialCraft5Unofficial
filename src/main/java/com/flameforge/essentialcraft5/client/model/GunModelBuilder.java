@@ -25,7 +25,7 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 public final class GunModelBuilder extends CustomLoaderBuilder<ItemModelBuilder> {
 
     /** Forge 自带的手持物品父模型（和 item/handheld 同样的变换，但不以 builtin/generated 为根） */
-    public static final ResourceLocation DEFAULT_TOOL = ResourceLocation.fromNamespaceAndPath("forge", "item/default-tool");
+    public static final ResourceLocation DEFAULT_TOOL = new ResourceLocation("forge", "item/default-tool");
 
     private final GunType type;
 

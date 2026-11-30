@@ -221,7 +221,7 @@ final class GuideIntro {
     // ==================== 银河字母（附魔台那套字形，静态预分配） ====================
 
     /** 附魔台上那串字用的字体（原版 EnchantmentNames 的 ALT_FONT）；加粗：银河字母笔画只有 1 像素，在书名那一行显得太细 */
-    private static final Style ALT = Style.EMPTY.withFont(ResourceLocation.withDefaultNamespace("alt")).withBold(true);
+    private static final Style ALT = Style.EMPTY.withFont(new ResourceLocation("alt")).withBold(true);
     private static final FormattedCharSequence[] GALACTIC = new FormattedCharSequence[26];
 
     static {

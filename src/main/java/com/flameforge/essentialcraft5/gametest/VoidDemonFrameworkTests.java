@@ -241,7 +241,7 @@ public final class VoidDemonFrameworkTests {
     public static void voidDemonCapturedSoul(GameTestHelper helper) {
         ItemStack villager = CapturedSoulItem.of(EntityType.VILLAGER, 3);
         helper.assertTrue(villager.is(ECDemonic.CAPTURED_SOUL.get()) && villager.getCount() == 3, "of 应造出 3 个被俘灵魂");
-        helper.assertTrue(ResourceLocation.withDefaultNamespace("villager").equals(CapturedSoulItem.entityId(villager)), "entity 应是村民");
+        helper.assertTrue(new ResourceLocation("villager").equals(CapturedSoulItem.entityId(villager)), "entity 应是村民");
         helper.assertTrue(CapturedSoulItem.matches(villager, EntityType.VILLAGER) && !CapturedSoulItem.matches(villager, EntityType.ENDERMAN),
                 "村民的灵魂只认村民");
         ItemStack renamed = villager.copy();

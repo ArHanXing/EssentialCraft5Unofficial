@@ -70,7 +70,7 @@ public final class AttunementFamily {
 
     /** 家族 id 对应的物品标签 {@code <命名空间>:attunement/<路径>}（本模组的就是 {@code ECTags.attunementFamily(路径)}） */
     public static TagKey<Item> tagFor(ResourceLocation id) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "attunement/" + id.getPath()));
+        return TagKey.create(Registries.ITEM, new ResourceLocation(id.getNamespace(), "attunement/" + id.getPath()));
     }
 
     /**

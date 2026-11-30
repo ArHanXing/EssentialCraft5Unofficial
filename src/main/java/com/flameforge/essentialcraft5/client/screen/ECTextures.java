@@ -19,7 +19,7 @@ import org.joml.Matrix4f;
 public final class ECTextures {
 
     /** 原作 GuiCommon 的背景就是原版发射器界面，槽位框也从它上面取 */
-    public static final ResourceLocation GENERIC_BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/container/dispenser.png");
+    public static final ResourceLocation GENERIC_BACKGROUND = new ResourceLocation("textures/gui/container/dispenser.png");
     public static final ResourceLocation SLOT_COMMON = EssentialCraft5.id("textures/gui/slot_common.png");
     public static final ResourceLocation MRU_STORAGE = EssentialCraft5.id("textures/gui/mrustorage.png");
     public static final ResourceLocation MOON_PHASES = EssentialCraft5.id("textures/gui/gui_moon_phases.png");

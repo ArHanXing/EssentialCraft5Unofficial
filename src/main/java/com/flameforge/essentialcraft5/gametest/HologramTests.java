@@ -1404,7 +1404,7 @@ public final class HologramTests {
 
     private static Item itemOf(JsonElement pool) {
         String name = pool.getAsJsonObject().getAsJsonArray("entries").get(0).getAsJsonObject().get("name").getAsString();
-        return ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(name));
+        return ForgeRegistries.ITEMS.getValue(new ResourceLocation(name));
     }
 
     private static double chanceOf(JsonElement pool) {

@@ -130,7 +130,7 @@ public final class Batch7RegistryTests {
     @GameTest(template = EMPTY)
     public static void batch7Tags(GameTestHelper helper) {
         TagKey<EntityType<?>> soulCapturable = TagKey.create(Registries.ENTITY_TYPE, id("soul_capturable"));
-        for (ResourceLocation entity : List.of(ResourceLocation.withDefaultNamespace("villager"), ResourceLocation.withDefaultNamespace("enderman"),
+        for (ResourceLocation entity : List.of(new ResourceLocation("villager"), new ResourceLocation("enderman"),
                 id("wind_mage"))) {
             EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(entity);
             helper.assertTrue(type != null && type.is(soulCapturable), "soul_capturable 里应有 " + entity);

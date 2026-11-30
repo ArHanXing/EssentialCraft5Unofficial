@@ -111,7 +111,7 @@ public final class DemonTests {
     private static final double EPS = 1.0E-6D;
     /** 原作 53 条删 8 条（removed_redesign §3.6），第十三批加炼狱小鬼灵魂 ×2 一条（batch13.md §5.2） */
     private static final int DEFAULT_POOL_SIZE = 47;
-    private static final ResourceLocation WOOL_TABLE = ResourceLocation.withDefaultNamespace("entities/sheep/white");
+    private static final ResourceLocation WOOL_TABLE = new ResourceLocation("entities/sheep/white");
 
     private DemonTests() {
     }
@@ -484,13 +484,13 @@ public final class DemonTests {
         DemonEntity original = ECDemon.DEMON.get().create(level);
         DemonEntity copy = ECDemon.DEMON.get().create(level);
         helper.assertTrue(original != null && copy != null, "应能建出恶魔");
-        original.setWant(DemonWant.soul(ResourceLocation.withDefaultNamespace("villager"), 5));
+        original.setWant(DemonWant.soul(new ResourceLocation("villager"), 5));
         original.setSummoner(summoner);
         original.setPentacle(pentacle);
         copy.load(original.saveWithoutId(new CompoundTag()));
         DemonWant want = copy.want();
         helper.assertTrue(want != null && want.isSoul() && want.count() == 5
-                && ResourceLocation.withDefaultNamespace("villager").equals(want.soul()), "灵魂需求读档后应不变");
+                && new ResourceLocation("villager").equals(want.soul()), "灵魂需求读档后应不变");
         helper.assertTrue(summoner.equals(copy.summoner()) && pentacle.equals(copy.pentacle()), "召唤者、五芒星位置读档后应不变");
 
         Item pistol = ForgeRegistries.ITEMS.getValue(EssentialCraft5.id("pistol"));
@@ -926,15 +926,15 @@ public final class DemonTests {
         }
         for (String removed : new String[]{"bedrock", "end_portal_frame", "command_block", "chain_command_block", "repeating_command_block",
                 "dragon_egg"}) {
-            helper.assertFalse(ids.contains(ResourceLocation.withDefaultNamespace(removed)), "删掉的 " + removed + " 不应在池里");
+            helper.assertFalse(ids.contains(new ResourceLocation(removed)), "删掉的 " + removed + " 不应在池里");
         }
         helper.assertTrue(ids.stream().noneMatch(id -> id.getPath().contains("obelisk") || id.getPath().contains("everlasting")),
                 "黑暗方尖碑、「永恒的夏日」唱片不应在池里");
         helper.assertTrue(count(pool, EssentialCraft5.id("magical_teleporter")) == 2, "魔力传送器 ×2");
         helper.assertTrue(count(pool, EssentialCraft5.id("ultra_heat_generator")) == 1, "终极热力产能器 ×1");
         helper.assertTrue(count(pool, EssentialCraft5.id("void_crystal_pillar")) == 3, "虚空水晶柱 ×3");
-        Set<ResourceLocation> expectedSouls = Set.of(ResourceLocation.withDefaultNamespace("villager"),
-                ResourceLocation.withDefaultNamespace("enderman"), EssentialCraft5.id("wind_mage"), EssentialCraft5.id("nether_imp"),
+        Set<ResourceLocation> expectedSouls = Set.of(new ResourceLocation("villager"),
+                new ResourceLocation("enderman"), EssentialCraft5.id("wind_mage"), EssentialCraft5.id("nether_imp"),
                 EssentialCraft5.id("hoanna_scavenger"));
         helper.assertTrue(souls.equals(expectedSouls), "5 条灵魂应是村民、末影人、风法师、炼狱小鬼、遗民拾荒者，实际 " + souls);
         helper.assertTrue(pool.stream().anyMatch(e -> e.isSoul() && EssentialCraft5.id("nether_imp").equals(e.soul()) && e.min() == 2 && e.max() == 2),
@@ -1172,7 +1172,7 @@ public final class DemonTests {
         }
         helper.assertTrue(DemonWant.item(pistol, 1, true).matches(gun), "枪（any_damage）不看耐久和组装");
 
-        DemonWant villagerSoul = DemonWant.soul(ResourceLocation.withDefaultNamespace("villager"), 3);
+        DemonWant villagerSoul = DemonWant.soul(new ResourceLocation("villager"), 3);
         ItemStack enderman = CapturedSoulItem.of(EntityType.ENDERMAN, 3);
         ItemStack villager = CapturedSoulItem.of(EntityType.VILLAGER, 1);
         villager.setHoverName(Component.literal("Soul"));

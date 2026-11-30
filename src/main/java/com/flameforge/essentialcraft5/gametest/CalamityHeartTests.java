@@ -369,7 +369,7 @@ public final class CalamityHeartTests {
         helper.assertTrue(ECCalamityHeart.CALAMITY_HEART.get().getCategory() == MobCategory.MONSTER, "首领是 MONSTER");
         helper.assertTrue(ECCalamityHeart.CALAMITY_PILLAR.get().getCategory() == MobCategory.MISC
                 && ECCalamityHeart.CALAMITY_RUBBLE.get().getCategory() == MobCategory.MISC, "灾柱、落石是 MISC");
-        TagKey<EntityType<?>> bosses = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("forge", "bosses"));
+        TagKey<EntityType<?>> bosses = TagKey.create(Registries.ENTITY_TYPE, new ResourceLocation("forge", "bosses"));
         helper.assertTrue(ECCalamityHeart.CALAMITY_HEART.get().is(bosses), "在 forge:bosses 里");
         helper.assertTrue(new ItemStack(ECCalamityHeart.CALAMITY_BEACON.get()).getMaxStackSize() == 1, "信标一组 1");
         helper.assertTrue(BuiltInRegistries.LOOT_CONDITION_TYPE.get(CalamityMainCondition.ID) == CalamityMainCondition.TYPE, "主灾条件登记了");

@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
 
@@ -27,11 +28,12 @@ public final class EssentialCraft5 {
     public static final String MODID = "essentialcraft5";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public EssentialCraft5(FMLJavaModLoadingContext context) {
-        IEventBus modBus = context.getModEventBus();
+    // 网易平台的 Forge 47.3.0 只认无参构造，也没有 47.4 那样把加载上下文传进来
+    public EssentialCraft5() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ECRegistries.register(modBus);
-        ECConfig.register(context);
+        ECConfig.register(ModLoadingContext.get());
         modBus.addListener(ECCapabilities::register);
         modBus.addListener(this::commonSetup);
     }
@@ -41,6 +43,6 @@ public final class EssentialCraft5 {
     }
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+        return new ResourceLocation(MODID, path);
     }
 }

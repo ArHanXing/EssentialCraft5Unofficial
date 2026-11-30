@@ -42,7 +42,7 @@ public class ECBlockStateProvider extends BlockStateProvider {
 
     /** 贴图引用：不带命名空间的算本模组（"block/x"），带的原样（"minecraft:block/stone"） */
     public ResourceLocation tex(String texture) {
-        return texture.contains(":") ? ResourceLocation.parse(texture) : modLoc(texture);
+        return texture.contains(":") ? new ResourceLocation(texture) : modLoc(texture);
     }
 
     public void cubeAll(Block block, String texture) {

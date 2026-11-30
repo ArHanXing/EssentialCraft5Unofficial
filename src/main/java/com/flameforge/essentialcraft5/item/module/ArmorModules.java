@@ -40,7 +40,7 @@ public final class ArmorModules {
     private static final String KEY_ID = "id";
     private static final String KEY_ON = "on";
     /** NBT 里的 id 解析不了时用的名字（照样列出来、能拆，拆了什么都不给） */
-    public static final ResourceLocation UNKNOWN_ID = ResourceLocation.fromNamespaceAndPath("essentialcraft5", "unknown_module");
+    public static final ResourceLocation UNKNOWN_ID = new ResourceLocation("essentialcraft5", "unknown_module");
 
     private static final Map<ResourceLocation, ModuleType> TYPES = new LinkedHashMap<>();
     /** GameTest 用：把一样现成的物品临时当成模块（运行中不能再造新的物品，模块物品要等各模块注册以后才有） */

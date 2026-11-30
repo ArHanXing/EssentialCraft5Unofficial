@@ -237,8 +237,8 @@ public final class HoannaFrameworkTests {
     private static void assertCarversOffset(GameTestHelper helper) {
         Registry<Biome> biomes = server(helper).registryAccess().registryOrThrow(Registries.BIOME);
         List<ResourceLocation> plains = carvers(biomes.getOrThrow(Biomes.PLAINS));
-        List<ResourceLocation> vanilla = List.of(ResourceLocation.withDefaultNamespace("cave"),
-                ResourceLocation.withDefaultNamespace("cave_extra_underground"), ResourceLocation.withDefaultNamespace("canyon"));
+        List<ResourceLocation> vanilla = List.of(new ResourceLocation("cave"),
+                new ResourceLocation("cave_extra_underground"), new ResourceLocation("canyon"));
         helper.assertTrue(plains.equals(vanilla), "对照组：主世界平原的 carver 应是 " + vanilla + "，实际 " + plains);
         List<String> problems = new ArrayList<>();
         for (ResourceKey<Biome> key : ECHoanna.BIOMES) {
@@ -277,7 +277,7 @@ public final class HoannaFrameworkTests {
     private static List<ResourceLocation> carvers(Biome biome) {
         List<ResourceLocation> out = new ArrayList<>();
         for (Holder<ConfiguredWorldCarver<?>> holder : biome.getGenerationSettings().getCarvers(GenerationStep.Carving.AIR)) {
-            out.add(holder.unwrapKey().map(ResourceKey::location).orElse(ResourceLocation.withDefaultNamespace("direct")));
+            out.add(holder.unwrapKey().map(ResourceKey::location).orElse(new ResourceLocation("direct")));
         }
         return out;
     }
@@ -392,7 +392,7 @@ public final class HoannaFrameworkTests {
         helper.assertTrue(vanillaSets.isEmpty(), "海纳尔里不应有原版结构集：" + vanillaSets);
 
         boolean villages = HoannaTestWorld.vanillaOverworld(server, HoannaTestWorld.SEED).structureState().possibleStructureSets().stream()
-                .anyMatch(set -> set.is(ResourceKey.create(Registries.STRUCTURE_SET, ResourceLocation.withDefaultNamespace("villages"))));
+                .anyMatch(set -> set.is(ResourceKey.create(Registries.STRUCTURE_SET, new ResourceLocation("villages"))));
         helper.assertTrue(villages, "对照组（原版主世界）应有村庄结构集，否则上面的断言没意义");
         helper.succeed();
     }

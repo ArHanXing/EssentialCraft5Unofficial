@@ -86,7 +86,7 @@ public final class AdvancedFilterTests {
     }
 
     private static TagKey<Item> itemTag(String namespace, String path) {
-        return ItemTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));
+        return ItemTags.create(new ResourceLocation(namespace, path));
     }
 
     /** 高级过滤器，依次放进样本 */

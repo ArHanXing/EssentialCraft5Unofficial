@@ -413,7 +413,7 @@ public final class Batch13PrepTests {
     }
 
     private static EntityType<?> entity(String id) {
-        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.parse(id));
+        EntityType<?> type = ForgeRegistries.ENTITY_TYPES.getValue(new ResourceLocation(id));
         if (type == null || !ForgeRegistries.ENTITY_TYPES.getKey(type).toString().equals(id)) {
             throw new IllegalStateException("实体没注册：" + id);
         }

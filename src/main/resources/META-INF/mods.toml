@@ -1,13 +1,11 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
-issueTrackerURL="https://github.com/Roinflam/EssentialCraft5Unofficial/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-displayURL="https://github.com/Roinflam/EssentialCraft5Unofficial"
 # 图标是矩阵水晶（item/matrix_crystal.png）整数倍放大到深紫底上；像素图，关掉缩放模糊
 logoFile="essentialcraft5_logo.png"
 logoBlur=false

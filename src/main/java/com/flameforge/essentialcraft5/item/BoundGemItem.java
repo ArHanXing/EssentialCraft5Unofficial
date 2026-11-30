@@ -40,7 +40,7 @@ import java.util.List;
 public class BoundGemItem extends Item {
 
     /** 物品模型切换用的属性（原作 MeshDefinitionBoundGem 的 active=true/false），客户端在 ECClient 注册 */
-    public static final ResourceLocation BOUND_PREDICATE = ResourceLocation.fromNamespaceAndPath("essentialcraft5", "bound");
+    public static final ResourceLocation BOUND_PREDICATE = new ResourceLocation("essentialcraft5", "bound");
 
     private static final String TAG_POS = "pos";
     private static final String TAG_DIM = "dim";

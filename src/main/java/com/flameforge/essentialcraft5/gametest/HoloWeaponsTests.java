@@ -729,7 +729,7 @@ public final class HoloWeaponsTests {
         helper.assertTrue(advancement.getDisplay() != null && advancement.getDisplay().getFrame() == FrameType.TASK, id + " 应是 task 框");
         Criterion criteria = advancement.getCriteria().get(criterion);
         helper.assertTrue(criteria != null && criteria.getTrigger() != null
-                && criteria.getTrigger().getCriterion().equals(ResourceLocation.withDefaultNamespace("inventory_changed")), id + " 应是拿到物品就给");
+                && criteria.getTrigger().getCriterion().equals(new ResourceLocation("inventory_changed")), id + " 应是拿到物品就给");
     }
 
     // ================================================================== 工具

@@ -81,7 +81,7 @@ public final class ECTags {
     }
 
     public static TagKey<Item> item(String namespace, String path) {
-        return ItemTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));
+        return ItemTags.create(new ResourceLocation(namespace, path));
     }
 
     public static TagKey<Item> modItem(String path) {
@@ -89,7 +89,7 @@ public final class ECTags {
     }
 
     public static TagKey<Block> block(String namespace, String path) {
-        return BlockTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));
+        return BlockTags.create(new ResourceLocation(namespace, path));
     }
 
     public static TagKey<Block> modBlock(String path) {

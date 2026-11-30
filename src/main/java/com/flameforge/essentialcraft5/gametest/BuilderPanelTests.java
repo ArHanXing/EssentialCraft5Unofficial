@@ -749,7 +749,7 @@ public final class BuilderPanelTests {
         helper.assertTrue(BuilderActions.pickBlock(player, InteractionHand.MAIN_HAND, id(Blocks.DIAMOND_BLOCK)) == BuilderActions.SettingResult.INVALID,
                 "身上没有的拒");
         for (ResourceLocation bad : new ResourceLocation[] {id(Blocks.AIR), id(Blocks.WATER), id(Blocks.PISTON_HEAD),
-                ResourceLocation.fromNamespaceAndPath("ec5test", "no_such_block")}) {
+                new ResourceLocation("ec5test", "no_such_block")}) {
             helper.assertTrue(BuilderActions.pickBlock(player, InteractionHand.MAIN_HAND, bad) == BuilderActions.SettingResult.INVALID, "拒 " + bad);
         }
         helper.assertTrue(id(Blocks.STONE_BRICKS).equals(BuilderSelection.storedBlock(stack)), "被拒时选定方块不动");

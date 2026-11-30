@@ -465,7 +465,7 @@ public final class BuilderMixSalvageTests {
         CompoundTag before = Objects.requireNonNull(stack.getTag()).getCompound(BuilderMix.TAG).copy();
 
         List<List<ResourceLocation>> badIds = List.of(
-                List.of(ResourceLocation.fromNamespaceAndPath("essentialcraft5", "no_such_block")),
+                List.of(new ResourceLocation("essentialcraft5", "no_such_block")),
                 List.of(id(Blocks.AIR)),
                 List.of(id(Blocks.CHEST)),
                 List.of(id(Blocks.OAK_DOOR)),
@@ -736,7 +736,7 @@ public final class BuilderMixSalvageTests {
         helper.assertTrue(BuilderActions.setDiscard(player, hand, List.of(planks, id(Items.DIRT))) == BuilderActions.SettingResult.OK, "好的收下");
         List<Item> before = BuilderSalvage.discardList(stack);
         helper.assertTrue(before.equals(List.of(Items.OAK_PLANKS, Items.DIRT)), "写进 NBT：" + before);
-        helper.assertTrue(BuilderActions.setDiscard(player, hand, List.of(ResourceLocation.fromNamespaceAndPath("essentialcraft5", "no_such_item")))
+        helper.assertTrue(BuilderActions.setDiscard(player, hand, List.of(new ResourceLocation("essentialcraft5", "no_such_item")))
                 == BuilderActions.SettingResult.INVALID, "不认得的拒");
         helper.assertTrue(BuilderActions.setDiscard(player, hand, List.of(id(Items.AIR))) == BuilderActions.SettingResult.INVALID, "空气拒");
         helper.assertTrue(BuilderActions.setDiscard(player, hand, List.of(planks, planks)) == BuilderActions.SettingResult.INVALID, "重复拒");

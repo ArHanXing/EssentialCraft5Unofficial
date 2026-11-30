@@ -837,9 +837,9 @@ public final class CurioSealFieldTests {
     @GameTest(template = EMPTY, batch = BATCH)
     public static void sealFieldDisabledDimension(GameTestHelper helper) {
         CurioSealConfig.Values defaults = CurioSealConfig.DEFAULTS;
-        helper.assertTrue(defaults.disabledIn(ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("minecraft", "zc")))
-                && defaults.disabledIn(ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("mohist", "zc"))), "默认名单对得上任何命名空间的 zc");
-        helper.assertFalse(defaults.disabledIn(ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("minecraft", "zc2")))
+        helper.assertTrue(defaults.disabledIn(ResourceKey.create(Registries.DIMENSION, new ResourceLocation("minecraft", "zc")))
+                && defaults.disabledIn(ResourceKey.create(Registries.DIMENSION, new ResourceLocation("mohist", "zc"))), "默认名单对得上任何命名空间的 zc");
+        helper.assertFalse(defaults.disabledIn(ResourceKey.create(Registries.DIMENSION, new ResourceLocation("minecraft", "zc2")))
                 || defaults.disabledIn(Level.OVERWORLD), "zc2、主世界不在默认名单里");
         ServerPlayer w = wearer(helper, "sf-dim-w", FULL);
         ItemStack chest = w.getItemBySlot(EquipmentSlot.CHEST);

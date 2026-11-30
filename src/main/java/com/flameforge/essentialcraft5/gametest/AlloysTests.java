@@ -413,10 +413,10 @@ public final class AlloysTests {
 
     private static void checkTag(GameTestHelper helper, Item item, String modTag, @Nullable String forgeTag) {
         ItemStack stack = new ItemStack(item);
-        helper.assertTrue(stack.is(ECTags.item(ResourceLocation.parse(modTag).getNamespace(), ResourceLocation.parse(modTag).getPath())),
+        helper.assertTrue(stack.is(ECTags.item(new ResourceLocation(modTag).getNamespace(), new ResourceLocation(modTag).getPath())),
                 item + " 应在 " + modTag + " 里");
         if (forgeTag != null) {
-            helper.assertTrue(!stack.is(ECTags.item("forge", ResourceLocation.parse(forgeTag).getPath())), item + " 不应在 " + forgeTag + " 里");
+            helper.assertTrue(!stack.is(ECTags.item("forge", new ResourceLocation(forgeTag).getPath())), item + " 不应在 " + forgeTag + " 里");
         }
     }
 }

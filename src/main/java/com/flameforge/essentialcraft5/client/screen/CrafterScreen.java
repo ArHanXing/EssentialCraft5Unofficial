@@ -23,7 +23,7 @@ import java.util.List;
  */
 public class CrafterScreen extends MachineScreen<CrafterMenu> {
 
-    private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/container/crafting_table.png");
+    private static final ResourceLocation BACKGROUND = new ResourceLocation("textures/gui/container/crafting_table.png");
     /** 原版幽灵配方的遮罩色（GhostRecipe L68） */
     private static final int GHOST_OVERLAY = 0x30FFFFFF;
     private static final int LABEL_COLOR = 0x404040;

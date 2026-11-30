@@ -67,8 +67,8 @@ import javax.annotation.Nullable;
 @OnlyIn(Dist.CLIENT)
 public final class HoannaSkyRenderer {
 
-    private static final ResourceLocation SUN_LOCATION = ResourceLocation.withDefaultNamespace("textures/environment/sun.png");
-    private static final ResourceLocation MOON_LOCATION = ResourceLocation.withDefaultNamespace("textures/environment/moon_phases.png");
+    private static final ResourceLocation SUN_LOCATION = new ResourceLocation("textures/environment/sun.png");
+    private static final ResourceLocation MOON_LOCATION = new ResourceLocation("textures/environment/moon_phases.png");
     /** 低于它的不透明度不画（省一次绘制） */
     private static final float MIN_ALPHA = 0.004F;
     private static final float HALF_PI = (float) Math.PI / 2F;

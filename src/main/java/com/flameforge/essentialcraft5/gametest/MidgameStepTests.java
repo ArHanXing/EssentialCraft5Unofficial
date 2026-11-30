@@ -95,7 +95,7 @@ public final class MidgameStepTests {
     private static final BlockPos CRAFTER = new BlockPos(2, 1, 2);
     private static final BlockPos CRAFTER_B = new BlockPos(0, 1, 0);
     private static final BlockPos CRAFTER_C = new BlockPos(4, 1, 4);
-    private static final ResourceLocation STICK = ResourceLocation.withDefaultNamespace("stick");
+    private static final ResourceLocation STICK = new ResourceLocation("stick");
 
     // ---- 富集仓 ----
     private static final BlockPos MIN = new BlockPos(3, 1, 3);

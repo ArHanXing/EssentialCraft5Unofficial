@@ -374,7 +374,7 @@ public final class RegistryFrameworkTests {
         ICuriosItemHandler inventory = curios(helper, player);
         put(helper, inventory, CuriosCompat.NECKLACE, new ItemStack(Items.DIAMOND));
         LootContext context = new LootContext.Builder(new LootParams.Builder(helper.getLevel()).create(LootContextParamSets.EMPTY)).create(null);
-        NotDisabledCondition condition = new NotDisabledCondition(ResourceLocation.withDefaultNamespace("diamond"));
+        NotDisabledCondition condition = new NotDisabledCondition(new ResourceLocation("diamond"));
         helper.assertTrue(CuriosCompat.has(player, Items.DIAMOND) && condition.test(context), "默认没有禁用任何物品");
 
         // 用内存覆盖值，不改真配置（见 CuriosCompat.Config.setDisabledForTest）
@@ -383,7 +383,7 @@ public final class RegistryFrameworkTests {
             helper.assertTrue(CuriosCompat.isDisabled(new ItemStack(Items.DIAMOND)), "钻石应被禁用");
             helper.assertFalse(CuriosCompat.has(player, Items.DIAMOND), "被禁用的饰品戴着应查不到（缓存随配置作废）");
             helper.assertFalse(condition.test(context), "not_disabled 条件应不成立");
-            helper.assertTrue(new NotDisabledCondition(ResourceLocation.withDefaultNamespace("emerald")).test(context), "没禁用的应成立");
+            helper.assertTrue(new NotDisabledCondition(new ResourceLocation("emerald")).test(context), "没禁用的应成立");
         } finally {
             CuriosCompat.Config.setDisabledForTest(null);
         }

@@ -221,7 +221,7 @@ public final class MagicianTableTests {
         MagicianTableBlockEntity table = placeTable(helper, new BlockPos(2, 1, 2));
         IItemHandler automation = table.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP)
                 .orElseThrow(() -> new IllegalStateException("工作台应提供物品能力"));
-        ResourceLocation soulShardId = ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "magician_table/soul_shard");
+        ResourceLocation soulShardId = new ResourceLocation(EssentialCraft5.MODID, "magician_table/soul_shard");
 
         helper.assertTrue(table.getLastRecipe() == null, "新放的工作台不应记着配方");
         ItemStack first = ItemHandlerHelper.insertItem(automation, new ItemStack(ECMaterials.MRU_SHARD.get()), false);

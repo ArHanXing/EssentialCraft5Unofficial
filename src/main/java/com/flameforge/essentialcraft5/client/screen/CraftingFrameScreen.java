@@ -24,7 +24,7 @@ import java.util.List;
  */
 public class CraftingFrameScreen extends AbstractContainerScreen<CraftingFrameMenu> {
 
-    private static final ResourceLocation BACKGROUND = ResourceLocation.withDefaultNamespace("textures/gui/container/crafting_table.png");
+    private static final ResourceLocation BACKGROUND = new ResourceLocation("textures/gui/container/crafting_table.png");
     private static final ResourceLocation BUTTONS = EssentialCraft5.id("textures/gui/guifilterbuttons.png");
     private static final int BUTTON_X = 6;
     private static final int BUTTON_Y = 6;

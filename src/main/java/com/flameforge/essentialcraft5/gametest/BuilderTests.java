@@ -1472,7 +1472,7 @@ public final class BuilderTests {
             CrafterGrid grid = new CrafterGrid(new ItemStack[] {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, stack});
             Optional<CraftingRecipe> recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, grid, level);
             helper.assertTrue(recipe.isPresent(), mode + " 单放应有换模式的配方");
-            ResourceLocation expectedId = ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "builder/cycle_" + mode.id());
+            ResourceLocation expectedId = new ResourceLocation(EssentialCraft5.MODID, "builder/cycle_" + mode.id());
             helper.assertTrue(recipe.get().getId().equals(expectedId), "应是 " + expectedId + "，实际 " + recipe.get().getId());
             ItemStack out = recipe.get().assemble(grid, level.registryAccess());
             BuilderMode next = mode.next();
@@ -1492,7 +1492,7 @@ public final class BuilderTests {
     @GameTest(template = EMPTY)
     public static void builderMainRecipe(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(EssentialCraft5.MODID, "builder/magical_builder");
+        ResourceLocation id = new ResourceLocation(EssentialCraft5.MODID, "builder/magical_builder");
         Optional<? extends Recipe<?>> found = level.getRecipeManager().byKey(id);
         helper.assertTrue(found.isPresent() && found.get() instanceof ShapedRecipe, "主配方应已加载且是有序配方");
         ShapedRecipe recipe = (ShapedRecipe) found.get();
