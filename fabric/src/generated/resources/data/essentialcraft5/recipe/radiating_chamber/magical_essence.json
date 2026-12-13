@@ -1,0 +1,24 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:magical_essence"
+      ]
+    }
+  ],
+  "type": "essentialcraft5:radiating_chamber",
+  "ingredients": [
+    {
+      "tag": "c:dusts/redstone"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    }
+  ],
+  "result": {
+    "id": "essentialcraft5:magical_essence"
+  },
+  "mru": 100
+}

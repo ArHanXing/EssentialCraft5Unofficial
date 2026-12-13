@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/lore/ScrollChestModifier.java",
+    "old": "context.getQueriedLootTableId()",
+    "new": "com.flameforge.essentialcraft5.shim.core.loot.GlobalLoot.currentTable()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/BossFrameworkTests.java",
+    "old": "table.setLootTableId(",
+    "new": "com.flameforge.essentialcraft5.shim.core.loot.GlobalLoot.identify(table, "
+  }
+]

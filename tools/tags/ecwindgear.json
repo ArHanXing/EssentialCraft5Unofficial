@@ -2,6 +2,12 @@
  "items": {
   "essentialcraft5:mru_vision": [
    "essentialcraft5:wind_helmet"
+  ],
+  "minecraft:dyeable": [
+   "essentialcraft5:wind_helmet",
+   "essentialcraft5:wind_chestplate",
+   "essentialcraft5:wind_leggings",
+   "essentialcraft5:wind_boots"
   ]
  }
 }

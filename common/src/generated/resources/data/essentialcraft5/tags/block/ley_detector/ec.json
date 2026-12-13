@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:ores/elemental",
+    "#c:ores/fire_elemental",
+    "#c:ores/water_elemental",
+    "#c:ores/earth_elemental",
+    "#c:ores/air_elemental"
+  ]
+}

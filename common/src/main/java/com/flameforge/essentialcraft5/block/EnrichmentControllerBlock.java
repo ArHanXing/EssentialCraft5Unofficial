@@ -1,0 +1,75 @@
+package com.flameforge.essentialcraft5.block;
+
+import com.flameforge.essentialcraft5.blockentity.EnrichmentControllerBlockEntity;
+import com.flameforge.essentialcraft5.enrichment.EnrichmentTrigger;
+import com.flameforge.essentialcraft5.registry.ECEnrichment;
+import com.flameforge.essentialcraft5.structure.StructureResult;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
+
+public class EnrichmentControllerBlock extends BaseEntityBlock {
+
+    public EnrichmentControllerBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return MapCodec.unit(this);
+    }
+
+    @Override
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new EnrichmentControllerBlockEntity(pos, state);
+    }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide
+                ? createTickerHelper(type, ECEnrichment.EC_CONTROLLER_BE.get(), EnrichmentControllerBlockEntity::clientTick)
+                : createTickerHelper(type, ECEnrichment.EC_CONTROLLER_BE.get(), EnrichmentControllerBlockEntity::serverTick);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+                && level.getBlockEntity(pos) instanceof EnrichmentControllerBlockEntity be) {
+            StructureResult result = be.checkForPlayer();
+            for (Component line : be.describe(result)) {
+                serverPlayer.displayClientMessage(line, false);
+            }
+            if (be.isFormed()) {
+                EnrichmentTrigger.INSTANCE.trigger(serverPlayer, be.chambers());
+            }
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide
+                && level.getBlockEntity(pos) instanceof EnrichmentControllerBlockEntity be) {
+            be.onBroken();
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+}

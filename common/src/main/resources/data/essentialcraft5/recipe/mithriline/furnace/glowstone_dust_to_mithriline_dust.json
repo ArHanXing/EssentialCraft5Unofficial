@@ -1,0 +1,10 @@
+{
+  "type": "essentialcraft5:mithriline_furnace",
+  "ingredient": {
+    "tag": "c:dusts/glowstone"
+  },
+  "result": {
+    "id": "essentialcraft5:mithriline_dust"
+  },
+  "espe": 32
+}

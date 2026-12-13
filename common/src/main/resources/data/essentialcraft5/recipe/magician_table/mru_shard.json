@@ -1,0 +1,16 @@
+{
+  "type": "essentialcraft5:magician_table",
+  "ingredients": [
+    {
+      "tag": "c:gems/quartz"
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "result": {
+    "id": "essentialcraft5:mru_shard"
+  },
+  "mru": 10
+}

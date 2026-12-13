@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/mixin/gametest/GameTestServerMixin.java",
+    "old": "@Redirect(method = \"lambda$create$1\"",
+    "new": "@Redirect(method = \"method_40377\""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/OfflineListener.java",
+    "old": "    @Override\n    public boolean hasChannel(ResourceLocation payloadId) {\n        return false;\n    }",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/OfflineListener.java",
+    "old": "import net.minecraft.resources.ResourceLocation;\n",
+    "new": ""
+  }
+]

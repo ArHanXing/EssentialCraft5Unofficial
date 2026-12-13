@@ -1,0 +1,66 @@
+package com.flameforge.essentialcraft5.client;
+
+import com.flameforge.essentialcraft5.EssentialCraft5;
+import com.flameforge.essentialcraft5.block.DyeableBlock;
+import com.flameforge.essentialcraft5.registry.ECBlocks;
+import com.flameforge.essentialcraft5.registry.ECMaterials;
+import net.minecraft.client.renderer.BiomeColors;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+
+import java.util.List;
+
+// 渲染层写在模型里（强化玻璃是 cutout），不用在这里设。
+// 新加的可染色方块只要是 DyeableBlock、模型带 tintindex 0 就自动染色，不用改这里
+@EventBusSubscriber(modid = EssentialCraft5.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class MaterialsClient {
+
+    private static final int DEFAULT_WATER_COLOR = 0x3F76E4;
+
+    private MaterialsClient() {
+    }
+
+    // 颜色事件在注册表冻结之后才发，这时 RegistryObject 都能取
+    private static List<DyeableBlock> dyeableBlocks() {
+        return ECBlocks.entries().stream()
+                .map(entry -> entry.block().get())
+                .filter(DyeableBlock.class::isInstance)
+                .map(DyeableBlock.class::cast)
+                .toList();
+    }
+
+    @SubscribeEvent
+    public static void blockColors(RegisterColorHandlersEvent.Block event) {
+        List<DyeableBlock> dyeable = dyeableBlocks();
+        if (!dyeable.isEmpty()) {
+            event.register((state, level, pos, tintIndex) -> tintIndex == 0 ? DyeableBlock.tintColor(state) : -1,
+                    dyeable.toArray(Block[]::new));
+        }
+        event.register((state, level, pos, tintIndex) -> {
+            if (tintIndex != 0) {
+                return -1;
+            }
+            return level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : DEFAULT_WATER_COLOR;
+        }, ECMaterials.WATER_DROPS_CLUSTER.get());
+    }
+
+    @SubscribeEvent
+    public static void itemColors(RegisterColorHandlersEvent.Item event) {
+        // 物品只有白色（原作挖下来总是 meta 0）；spec.item(null) 不注册物品的方块 asItem 是空气，跳过
+        Item[] dyeableItems = dyeableBlocks().stream()
+                .map(Block::asItem)
+                .filter(item -> item != Items.AIR)
+                .toArray(Item[]::new);
+        if (dyeableItems.length > 0) {
+            event.register((stack, tintIndex) -> tintIndex == 0 ? DyeColor.WHITE.getFireworkColor() : -1, dyeableItems);
+        }
+        event.register((stack, tintIndex) -> tintIndex == 0 ? DEFAULT_WATER_COLOR : -1,
+                ECMaterials.WATER_DROPS_CLUSTER.get());
+    }
+}

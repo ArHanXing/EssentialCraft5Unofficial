@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "essentialcraft5:bound_gem",
+  "ingredients": [
+    {
+      "item": "essentialcraft5:elemental_gem"
+    },
+    {
+      "tag": "c:gems/quartz"
+    }
+  ],
+  "result": {
+    "id": "essentialcraft5:bound_gem",
+    "count": 1
+  }
+}

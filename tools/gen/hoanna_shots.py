@@ -3,7 +3,7 @@
 海纳尔天空与画面截图的量化验收（第六批 6a M3，tools/plan/batch6a.md §3.6 第 3 条）。
 
 用法：python tools/gen/hoanna_shots.py [--dir run/screenshots] [--strict]
-读展示厅拍的 *05_hoanna_*.png（runClient -PecShowroom，阶段 05_hoanna_*，场景清单见 batch6a.md §3.6 第 2 条），逐张量：
+读展示厅拍的 *05_hoanna_*.png（:neoforge:runClient -PecShowroom，阶段 05_hoanna_*，场景清单见 batch6a.md §3.6 第 2 条），逐张量：
 
   sky      大面积彩度：画面上面 25% 的平均 CIELAB 彩度（天穹 / 雾），应 ≤ 26（护眼规则 §3.1 第 1 条）。
            只量朝天、正午、群系、黄昏那几张（名字带 _up / _noon / _biome_ / _dusk / _sunset / _border_）。
@@ -106,7 +106,7 @@ def main():
     args = parser.parse_args()
     files = sorted(glob.glob(os.path.join(args.dir, '*05_hoanna_*.png')))
     if not files:
-        print('没有找到 *05_hoanna_*.png（先跑 runClient -PecShowroom）：' + args.dir)
+        print('没有找到 *05_hoanna_*.png（先跑 :neoforge:runClient -PecShowroom）：' + args.dir)
         return 1 if args.strict else 0
     by_name = {}
     for path in files:

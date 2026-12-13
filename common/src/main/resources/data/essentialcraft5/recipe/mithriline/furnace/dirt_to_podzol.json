@@ -1,0 +1,10 @@
+{
+  "type": "essentialcraft5:mithriline_furnace",
+  "ingredient": {
+    "item": "minecraft:dirt"
+  },
+  "result": {
+    "id": "minecraft:podzol"
+  },
+  "espe": 1
+}

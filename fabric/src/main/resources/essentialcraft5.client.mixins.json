@@ -1,0 +1,35 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.flameforge.essentialcraft5.mixin.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AbstractClientPlayerMixin",
+    "AbstractContainerScreenMixin",
+    "BossHealthOverlayMixin",
+    "ClientPacketListenerMixin",
+    "ContainerScreenAccessor",
+    "DimensionSpecialEffectsMixin",
+    "FogRendererMixin",
+    "GameRendererMixin",
+    "GuiGraphicsMixin",
+    "ItemInHandRendererMixin",
+    "KeyboardHandlerMixin",
+    "LightTextureMixin",
+    "MinecraftMixin",
+    "MouseHandlerMixin",
+    "PlayerRendererMixin",
+    "TerrainParticleMixin",
+    "CameraMixin",
+    "GuiMixin",
+    "BakedModelMixin",
+    "BlockEntityPacketMixin",
+    "BlockEntityRendererMixin",
+    "ChunkBlockEntityMixin",
+    "ModelBakeryMixin",
+    "ItemRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

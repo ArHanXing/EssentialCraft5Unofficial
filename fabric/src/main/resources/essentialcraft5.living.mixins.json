@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.flameforge.essentialcraft5.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "living.DamageLivingEntityMixin",
+    "living.DamagePlayerMixin",
+    "damage.PlayerDamageMixin",
+    "damage.ServerPlayerSpawnInvulnerableAccess",
+    "living.BlockBehaviourBreakSpeedMixin",
+    "living.EntityDropsMixin",
+    "living.LivingEntityEventMixin",
+    "living.LivingLootMixin",
+    "living.MobTargetMixin",
+    "living.PassengerTickMixin",
+    "living.PlayerEventMixin",
+    "living.ServerLevelTickMixin",
+    "living.ServerPlayerEventMixin",
+    "living.StartAttackingMixin",
+    "living.ZombieReinforcementMixin",
+    "damage.ZombieSummonAidMixin",
+    "living.ItemStackDamageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "living.ClientLevelTickMixin",
+    "living.ItemMiningProgressMixin"
+  ]
+}

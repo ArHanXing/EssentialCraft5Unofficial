@@ -11,7 +11,7 @@
 #      或者判定是代码里写死的常量（在 _src 里注明）。
 #   2. _src 桩：相关类文件的相对路径（相对 com/flameforge/essentialcraft5）+ 条目标题，配置项的定义处写到行号。改写时补上行号和说明。
 #
-# 读 datagen 导出的 config_keys.json（没有就先跑 runData）。0、1 这两个数不列（太多巧合）。
+# 读 datagen 导出的 config_keys.json（没有就先跑 :neoforge:runData）。0、1 这两个数不列（太多巧合）。
 # 本文件刻意不写反斜杠（Write / Bash 工具会吃掉一层），需要时用 chr(92) / chr(10)。
 import io
 import json
@@ -180,7 +180,7 @@ def main():
     only = set(args)
     cfg = L.load_config_keys()
     if cfg is None:
-        sys.exit('没有 %s：先跑一次 runData' % L.CONFIG_KEYS_FILE)
+        sys.exit('没有 %s：先跑一次 :neoforge:runData' % L.CONFIG_KEYS_FILE)
     os.makedirs(out_dir, exist_ok=True)
     everything = {}
     total = 0

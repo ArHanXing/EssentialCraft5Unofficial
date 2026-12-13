@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.flameforge.essentialcraft5.mixin.damage",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingEntityDamageAccess",
+    "LivingEntityDamageMixin",
+    "PlayerDamageMixin",
+    "ServerPlayerSpawnInvulnerableAccess",
+    "ZombieSummonAidMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

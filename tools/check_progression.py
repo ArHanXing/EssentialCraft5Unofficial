@@ -5,11 +5,11 @@
 再从开局能拿到的东西出发反复推，直到推不动为止：
 
   数据（自动读）
-    - 配方：data/*/recipes 下全部 JSON（工作台、保留 NBT、魔术师台（含保留 NBT 的升格）、辐射仓、米斯莱熔炉、矿石加工、注风，原版熔炉类），
-      forge:item_exists / mod_loaded 条件照游戏里的判定；引用了不存在的物品的配方整条不加载（游戏里也一样），记为数据问题
+    - 配方：data/*/recipe 下全部 JSON（工作台、保留 NBT、魔术师台（含保留 NBT 的升格）、辐射仓、米斯莱熔炉、矿石加工、注风，原版熔炉类），
+      neoforge:item_exists / mod_loaded 条件照游戏里的判定；引用了不存在的物品的配方整条不加载（游戏里也一样），记为数据问题
     - 战利品表：方块（方块在世界里 → 掉什么）、实体、箱子、注入表、地脉投影表，loot_table 引用照着展开
-    - 世界生成：forge 群系修改器（矿、聚集体遗迹、刷怪）、海纳尔的群系（地物、刷怪）、地表规则、结构集
-    - 标签：本模组 main + generated，原版和 Forge 的标签从 Gradle 缓存里的 jar 读（找不到 jar 时原版 / Forge 标签按「有东西」算并给出警告）
+    - 世界生成：NeoForge 群系修改器（矿、聚集体遗迹、刷怪）、海纳尔的群系（地物、刷怪）、地表规则、结构集
+    - 标签：本模组 main + generated，原版和 NeoForge 的标签从工程的 neoforge/build/moddev/artifacts 或 Gradle 缓存里的 jar 读（找不到 jar 时原版 / NeoForge 标签按「有东西」算并给出警告）
     - 恶魔交易池 data/*/demon_trades
     - 矩阵阶 data/*/matrix_ranks/rank_<n>.json（第十三批 13a，batch13.md §2.7、§3.1.3）：每阶一条规则，
       要上一阶 + 淬炼台 + 灵魂石 + 祭品 + 能量（UBMRU / MRU / 五芒星的 ESPE）+ 站点（几档五芒星）+ 图谱条件，给 cap:matrix_rank_<n>；
@@ -17,7 +17,7 @@
     - 同调升阶配方（essentialcraft5:attunement_ascension）：给 cap:attunement/<物品>@<阶>，要同调度、上一阶、矩阵阶戳；
       写了 result 的是升格，产出别的物品。只能靠升格拿到的物品（ASCENSION_ONLY，裁决之刃）另查来源：要有对应家族、对应阶的升格配方，
       别的配方、战利品、代码规则也产出它算数据问题；还没注册（别的路正在做）时只提示
-    - 进度：data/essentialcraft5/advancements 下全部（手册的 complete 指向这里）
+    - 进度：data/essentialcraft5/advancement 下全部（手册的 complete 指向这里）
     - 研究手册：assets/essentialcraft5/guide/zh_cn/*.json 里每个带 complete 的条目算一步，if 条件按配置默认值判
   代码（写在本文件 CODE_RULES 里，每条注明出处文件）
     - 地面仪式、各台产能器提供的 MRU（含平衡值）、ESPE 水晶柱、多方块结构、召唤恶魔 / 全息投影、恶魔交易、
@@ -56,10 +56,10 @@
   python tools/check_progression.py --item essentialcraft5:void_plating        打印这件东西最短的获取链
   python tools/check_progression.py --step hologram/hologram                   打印手册某一步的获取链
   python tools/check_progression.py --out report.txt     报告另存一份
-  python tools/check_progression.py --mc-jar <client-extra.jar> --forge-jar <forge.jar>   指定原版 / Forge 数据（默认在 Gradle 缓存里找）
+  python tools/check_progression.py --mc-jar <原版资源 jar> --forge-jar <neoforge.jar>   指定原版 / NeoForge 数据（默认先找 neoforge/build/moddev/artifacts，再找 Gradle 缓存）
   python tools/check_progression.py --item cap:matrix_rank_5                             能力节点也能查（矩阵阶、同调阶 cap:attunement/<物品>@<阶>、图谱 cap:codex@<组>>=<种数>）
 
-退出码：0 = 全部可达；1 = --strict 下有断链 / 数据问题 / 只靠运气的必做步骤 / 迁移表漏项；2 = 缺文件（例如没跑过 runData）。
+退出码：0 = 全部可达；1 = --strict 下有断链 / 数据问题 / 只靠运气的必做步骤 / 迁移表漏项；2 = 缺文件（例如没跑过 :neoforge:runData）。
 """
 import argparse
 import collections
@@ -73,18 +73,18 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODID = 'essentialcraft5'
-MAIN_RES = os.path.join(ROOT, 'src', 'main', 'resources')
-GEN_RES = os.path.join(ROOT, 'src', 'generated', 'resources')
+MAIN_RES = os.path.join(ROOT, 'common', 'src', 'main', 'resources')
+GEN_RES = os.path.join(ROOT, 'common', 'src', 'generated', 'resources')
 RES_ROOTS = [MAIN_RES, GEN_RES]
 LANG_FILE = os.path.join(GEN_RES, 'assets', MODID, 'lang', 'en_us.json')
 ZH_LANG_FILE = os.path.join(GEN_RES, 'assets', MODID, 'lang', 'zh_cn.json')
 GUIDE_DIR = os.path.join(MAIN_RES, 'assets', MODID, 'guide', 'zh_cn')
 CONFIG_KEYS_FILE = os.path.join(GEN_RES, 'assets', MODID, 'guide', 'config_keys.json')
 ID_MAPS = [os.path.join(ROOT, 'tools', 'id_map_items.json'), os.path.join(ROOT, 'tools', 'id_map_blocks.json')]
-JAVA_PKG = 'src/main/java/com/flameforge/essentialcraft5/'
+JAVA_PKG = 'common/src/main/java/com/flameforge/essentialcraft5/'
 
-# 运行时一定在的模组（forge:mod_loaded 条件按这个判）
-LOADED_MODS = {'minecraft', 'forge', MODID, 'curios'}
+# 运行时一定在的模组（neoforge:mod_loaded 条件按这个判）
+LOADED_MODS = {'minecraft', 'neoforge', MODID, 'curios'}
 
 
 def rid(s, default_ns='minecraft'):
@@ -350,7 +350,7 @@ CODE_RULES = [
       ['item:' + ec('wind_horn'), 'adv:%s:guide/wind/windbound' % MODID, 'dim:minecraft:overworld|dim:' + ec('hoanna')],
       ['entity:' + ec('wind_mage'), 'loot:%s:entities/wind_mage_archmage' % MODID]),
     # 「大法师」一步按拿到受困之风（或风之石板）判，受困之风从哪来都算（号角召来的、自然生成的大法师、捕风挂坠）；进度 JSON 自动生成的规则同样认物品
-    R('打倒风之大法师、拿到受困之风（受困之风从哪来都算）', 'data/essentialcraft5/advancements/guide/wind/archmage.json',
+    R('打倒风之大法师、拿到受困之风（受困之风从哪来都算）', 'data/essentialcraft5/advancement/guide/wind/archmage.json',
       ['item:' + ec('wind_keeper')], ['adv:%s:guide/wind/archmage' % MODID]),
     R('风之真名（好感够 + 心愿够）', JAVA_PKG + 'item/WindTabletItem.java',
       ['cap:wind_affinity', 'cap:wind_wish'], ['adv:%s:guide/hoanna/true_name' % MODID]),
@@ -449,7 +449,7 @@ CODE_RULES = [
       ['item:' + ec('inquisitorium_coordinates'), 'adv:%s:guide/inquisitorium/decoded' % MODID]),
     R('拿着审判庭坐标走到那片暗影腐化之地', JAVA_PKG + 'item/InquisitoriumCoordinatesItem.java',
       ['item:' + ec('inquisitorium_coordinates'), 'dim:' + ec('hoanna')], ['adv:%s:guide/inquisitorium/arrived' % MODID]),
-    # 「信标」一步是召唤实体条件（advancements/guide/inquisitorium/beacon.json），由这条给的 summon: 接上；
+    # 「信标」一步是召唤实体条件（advancement/guide/inquisitorium/beacon.json），由这条给的 summon: 接上；
     # 召唤成功时代码给召唤者补「解码」「到达」（先做好信标再来、没拿着坐标走过来的人）
     R('审判庭信标在坐标处召出审判庭哨兵', JAVA_PKG + 'block/InquisitoriumBeaconBlock.java',
       ['block:' + ec('inquisitorium_beacon'), 'dim:' + ec('hoanna')],
@@ -516,9 +516,9 @@ CODE_RULES = [
       ['cap:attunement/%s@2' % x[len('item:'):] for x in SUIT4], ['adv:%s:guide/terminal/attuned' % MODID]),
 
     # ---------------- 第十三批 13c：新怪物与首领（batch13.md §5；手册支线 bestiary） ----------------
-    # 元素游灵、炼狱小鬼走生物群系修改器（forge:add_spawns / essentialcraft5:add_spawn_costs，load_worldgen 读）；野外怪的掉落表
+    # 元素游灵、炼狱小鬼走生物群系修改器（neoforge:add_spawns / essentialcraft5:add_spawn_costs，load_worldgen 读）；野外怪的掉落表
     # entities/<名>.json 照默认规则挂，池子带公平击杀 / 按人递减（fair_kill / kill_fatigue）的自动当运气（LUCK_LOOT_CONDITIONS）；
-    # 首领（#forge:bosses）的表不算运气。这里只写代码里定的刷法、掉法和首领。
+    # 首领（#c:bosses）的表不算运气。这里只写代码里定的刷法、掉法和首领。
     # 矩阵游魂不进群系刷怪表：≥ 5 000 MRU、没被稳定器压着的聚集体 24 格内往刷怪表追加（所有维度），刷不刷得出来看运气
     R('矩阵游魂在存着 5 000 MRU 以上、没被稳定器压着的聚集体附近追加刷出', JAVA_PKG + 'entity/mob/MatrixWraithEvents.java',
       ['entity:' + ec('mru_presence')], ['entity:' + ec('matrix_wraith')], luck=True),
@@ -653,13 +653,13 @@ VANILLA_HOSTILES = collections.OrderedDict(
     + [('minecraft:' + x, 'minecraft:the_nether') for x in (
         'blaze', 'ghast', 'magma_cube', 'wither_skeleton', 'piglin', 'piglin_brute', 'hoglin', 'zoglin', 'zombified_piglin', 'wither')]
     + [('minecraft:' + x, 'minecraft:the_end') for x in ('shulker', 'ender_dragon')])
-# 本模组能进图谱的敌对生物（Enemy 或 MobCategory.MONSTER、不在 growth_excluded 里）；首领另按 #forge:bosses 算，不用列在这里。
+# 本模组能进图谱的敌对生物（Enemy 或 MobCategory.MONSTER、不在 growth_excluded 里）；首领另按 #c:bosses 算，不用列在这里。
 # 第十三批 13c 起的新怪加在这里（风暴术士是风法师的一种，不另算）
 EC_CODEX = [ec('wind_mage')] + [ec(x) for x in ('elemental_wisp', 'matrix_wraith', 'nether_imp', 'void_stalker')]
 # 第十三批 13d 的海纳尔本地怪（同时在实体标签 hoanna_natives 里，「海纳尔原生」组按标签数）
 EC_CODEX += [ec(x) for x in HOANNA_NATIVES_13D]
 # 图谱分组（§3.1.1）：组名 → 中文。total 总数、nether 在下界杀的（按 codex_nether 的九种数）、hoanna 在海纳尔杀的（另存一份）、
-# natives 海纳尔原生（标签不够数时按实际数）、bosses 首领（#forge:bosses）、mod 本模组、end 末地（codex_end）、expedition 远征（codex_expedition）
+# natives 海纳尔原生（标签不够数时按实际数）、bosses 首领（#c:bosses）、mod 本模组、end 末地（codex_end）、expedition 远征（codex_expedition）
 CODEX_GROUPS = collections.OrderedDict([
     ('total', '总数'), ('nether', '下界'), ('hoanna', '海纳尔里'), ('natives', '海纳尔原生'), ('bosses', '首领'),
     ('mod', '本模组'), ('end', '末地'), ('expedition', '远征')])
@@ -835,7 +835,7 @@ FIXED_BALANCE = {
     'sun_ray_absorber': ('machines.sun_ray_absorber.balance', 2.0),
 }
 
-# 维度对应的群系标签（forge 群系修改器写的是标签）
+# 维度对应的群系标签（NeoForge 群系修改器写的是标签）
 BIOME_TAG_DIMS = {
     '#minecraft:is_overworld': 'minecraft:overworld',
     '#minecraft:is_nether': 'minecraft:the_nether',
@@ -884,7 +884,7 @@ def iter_data_files(sub):
 
 
 class JarData:
-    """原版 / Forge jar 里的数据（只读需要的几类）"""
+    """原版 / NeoForge jar 里的数据（只读需要的几类）"""
 
     def __init__(self, path):
         self.path = path
@@ -925,10 +925,24 @@ def read_gradle_props():
     return props
 
 
+def moddev_artifacts():
+    """NeoForge ModDevGradle 解出来的原版资源 jar 和 NeoForge jar（版本号读 gradle.properties 的 neo_version）"""
+    neo = read_gradle_props().get('neo_version', '*')
+    res, main = [], []
+    for sub in (('neoforge', 'build'), ('build',)):
+        base = os.path.join(ROOT, *sub, 'moddev', 'artifacts')
+        res += glob.glob(os.path.join(base, 'neoforge-%s-client-extra-aka-minecraft-resources.jar' % neo))
+        main += [p for p in glob.glob(os.path.join(base, 'neoforge-%s.jar' % neo))
+                 if re.match(r'^neoforge-[0-9.]+\.jar$', os.path.basename(p))]
+    return (sorted(res) or [None])[-1], (sorted(main) or [None])[-1]
+
+
 def find_mc_jar(explicit):
     if explicit:
         return explicit
-    mc = read_gradle_props().get('minecraft_version', '1.20.1')
+    if moddev_artifacts()[0]:
+        return moddev_artifacts()[0]
+    mc = read_gradle_props().get('minecraft_version', '1.21.1')
     for h in gradle_homes():
         cand = os.path.join(h, 'caches', 'forge_gradle', 'minecraft_repo', 'versions', mc, 'client-extra.jar')
         if os.path.exists(cand):
@@ -939,8 +953,10 @@ def find_mc_jar(explicit):
 def find_forge_jar(explicit):
     if explicit:
         return explicit
+    if moddev_artifacts()[1]:
+        return moddev_artifacts()[1]
     props = read_gradle_props()
-    mc = props.get('minecraft_version', '1.20.1')
+    mc = props.get('minecraft_version', '1.21.1')
     fv = props.get('forge_version', '')
     for h in gradle_homes():
         base = os.path.join(h, 'caches', 'forge_gradle', 'minecraft_user_repo', 'net', 'minecraftforge', 'forge')
@@ -1004,12 +1020,12 @@ class World:
                 if len(parts) == 3 and parts[1] == 'minecraft' and parts[0] in ('block', 'item'):
                     self.vanilla_names.add('minecraft:' + parts[2])
             for name in self.mc.names('data/minecraft/'):
-                if '/recipes/' in name or '/loot_tables/' in name or '/tags/items/' in name:
+                if '/recipe/' in name or '/loot_table/' in name or '/tags/item/' in name:
                     with self.mc.zip.open(name) as f:
                         text = f.read().decode('utf-8')
                     for m in re.findall(r'"(?:item|name|result|id)"\s*:\s*"(minecraft:[a-z0-9_]+)"', text):
                         self.vanilla_names.add(m)
-                    if '/tags/items/' in name:
+                    if '/tags/item/' in name:
                         for m in re.findall(r'"(minecraft:[a-z0-9_]+)"', text):
                             self.vanilla_names.add(m)
         for path in ID_MAPS:
@@ -1031,8 +1047,8 @@ class World:
                 values.append((v, True))
 
     def _load_tags(self):
-        kinds = {'items': self.item_tags, 'blocks': self.block_tags, 'worldgen/biome': self.biome_tags,
-                 'entity_types': self.entity_tags}
+        kinds = {'item': self.item_tags, 'block': self.block_tags, 'worldgen/biome': self.biome_tags,
+                 'entity_type': self.entity_tags}
         for jar in (self.mc, self.forge):
             for kind, store in kinds.items():
                 for name in jar.names('data/'):
@@ -1048,7 +1064,7 @@ class World:
             for key, spec in load_json(CONFIG_KEYS_FILE).get('keys', {}).items():
                 self.config[key] = spec.get('default')
         else:
-            WARN.add('缺文件', '找不到 %s（先跑 runData），配置条件一律按「成立」算' % os.path.relpath(CONFIG_KEYS_FILE, ROOT))
+            WARN.add('缺文件', '找不到 %s（先跑 :neoforge:runData），配置条件一律按「成立」算' % os.path.relpath(CONFIG_KEYS_FILE, ROOT))
 
     def plain(self, text):
         """手册标题里的 {item:id} / {lang:键} 换成中文名"""
@@ -1083,14 +1099,14 @@ class World:
         return not self.vanilla_names or iid in self.vanilla_names
 
     def resolve(self, store, tid, seen=None):
-        """标签展开成 id 集合；没有数据的原版 / Forge 标签返回 None（未知）"""
+        """标签展开成 id 集合；没有数据的原版 / NeoForge 标签返回 None（未知）"""
         seen = seen or set()
         if tid in seen:
             return set()
         seen.add(tid)
         if tid not in store:
             ns = tid.split(':', 1)[0]
-            if ns in ('minecraft', 'forge', 'c') and not (self.mc.zip and self.forge.zip):
+            if ns in ('minecraft', 'neoforge', 'c') and not (self.mc.zip and self.forge.zip):
                 return None
             return set()
         out = set()
@@ -1289,11 +1305,13 @@ class Graph:
         if isinstance(ing, str):
             ing = {'tag': ing[1:]} if ing.startswith('#') else {'item': ing}
         t = ing.get('type')
-        if t in ('forge:compound',):
+        if t == 'neoforge:components':
+            return self.ingredient(ing.get('items'), context)
+        if t in ('neoforge:compound',):
             return self.ingredient(ing.get('children', []), context)
-        if t in ('forge:difference',):
+        if t in ('neoforge:difference',):
             return self.ingredient(ing.get('base'), context)
-        if t in ('forge:intersection',):
+        if t in ('neoforge:intersection',):
             groups = [set(self.ingredient(c, context) or ()) for c in ing.get('children', [])]
             return tuple(sorted(set.intersection(*groups))) if groups else ()
         if 'item' in ing:
@@ -1304,7 +1322,7 @@ class Graph:
         if 'tag' in ing:
             members = self.w.item_tag(rid(ing['tag']))
             if members is None:
-                return ('item:minecraft:stone',)       # 原版 / Forge 标签没数据：按有东西算
+                return ('item:minecraft:stone',)       # 原版 / NeoForge 标签没数据：按有东西算
             if not members:
                 self.problems.append(('空标签', '%s 用到的物品标签 #%s 没有成员（配方合不出来，游戏里也不报错）' % (context, ing['tag'])))
             return tuple(sorted('item:' + m for m in members if self.w.known(m) or not m.startswith(MODID)))
@@ -1318,21 +1336,21 @@ class Graph:
 
     def cond_ok(self, c):
         t = c.get('type')
-        if t == 'forge:item_exists':
+        if t == 'neoforge:item_exists':
             return self.w.known(rid(c['item']))
-        if t == 'forge:mod_loaded':
+        if t == 'neoforge:mod_loaded':
             return c.get('modid') in LOADED_MODS
-        if t == 'forge:not':
+        if t == 'neoforge:not':
             return not self.cond_ok(c['value'])
-        if t == 'forge:and':
+        if t == 'neoforge:and':
             return all(self.cond_ok(x) for x in c.get('values', []))
-        if t == 'forge:or':
+        if t == 'neoforge:or':
             return any(self.cond_ok(x) for x in c.get('values', []))
-        if t == 'forge:true':
+        if t == 'neoforge:true':
             return True
-        if t == 'forge:false':
+        if t == 'neoforge:false':
             return False
-        if t == 'forge:tag_empty':
+        if t == 'neoforge:tag_empty':
             m = self.w.item_tag(rid(c['tag']))
             return not m
         self.notes.append(('配方条件', '不认识的配方条件 %s，按成立算' % t))
@@ -1360,7 +1378,7 @@ class Graph:
 
     def load_recipes(self):
         counts = collections.Counter()
-        for ns, idpath, path in iter_data_files('recipes'):
+        for ns, idpath, path in iter_data_files('recipe'):
             rid_ = ns + ':' + idpath
             rel = os.path.relpath(path, ROOT).replace('\\', '/')
             d = load_json(path)
@@ -1531,10 +1549,10 @@ class Graph:
 
     def codex_members(self, group):
         """图谱一组里能记的实体 → [(实体 id, 要在哪个维度杀 / None)]（去掉 growth_excluded）。
-        口径同 matrix/MatrixCodex.countable：敌对（Enemy / MONSTER，VANILLA_HOSTILES、EC_CODEX）或 #forge:bosses 里的首领
-        （全息投影、审判庭哨兵是 MISC 类、不实现 Enemy，靠首领标签算数；13e 的天灾之心同样要进 #forge:bosses）"""
+        口径同 matrix/MatrixCodex.countable：敌对（Enemy / MONSTER，VANILLA_HOSTILES、EC_CODEX）或 #c:bosses 里的首领
+        （全息投影、审判庭哨兵是 MISC 类、不实现 Enemy，靠首领标签算数；13e 的天灾之心同样要进 #c:bosses）"""
         excluded = self.w.entity_tag(ec('growth_excluded')) or set()
-        bosses = self.w.entity_tag('forge:bosses') or set()
+        bosses = self.w.entity_tag('c:bosses') or set()
 
         def tag(name):
             return sorted(self.w.entity_tag(ec(name)) or [])
@@ -1592,7 +1610,7 @@ class Graph:
                           [nodes], [node], count=k))
         return node
 
-    RANK_KNOWN_KEYS = {'rank', 'name', 'title', 'comment', '_comment', '_src', 'echoes', 'echo', 'trial', 'rewards', 'reward', 'forge:conditions',
+    RANK_KNOWN_KEYS = {'rank', 'name', 'title', 'comment', '_comment', '_src', 'echoes', 'echo', 'trial', 'rewards', 'reward', 'neoforge:conditions',
                        'gate', 'gates', 'tolerance', 'pool', 'capacity', 'resonance', 'icon', 'color', 'colour'}
 
     def load_matrix_ranks(self):
@@ -1616,9 +1634,9 @@ class Graph:
             if not isinstance(d, dict) or not n:
                 self.problems.append(('矩阵阶数据', '%s 读不出是第几阶（文件名 rank_<n>.json 或写 "rank"）' % rel))
                 continue
-            # forge:conditions 不满足的整阶不读（MatrixRankData 同样静默跳过，例：八、九阶要 13e 的物品）
-            if not self.recipe_conditions_ok(d.get('forge:conditions')):
-                self.notes.append(('矩阵阶数据', '%s 的 forge:conditions 不满足，这一阶不读（游戏里一样）' % rel))
+            # neoforge:conditions 不满足的整阶不读（MatrixRankData 同样静默跳过，例：八、九阶要 13e 的物品）
+            if not self.recipe_conditions_ok(d.get('neoforge:conditions')):
+                self.notes.append(('矩阵阶数据', '%s 的 neoforge:conditions 不满足，这一阶不读（游戏里一样）' % rel))
                 continue
             if m and int(m.group(1)) != n:
                 self.problems.append(('矩阵阶数据', '%s 文件名和 "rank": %d 对不上' % (rel, n)))
@@ -1860,7 +1878,7 @@ class Graph:
             if lucky is not None and self.loot_lucky(node):
                 items, tables, lucky = lucky[0], lucky[1], None
             t = node.get('type', '')
-            name = node.get('name')
+            name = node.get('value') if node.get('type') == 'minecraft:loot_table' else node.get('name')
             if t == 'minecraft:item' and name:
                 items.add(rid(name))
             elif t == 'minecraft:loot_table' and name:
@@ -1877,7 +1895,7 @@ class Graph:
                 self.loot_entries(child, items, tables, ctx, lucky, nest)
 
     def add_loot_table(self, tid, data, src, boss=False):
-        '''boss：首领（#forge:bosses）的表，参战打够一成就分得到，公平击杀条件不算运气（batch13.md §5.3 共同）'''
+        '''boss：首领（#c:bosses）的表，参战打够一成就分得到，公平击杀条件不算运气（batch13.md §5.3 共同）'''
         items, tables = set(), set()
         luck_items, luck_tables = set(), set()
         nest_items, nest_tables = set(), set()
@@ -1900,8 +1918,8 @@ class Graph:
     def load_loot(self):
         n = 0
         ec_tables = set()
-        bosses = self.w.entity_tag('forge:bosses') or set()
-        for ns, idpath, path in iter_data_files('loot_tables'):
+        bosses = self.w.entity_tag('c:bosses') or set()
+        for ns, idpath, path in iter_data_files('loot_table'):
             tid = ns + ':' + idpath
             rel = os.path.relpath(path, ROOT).replace('\\', '/')
             boss = ns == MODID and idpath.startswith('entities/') and ec(idpath[len('entities/'):]) in bosses
@@ -1917,10 +1935,10 @@ class Graph:
                 entity = ec(idpath[len('entities/'):])
                 self.add(Rule('entity_drop', '击杀 ' + entity, rel, [('entity:' + entity,)], ['loot:' + tid]))
         # 原版箱子表：只要表里引用到的本模组物品 / 表（原版物品本来就在开局里）
-        for name in self.w.mc.names('data/minecraft/loot_tables/chests/'):
-            tid = 'minecraft:' + name[len('data/minecraft/loot_tables/'):-5]
+        for name in self.w.mc.names('data/minecraft/loot_table/chests/'):
+            tid = 'minecraft:' + name[len('data/minecraft/loot_table/'):-5]
             if tid not in ec_tables:
-                self.add_loot_table(tid, self.w.mc.json(name), 'client-extra.jar!/' + name)
+                self.add_loot_table(tid, self.w.mc.json(name), 'minecraft-resources.jar!/' + name)
         return n
 
     # ---------- 方块：物品放下去 ----------
@@ -2016,19 +2034,19 @@ class Graph:
             for dim in sorted(dims):
                 self.add(Rule('worldgen', '世界生成 %s（%s）' % (placed, dim), src, [('dim:' + dim,)], gives))
 
-        for ns, idpath, path in iter_data_files('forge/biome_modifier'):
+        for ns, idpath, path in iter_data_files('neoforge/biome_modifier'):
             d = load_json(path)
             rel = os.path.relpath(path, ROOT).replace('\\', '/')
             dims = self.biome_dims(d.get('biomes'), hoanna_biomes)
             if not dims:
                 self.notes.append(('世界生成', '%s 的群系 %s 对应不到维度' % (rel, d.get('biomes'))))
             t = d.get('type')
-            if t == 'forge:add_features':
+            if t == 'neoforge:add_features':
                 feats = d.get('features')
                 for placed in ([feats] if isinstance(feats, str) else feats or []):
                     feature_rule(rid(placed), dims, rel)
-            elif t in ('forge:add_spawns', MODID + ':add_spawn_costs'):
-                # add_spawn_costs（13c，worldgen/AddSpawnCostsBiomeModifier）：spawners 写法同 forge:add_spawns，另带刷怪花费
+            elif t in ('neoforge:add_spawns', MODID + ':add_spawn_costs'):
+                # add_spawn_costs（13c，worldgen/AddSpawnCostsBiomeModifier）：spawners 写法同 neoforge:add_spawns，另带刷怪花费
                 sp = d.get('spawners')
                 for s in ([sp] if isinstance(sp, dict) else sp or []):
                     for dim in sorted(dims):
@@ -2135,18 +2153,23 @@ class Graph:
     def item_predicate(self, pred, ctx):
         """inventory_changed / consume_item 的物品条件 → 一组节点；None = 任何物品"""
         out = []
-        for iid in pred.get('items', []) or []:
+        items = pred.get('items') or []
+        tag = None
+        if isinstance(items, str):
+            tag = items[1:] if items.startswith('#') else None
+            items = [] if tag else [items]
+        for iid in items:
             iid = rid(iid)
             if not self.w.known(iid):
                 self.problems.append(('进度引用不存在的物品', '%s 引用了 %s' % (ctx, iid)))
                 continue
             out.append('item:' + iid)
-        if pred.get('tag'):
-            members = self.w.item_tag(rid(pred['tag']))
+        if tag:
+            members = self.w.item_tag(rid(tag))
             if members is None:
                 return None
             out += ['item:' + m for m in sorted(members)]
-        if not out and not pred.get('items') and not pred.get('tag'):
+        if not out and not items and not tag:
             return None
         return tuple(out)
 
@@ -2221,8 +2244,9 @@ class Graph:
             groups = []
             for p in cond.get('player', []) or []:
                 loc = (p.get('predicate') or {}).get('location') or {}
-                if loc.get('structure'):
-                    groups.append(('structure:' + rid(loc['structure']),))
+                if loc.get('structures'):
+                    sids = loc['structures']
+                    groups.append(tuple('structure:' + rid(s) for s in ([sids] if isinstance(sids, str) else sids)))
                 if loc.get('dimension'):
                     groups.append(('dim:' + rid(loc['dimension']),))
             return groups
@@ -2251,7 +2275,7 @@ class Graph:
 
     def load_advancements(self):
         advs = {}
-        for ns, idpath, path in iter_data_files('advancements'):
+        for ns, idpath, path in iter_data_files('advancement'):
             if ns != MODID or idpath.startswith('recipes/'):
                 continue
             aid = ns + ':' + idpath
@@ -2338,7 +2362,7 @@ class Graph:
                 self.check_node_ids(grp, '代码规则「%s」' % r['label'])
             self.check_node_ids(gives, '代码规则「%s」' % r['label'])
             for src in r['src'].split(' + '):
-                if src.startswith('src/') and not os.path.exists(os.path.join(ROOT, src)):
+                if src.startswith('common/src/') and not os.path.exists(os.path.join(ROOT, src)):
                     if src in PENDING_SOURCES:
                         self.notes.append(('代码规则出处', '「%s」的出处 %s 还没合进来（PENDING_SOURCES），规则照算' % (r['label'], src)))
                     else:
@@ -3312,7 +3336,7 @@ def migration_check(g, world, solver, visible, check_reach):
             res['problems'].append('%s 的迁移项（v%d）没有证明进度也没有检查' % (where, v))
         for proof in proofs:
             if not isinstance(proof, str) or proof.split(':', 1)[0] != MODID or not os.path.exists(
-                    os.path.join(MAIN_RES, 'data', MODID, 'advancements', *proof.split(':', 1)[1].split('/')) + '.json'):
+                    os.path.join(MAIN_RES, 'data', MODID, 'advancement', *proof.split(':', 1)[1].split('/')) + '.json'):
                 res['problems'].append('%s 的证明进度 %s 没有进度文件（v%d）' % (where, proof, v))
                 continue
             p = pos.get(proof, mains.get(proof))
@@ -3330,7 +3354,7 @@ def migration_check(g, world, solver, visible, check_reach):
         out = res['problems'] if v <= current else res['notes']
         tail = '' if v <= current else '（v%d 还没启用，启用前补上）' % v
         where = '非步骤补发 %s（v%d）' % (grant, v)
-        path = (os.path.join(MAIN_RES, 'data', MODID, 'advancements', *grant.split(':', 1)[1].split('/')) + '.json'
+        path = (os.path.join(MAIN_RES, 'data', MODID, 'advancement', *grant.split(':', 1)[1].split('/')) + '.json'
                 if grant.split(':', 1)[0] == MODID else None)
         if path is None or not os.path.exists(path):
             out.append('%s 没有进度文件%s' % (where, tail))
@@ -3338,7 +3362,7 @@ def migration_check(g, world, solver, visible, check_reach):
             out.append('%s 的进度带 display：补发用的是隐藏进度，不该在进度页出现%s' % (where, tail))
         for proof in it.get('if_any') or []:
             if not isinstance(proof, str) or proof.split(':', 1)[0] != MODID or not os.path.exists(
-                    os.path.join(MAIN_RES, 'data', MODID, 'advancements', *proof.split(':', 1)[1].split('/')) + '.json'):
+                    os.path.join(MAIN_RES, 'data', MODID, 'advancement', *proof.split(':', 1)[1].split('/')) + '.json'):
                 out.append('%s 的证明进度 %s 没有进度文件%s' % (where, proof, tail))
             elif check_reach and not solver.has('adv:' + proof):
                 out.append('%s 的证明进度 %s 做不到%s' % (where, proof, tail))
@@ -3412,15 +3436,15 @@ def main():
     parser.add_argument('--step', action='append', help='打印手册某一步的获取链（分类/条目）')
     parser.add_argument('--brief', action='store_true', help='不列每一步，只列总数和断链')
     parser.add_argument('--out', help='报告另存到这个文件')
-    parser.add_argument('--mc-jar', help='原版 client-extra.jar（原版物品、标签、箱子表）')
-    parser.add_argument('--forge-jar', help='Forge jar（forge 标签）')
+    parser.add_argument('--mc-jar', help='原版资源 jar（原版物品、标签、箱子表）')
+    parser.add_argument('--forge-jar', help='NeoForge jar（c: 等标签）')
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
     args = parser.parse_args()
 
     for need in (LANG_FILE,):
         if not os.path.exists(need):
-            print('找不到 %s：先跑 runData' % os.path.relpath(need, ROOT))
+            print('找不到 %s：先跑 :neoforge:runData' % os.path.relpath(need, ROOT))
             return 2
     mc_jar = find_mc_jar(args.mc_jar)
     forge_jar = find_forge_jar(args.forge_jar)
@@ -3435,8 +3459,8 @@ def main():
 
     out = Tee()
     out.write('源质魔法5 主线可达性检查\n')
-    out.write('原版数据：%s\nForge 数据：%s\n\n' % (mc_jar or '（没找到，原版物品全部按拿得到算、原版标签按有东西算）',
-                                             forge_jar or '（没找到，forge 标签按有东西算）'))
+    out.write('原版数据：%s\nNeoForge 数据：%s\n\n' % (mc_jar or '（没找到，原版物品全部按拿得到算、原版标签按有东西算）',
+                                             forge_jar or '（没找到，NeoForge 标签按有东西算）'))
     if args.cfg:
         cfg_over = {}
         for kv in args.cfg:

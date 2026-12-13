@@ -4,7 +4,7 @@
 
     python tools/gen/mithriline_furnace_recipes.py
 
-输出到 src/main/resources/data/essentialcraft5/recipes/mithriline/furnace/<原料>_to_<产物>.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipe/mithriline/furnace/<原料>_to_<产物>.json，脚本和结果都提交，改表后重跑。
 先删掉目录里旧的 *.json 再写，表里删掉的条目不会留下旧文件。
 
 来源：原作 common/registry/RecipesCore.registerMithrilineFurnace（L101-202，102 条），数值照抄：
@@ -26,7 +26,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'mithriline', 'furnace')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipe', 'mithriline', 'furnace')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'port121'))
+import data as port121  # noqa: E402
 
 EC = 'essentialcraft5:'
 MC = 'minecraft:'
@@ -200,7 +202,7 @@ def main():
         recipe['espe'] = espe
         name = f'{short(rep(ingredient))}_to_{short(result)}'
         with open(os.path.join(OUT, name + '.json'), 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(recipe, f, indent=2, ensure_ascii=False)
+            json.dump(port121.convert_for(f.name, recipe), f, indent=2, ensure_ascii=False)
             f.write('\n')
     print(f'写了 {len(TABLE)} 条配方到 {os.path.relpath(OUT, ROOT)}')
 

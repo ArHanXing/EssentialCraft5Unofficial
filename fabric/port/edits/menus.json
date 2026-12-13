@@ -1,0 +1,127 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalChestBlockEntity.java",
+    "old": "import net.minecraft.world.MenuProvider;",
+    "new": "import com.flameforge.essentialcraft5.shim.network.EmptyMenuProvider;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalChestBlockEntity.java",
+    "old": "extends BlockEntity implements MenuProvider, LidBlockEntity, Clearable",
+    "new": "extends BlockEntity implements EmptyMenuProvider, LidBlockEntity, Clearable"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/block/MachineBlock.java",
+    "old": "            serverPlayer.openMenu(be, pos);",
+    "new": "            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(serverPlayer, be, pos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/block/MRUCoilBlock.java",
+    "old": "        serverPlayer.openMenu(coil, pos);",
+    "new": "        com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(serverPlayer, coil, pos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/block/MRUConverterBlock.java",
+    "old": "            serverPlayer.openMenu(be, buf -> {",
+    "new": "            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(serverPlayer, be, buf -> {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/block/WeaponMakerBlock.java",
+    "old": "            serverPlayer.openMenu(be, buf -> WeaponMakerMenu.writeOpenData(buf, pos, be.gunType()));",
+    "new": "            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(serverPlayer, be, buf -> WeaponMakerMenu.writeOpenData(buf, pos, be.gunType()));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroom.java",
+    "old": "                                p.openMenu(machineBe, machine);",
+    "new": "                                com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, machineBe, machine);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroom.java",
+    "old": "                        p.openMenu(chest, chestPos);",
+    "new": "                        com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, chest, chestPos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroom.java",
+    "old": "                            p.openMenu(ley, pos);",
+    "new": "                            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, ley, pos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomBatch11.java",
+    "old": "            player.openMenu(be, pos);",
+    "new": "            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(player, be, pos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomBatch12.java",
+    "old": "            player.openMenu(provider, pos);",
+    "new": "            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(player, provider, pos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomBatch13a.java",
+    "old": "                p.openMenu(be, checker);",
+    "new": "                com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, be, checker);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomBatch13a.java",
+    "old": "            player.openMenu(be, crucible);",
+    "new": "            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(player, be, crucible);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomCondenser.java",
+    "old": "            player.openMenu(be, pos);",
+    "new": "            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(player, be, pos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomCondenser.java",
+    "old": "                p.openMenu(provider, chest);",
+    "new": "                com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, provider, chest);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomDemon.java",
+    "old": "                    p.openMenu(be, pentacle);",
+    "new": "                    com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, be, pentacle);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomHoanna.java",
+    "old": "                        p.openMenu(table, pos);",
+    "new": "                        com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, table, pos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomModules.java",
+    "old": "            player.openMenu(be, be.getBlockPos());",
+    "new": "            com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(player, be, be.getBlockPos());"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomModules.java",
+    "old": "                p.openMenu(be, dome);",
+    "new": "                com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, be, dome);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomTrials.java",
+    "old": "                p.openMenu(be, chamberChecker);",
+    "new": "                com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, be, chamberChecker);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomVoid.java",
+    "old": "                        p.openMenu(chest, voidPos);",
+    "new": "                        com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, chest, voidPos);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomVoid.java",
+    "old": "                p.openMenu(be, at);",
+    "new": "                com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, be, at);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomVoid.java",
+    "old": "                                p.openMenu(machineBe, machine);",
+    "new": "                                com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(p, machineBe, machine);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/DemonEntity.java",
+    "old": "        serverPlayer.openMenu(new SimpleMenuProvider((id, inventory, p) -> new DemonTradeMenu(id, inventory, this),",
+    "new": "        com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(serverPlayer, new SimpleMenuProvider((id, inventory, p) -> new DemonTradeMenu(id, inventory, this),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/menu/HeldItemMenu.java",
+    "old": "        player.openMenu(new SimpleMenuProvider((id, inventory, p) -> factory.create(id, inventory, hand), title), buf -> buf.writeEnum(hand));",
+    "new": "        com.flameforge.essentialcraft5.shim.network.NetworkHooks.openScreen(player, new SimpleMenuProvider((id, inventory, p) -> factory.create(id, inventory, hand), title), buf -> buf.writeEnum(hand));"
+  }
+]

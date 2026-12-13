@@ -1,0 +1,8 @@
+{
+  "parent": "neoforge:item/default-tool",
+  "gun_type": "gatling",
+  "loader": "essentialcraft5:gun",
+  "textures": {
+    "layer0": "essentialcraft5:item/guns/gatling/gatling_generic"
+  }
+}

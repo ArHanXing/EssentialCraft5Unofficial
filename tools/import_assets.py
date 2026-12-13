@@ -40,7 +40,7 @@ SOURCE_REPO = os.path.join(os.path.dirname(PROJECT), 'EssentialCraft4Unofficial'
 SRC_ASSETS = 'src/main/resources/assets/essentialcraft/'
 OLD_NS = 'essentialcraft'
 NEW_NS = 'essentialcraft5'
-DST_ASSETS = os.path.join(PROJECT, 'src', 'main', 'resources', 'assets', NEW_NS)
+DST_ASSETS = os.path.join(PROJECT, 'common', 'src', 'main', 'resources', 'assets', NEW_NS)
 MAP_FILE = os.path.join(HERE, 'asset_map.tsv')
 
 DIR_RENAMES = [

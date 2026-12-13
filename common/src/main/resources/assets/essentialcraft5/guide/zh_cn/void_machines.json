@@ -1,0 +1,2141 @@
+{
+  "id": "void_machines",
+  "order": 98,
+  "group": "side",
+  "title": "支线 · 虚空机器",
+  "subtitle": "从海纳尔带回的材料能做些什么",
+  "icon": "essentialcraft5:void_core",
+  "if": "cfg:general.hoanna.portal_enabled",
+  "entries": [
+    {
+      "id": "ultra_heat_generator",
+      "title": "{item:essentialcraft5:ultra_heat_generator}",
+      "icon": "essentialcraft5:ultra_heat_generator",
+      "summary": "越烧越热，越热产得越多",
+      "complete": "essentialcraft5:guide/void_machines/ultra_heat_generator",
+      "optional": true,
+      "items": [
+        "essentialcraft5:ultra_heat_generator"
+      ],
+      "_src": [
+        "data/essentialcraft5/recipes/ultragenerators/ultra_heat_generator.json — VRV / CGC / VRV：虚空板 ×4、MRU 反应核 ×2、虚空核心 ×2，中间热力产能器",
+        "data/essentialcraft5/recipes/ultragenerators/ultra_natural_furnace.json、void_machines/magical_furnace.json、void_machines/magical_teleporter.json、ember_forge/ember_forge.json、builder/magical_builder.json — 整章材料表：核心 2/2/1/1/1/1、反应核 2/2/1/1/1/0、虚空板 4/4/2/2/2/2；熔炉、传送器、锻炉各一块永恒物质；熔炉、传送器各 1 个世界交互器，创世神之杖 2 个",
+        "data/essentialcraft5/loot_tables/chests/town_tower.json — 每箱 6~17 次、总权重 343，虚空板 / 虚空核心 / 反应核各权重 6，一箱各约 0.2 个（同 hoanna/relics 的表）",
+        "data/essentialcraft5/recipes/void/void_plating.json — 魔力工作台：1 块虚空石 + 1000 MRU 出 1 块虚空板",
+        "data/essentialcraft5/recipes/magician_table/matter_of_eternity.json — 永恒物质 = #forge:nether_stars + 大 MRU 晶块 ×4",
+        "主线全程虚空核心约 15、反应核 12（第十七~二十一章：第十八章多一台投影台、第十九章的信标和 3 档五芒星的 4 根虚空柱）",
+        "blockentity/LeyCondenserBlockEntity — 下界之星这一档受 machines.ley_condenser.nether_star.ticks 控制（为 0 不能凝），条件写法同 ley/ley_condenser",
+        "blockentity/UltraHeatGeneratorBlockEntity.java:114 step — 升温倍率与耗燃料按升温前的温度选段：< 1000 时 s = 0.1 + 0.0009 × 温度、耗 25 + (s − 0.1) × 80 / 3（25~49）；1000~10000 s = 1、耗 1；> 10000 s = 0.001 + 9990 / 温度、耗 1；温度 += 系数连乘 × s",
+        "blockentity/UltraHeatGeneratorBlockEntity.java:133 generation — 按升温后的温度：< 1000 温度 × 0.01，1000~10000 2 + 温度 × 0.008，> 10000 72 + 温度 × 0.001；不到 1 不出、向下取整；产量里没有系数",
+        "blockentity/HeatGeneratorBlockEntity.java:154 heatFactor / :165 heatModifier — 东南西北隔一格的四格系数连乘，和热力产能器同一份（岩浆 0.95、下界岩 0.75、火 0.7、其它 0.5、空气 0）",
+        "blockentity/UltraHeatGeneratorBlockEntity.java:181 serverTick — :187 有红石信号整台停（温度、燃烧时间不变；:279 showsFlames 客户端同样看红石）；:201 燃烧时间到 0、格子有燃料、MRU 没满才点新燃料，正在烧的存满了照烧、温度照升；:206 每点一个出 1 个魔力炉渣，:207 consumeFuel 岩浆桶还空桶；:146 slotRule 燃料格只收能烧的；:160 isOutputSlot 炉渣格、剩下的空桶可抽",
+        "blockentity/UltraHeatGeneratorBlockEntity.java:65 Config — max_mru 默认 100000、balance 默认 −1、max_heat 默认 0 = 不封顶；:174 getEffectiveHeat：上限只截参与计算的温度，存值不削",
+        "blockentity/RandomBalanceBlockEntity.java applyBalance — balance < 0 时放下后第一次 tick 在 [0, 2) 随机一次并存盘，拆了重放重新随机；≥ 0 时按配置；mru/MRUBalance.java:39 小于 1 冰冻、大于 1 混沌",
+        "温度存在方块实体里，方块掉落是普通物品（不带方块实体数据），拆了重放从 0 开始",
+        "预热数字（四面岩浆 0.95⁴、煤 1600 刻，照 step / generation 逐刻模拟）：第 877 刻（第 15 块煤）起出 1 MRU/t；第 3144 刻、第 65 块煤到 1000°C（10 MRU/t），即约每 48 刻一块；第 14193 刻、第 72 块煤到 1 万°C（82 MRU/t）；煤炭块 8 个 / 岩浆桶 6 桶到 1 万°C；72000 刻约 3.23 万°C、104 MRU/t、108 块；720000 刻约 10.8 万°C、180 MRU/t、513 块；四面下界岩 167 块到 1000°C，四面石头 841 块；没有机器取用时第 7176 刻（约 6 分钟、约 4300°C）存满 10 万（容量是配置，正文只写「几分钟」），手上那块烧完停在 5000 多度；GameTest UltraGeneratorsTests.ultraHeatWarmUp 守着前 140 刻",
+        "原作 TileUltraHeatGenerator L44~128；原作研究书 en_US.lang L666「There is no heat limit too!」",
+        "虚空套装 8 核心 5 反应核（data/essentialcraft5/recipes/void_armor/*.json）；8 + 9 + 8 = 25 个核心 ÷ 每箱约 0.2 ≈ 125 箱（hoanna/relics）",
+        "先做哪台：终极自然熔炉烧原木每刻 machines.ultra_natural_furnace.mru_log（100）；终极热力产能器的数字照本篇「温度和产量」第二张表（12 分钟 82、1 小时 104、10 小时 180）"
+      ],
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "虚空石挡得住辐光。往下再挖三十丈，就够给全城砌一道墙。上头催得很紧。我们挖得太晚了。",
+          "by": "海纳尔矿井刻字"
+        },
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：把[[generators/heat_generator|热力产能器]]升级成{item:essentialcraft5:ultra_heat_generator}。它照样烧燃料，只是多了一项只升不降的<hl>温度</hl>，烧得越久温度越高，产量也越大，热起来以后一台能抵好几台普通产能器。"
+        },
+        {
+          "type": "h",
+          "text": "本章要积攒的稀有材料"
+        },
+        {
+          "type": "p",
+          "text": "从海纳尔带回的虚空材料里，最难得的两样出自海纳尔人末年的手艺。本章的六样东西都要用到第十六章遗迹箱子里的{item:essentialcraft5:void_core}，除创世神之杖外还都要{item:essentialcraft5:void_mru_reactor}，每个箱子平均各开出约 0.2 个，见[[hoanna/relics]]。{item:essentialcraft5:void_plating}倒是不缺，拿虚空石在魔力工作台上就能压出来，见[[hoanna/void_plating]]。"
+        },
+        {
+          "type": "table",
+          "header": [
+            "物品",
+            "虚空核心",
+            "反应核",
+            "虚空板",
+            "其他材料"
+          ],
+          "widths": [
+            4,
+            2,
+            2,
+            2,
+            4
+          ],
+          "rows": [
+            [
+              "[[void_machines/ultra_heat_generator]]",
+              "2",
+              "2",
+              "4",
+              "1 台热力产能器"
+            ],
+            [
+              "[[void_machines/ultra_natural_furnace]]",
+              "2",
+              "2",
+              "4",
+              "1 台自然熔炉"
+            ],
+            [
+              "[[void_machines/magical_furnace]]",
+              "1",
+              "1",
+              "2",
+              "永恒物质、世界交互器"
+            ],
+            [
+              "[[void_machines/magical_teleporter]]",
+              "1",
+              "1",
+              "2",
+              "永恒物质、世界交互器"
+            ],
+            [
+              "[[void_machines/ember_forge]]",
+              "1",
+              "1",
+              "2",
+              "永恒物质"
+            ],
+            [
+              "[[void_machines/magical_builder]]",
+              "1",
+              "—",
+              "2",
+              "2 个世界交互器"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "六样全做需要 8 个核心和 7 个反应核，大约要翻 40 个箱子。主线后面的[[demons]]、[[hologram]]、[[inquisitorium]]和[[computer]]还要用掉约 15 个核心和 12 个反应核，[[gear/void_armor]]另要 8 个核心、5 个反应核，三样加起来大约得开 155 个箱子。先把主线的份额留出来，剩下的再挑最想要的做。"
+        },
+        {
+          "type": "tip",
+          "style": "info",
+          "title": "先做哪台",
+          "if": [
+            "cfg:machines.ultra_natural_furnace.ticks_log",
+            "cfg:machines.ultra_natural_furnace.mru_log"
+          ],
+          "text": "核心只够做一台产能器时，手头有树场这类稳定的原木来源，就选[[void_machines/ultra_natural_furnace]]，原木一放进去就是每刻 {cfg:machines.ultra_natural_furnace.mru_log} MRU。想放着不管、让它越烧越多，就选终极热力产能器，预热 12 分钟后每刻 82，挂机一小时略过 100，十小时约 180。"
+        },
+        {
+          "type": "p",
+          "text": "{item:essentialcraft5:matter_of_eternity}要在魔力工作台上用一颗下界之星和 4 块大 MRU 晶块制作，见[[storage/soul_storage]]。"
+        },
+        {
+          "if": [
+            "cfg:machines.ley_condenser.enabled",
+            "cfg:general.hoanna.portal_enabled",
+            "cfg:machines.ley_condenser.nether_star.ticks>0"
+          ],
+          "type": "p",
+          "text": "下界之星也能用{item:essentialcraft5:ley_condenser}凝聚出来，用不着每颗都去打凋灵，见[[ley/condensing]]。"
+        },
+        {
+          "type": "h",
+          "text": "准备"
+        },
+        {
+          "type": "p",
+          "text": "用 4 块{item:essentialcraft5:void_plating}、2 个{item:essentialcraft5:void_mru_reactor}和 2 个{item:essentialcraft5:void_core}围住中间的一台热力产能器。再备好 4 桶岩浆和预热用的约 72 块煤，煤也可以换成 8 个煤炭块或 6 桶岩浆。"
+        },
+        {
+          "type": "recipe",
+          "item": "essentialcraft5:ultra_heat_generator"
+        },
+        {
+          "type": "structure",
+          "key": {
+            "H": "essentialcraft5:ultra_heat_generator",
+            "L": {
+              "block": "minecraft:lava",
+              "label": "流动的也算"
+            }
+          },
+          "pattern": [
+            "  L  ",
+            "     ",
+            "L H L",
+            "     ",
+            "  L  "
+          ]
+        },
+        {
+          "type": "p",
+          "text": "四周热源的摆法和系数都和热力产能器相同，放在东南西北各隔一格的位置，不过在这里它们<em>只决定升温快慢</em>，不算进产量。四面都是岩浆时升温最快，只要有一面是空气，就完全不会升温。"
+        },
+        {
+          "type": "h",
+          "text": "怎么做"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "放下之前先选好位置，<b>一拆下来温度就归零</b>，换个地方等于从头预热。",
+            "照上图，在东南西北各隔一格的位置倒一格岩浆。",
+            "把要用 MRU 的机器用[[crafting/bound_gem|绑定宝石]]连到它身上，产出的 MRU 才有地方去。",
+            "把燃料放进左边的格子，这一格只收能烧的东西，燃料一放进去，它就开始燃烧、升温。",
+            "等它慢慢热起来，四面岩浆、烧煤的话，约 12 分钟能升到 1 万°C，这时每刻产出 82 MRU。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "界面上「温度」那一行的数字一直在涨，产量也跟着变大。"
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "title": "坑",
+          "text": "预热的头两分半钟烧得飞快，两秒多就烧掉一块煤，一组 64 块正好烧到 1000°C 左右，要记得及时续上。预热期间也得有机器取用 MRU，没有机器取用的话几分钟就会存满，存满以后它不再点燃新燃料，温度也就停住不涨了。"
+        },
+        {
+          "type": "h",
+          "text": "温度和产量"
+        },
+        {
+          "type": "table",
+          "header": [
+            "温度",
+            "每刻产出",
+            "每刻烧掉的燃烧时间"
+          ],
+          "rows": [
+            [
+              "1000°C 以下",
+              "温度 ÷ 100，不足 1 时不产出",
+              "<w>25～49 刻</w>，越热烧得越多"
+            ],
+            [
+              "1000～1 万°C",
+              "2 + 温度 × 0.008，即 10～82",
+              "1 刻，和熔炉一样"
+            ],
+            [
+              "1 万°C 以上",
+              "72 + 温度 ÷ 1000",
+              "1 刻"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "header": [
+            "四面岩浆烧煤",
+            "用掉的煤",
+            "温度",
+            "每刻产出"
+          ],
+          "rows": [
+            [
+              "约 44 秒",
+              "15 块",
+              "100°C",
+              "开始产出 1 MRU"
+            ],
+            [
+              "约 2.6 分钟",
+              "65 块",
+              "1000°C",
+              "10 MRU"
+            ],
+            [
+              "约 12 分钟",
+              "72 块",
+              "1 万°C",
+              "82 MRU"
+            ],
+            [
+              "1 小时",
+              "约 108 块",
+              "约 3.2 万°C",
+              "104 MRU"
+            ],
+            [
+              "10 小时",
+              "约 513 块",
+              "约 10.8 万°C",
+              "180 MRU"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "过了 1000°C，一块煤就能烧足 80 秒。四周热源差一些时预热要慢得多，四面下界岩烧到 1000°C 约需 167 块煤，四面石头约需 841 块。"
+        },
+        {
+          "type": "h",
+          "text": "进阶细节"
+        },
+        {
+          "type": "list",
+          "items": [
+            "每烧一刻，温度升高「四周系数连乘 × 升温倍率」。1000°C 以下倍率从 0.1 慢慢涨到 1，1000～1 万°C 之间是 1，再往上是 9990 ÷ 温度，所以越热升得越慢。",
+            "产量<em>只看温度</em>，热起来以后就算拆掉四周的岩浆，它也照样按当前温度产出，只是不再升温。",
+            "能存 {cfg:machines.ultra_heat_generator.max_mru} MRU。存满时它不再点燃新燃料，正在烧的这块照常燃烧、照常升温，温度不会往下掉，等有机器取用了会接着往上涨。",
+            "收到红石信号时整台机器停下，温度和燃烧进度都保留着。",
+            "每点燃一份燃料，右边的格子里就多一个{item:essentialcraft5:magical_slag}，岩浆桶烧完会留下空桶，炉渣和空桶都能用漏斗抽走。",
+            {
+              "if": "cfg:machines.ultra_heat_generator.max_heat==0",
+              "text": "温度没有上限，烧得越久就升得越高。"
+            },
+            {
+              "if": "cfg:machines.ultra_heat_generator.max_heat>0",
+              "text": "温度最高到 {cfg:machines.ultra_heat_generator.max_heat}°C，到了就不再上升。"
+            },
+            {
+              "if": "cfg:machines.ultra_heat_generator.balance<0",
+              "text": "放下时它会随机得到一个 0～2 之间的平衡值，小于 1 偏{balance:frozen}，大于 1 偏{balance:chaos}，之后不再改变，详见[[start/glossary]]。拆下重放会重新抽取，可温度也会跟着清零，所以先看好平衡值，再开始预热。"
+            },
+            {
+              "if": "cfg:machines.ultra_heat_generator.balance>=0",
+              "text": "它产出的 MRU 平衡值固定是 {cfg:machines.ultra_heat_generator.balance}，见[[start/glossary]]。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<em>想深入</em>：热源系数见[[generators/heat_generator]]，MRU 怎样送进机器见[[crafting/bound_gem]]。"
+        },
+        {
+          "type": "tip",
+          "style": "lore",
+          "text": "原作的研究书介绍它时，特地加了一句「温度也没有上限！」，还说它烧得越热，反而越省燃料。"
+        }
+      ]
+    },
+    {
+      "id": "ultra_natural_furnace",
+      "title": "{item:essentialcraft5:ultra_natural_furnace}",
+      "icon": "essentialcraft5:ultra_natural_furnace",
+      "summary": "烧花、树叶、草和原木来产出 MRU",
+      "complete": "essentialcraft5:guide/void_machines/ultra_natural_furnace",
+      "optional": true,
+      "items": [
+        "essentialcraft5:ultra_natural_furnace"
+      ],
+      "_src": [
+        "data/essentialcraft5/recipes/ultragenerators/ultra_natural_furnace.json — VRV / CGC / VRV，中间自然熔炉",
+        "tools/tags/ecultragenerators.json — flowers = #minecraft:small_flowers；leaves = #minecraft:leaves；grass = #essentialcraft5:natural_furnace_grass（草、蕨、高草丛、大型蕨）+ #minecraft:tall_flowers；logs = #minecraft:logs_that_burn",
+        "blockentity/UltraNaturalFurnaceBlockEntity.java:157 resolve — 花 → 树叶 → 草 → 原木依次判断，后面的覆盖前面的；:173 categoryOf 按 Block.byItem 的默认状态查标签",
+        "blockentity/UltraNaturalFurnaceBlockEntity.java:105~112 — machines.ultra_natural_furnace.ticks_* / mru_*：花 600 × 60、树叶 300 × 70、草 100 × 20、原木 2400 × 100；:83 enabled 两项都 > 0 才收这一类",
+        "blockentity/UltraNaturalFurnaceBlockEntity.java:101 — max_mru 默认 10000（原作注册时 setupConfig 把容量改成通用产能器的值）",
+        "blockentity/UltraNaturalFurnaceBlockEntity.java:207 serverTick — 有红石信号整台停；:222 燃烧时间到 0、MRU 没满才从格子取 1 件点燃（:231），每刻产量在点燃时记下（:229）；烧完不留东西",
+        "blockentity/NaturalFurnaceBlockEntity.java:48~57 — 普通版每刻 10 MRU，花（含高花）600 刻、树苗 900 刻、草 150 刻：小花、草在终极版产得多，高花在终极版按草算反而少",
+        "blockentity/MRUBlockEntity — 漏斗任意面能塞（按 slotRule），isOutputSlot 默认 false 抽不出；格子上限 64",
+        "mru/MRUStorage.java:54 addMRU — 满了就停在上限，多出来的不存",
+        "blockentity/ChargingChamberBlockEntity.java:29 / :62 — 充能仓自己存 5000，每刻给物品充其上限的 1/20；mru/MRULink.java:19 绑定宝石每刻从源头拉满自己，所以充能仓 + 大灵魂储存物品能接住每刻 100 MRU；充进物品的 MRU 机器拉不回去（绑定宝石只认方块里的存储），只能给身上的魔杖、剑这类用（mru/MRUDrain.java:20）",
+        "原作 TileUltraFlowerBurner L99~161（烧周围 ±16 格、往上 32 格的植物，每 80 刻把附近的树苗掉落物种下）；原作研究书 en_US.lang L667"
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：把[[generators/natural_furnace|自然熔炉]]升级成{item:essentialcraft5:ultra_natural_furnace}。它改烧花、树叶、草和原木，每刻产量比普通版高出许多，其中烧原木最划算。"
+        },
+        {
+          "type": "h",
+          "text": "准备"
+        },
+        {
+          "type": "p",
+          "text": "材料和终极热力产能器一样，是 4 块{item:essentialcraft5:void_plating}、2 个{item:essentialcraft5:void_mru_reactor}和 2 个{item:essentialcraft5:void_core}，只是中间换成一台自然熔炉。再砍几组原木留着当燃料。"
+        },
+        {
+          "type": "recipe",
+          "item": "essentialcraft5:ultra_natural_furnace"
+        },
+        {
+          "type": "h",
+          "text": "怎么做"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "放下以后，先把要用 MRU 的机器用[[crafting/bound_gem|绑定宝石]]连到它身上。",
+            "把原木、树叶、花或草放进它唯一的格子，最多放满一组 64 个。",
+            "它一次点燃一件，按这件所属的类别烧上一段时间，每刻产出固定的 MRU，烧完什么也不剩。",
+            "{item:minecraft:hopper}和管道从任意一面都能往里送东西，它只收这几类，接上一条原木流水线就能一直烧下去。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "放进能烧的东西以后火苗亮起来，界面上显示出每刻的产量。"
+        },
+        {
+          "type": "h",
+          "text": "能烧什么"
+        },
+        {
+          "type": "table",
+          "header": [
+            "类别",
+            "一件烧多久",
+            "每刻产出"
+          ],
+          "rows": [
+            {
+              "if": [
+                "cfg:machines.ultra_natural_furnace.ticks_flower",
+                "cfg:machines.ultra_natural_furnace.mru_flower"
+              ],
+              "cells": [
+                "虞美人、蒲公英、郁金香等小花",
+                "{cfg:machines.ultra_natural_furnace.ticks_flower|sec}",
+                "{cfg:machines.ultra_natural_furnace.mru_flower} MRU"
+              ]
+            },
+            {
+              "if": [
+                "cfg:machines.ultra_natural_furnace.ticks_leaves",
+                "cfg:machines.ultra_natural_furnace.mru_leaves"
+              ],
+              "cells": [
+                "树叶",
+                "{cfg:machines.ultra_natural_furnace.ticks_leaves|sec}",
+                "{cfg:machines.ultra_natural_furnace.mru_leaves} MRU"
+              ]
+            },
+            {
+              "if": [
+                "cfg:machines.ultra_natural_furnace.ticks_grass",
+                "cfg:machines.ultra_natural_furnace.mru_grass"
+              ],
+              "cells": [
+                "草、蕨、高草丛、大型蕨和高花",
+                "{cfg:machines.ultra_natural_furnace.ticks_grass|sec}",
+                "{cfg:machines.ultra_natural_furnace.mru_grass} MRU"
+              ]
+            },
+            {
+              "if": [
+                "cfg:machines.ultra_natural_furnace.ticks_log",
+                "cfg:machines.ultra_natural_furnace.mru_log"
+              ],
+              "cells": [
+                "原木，去皮原木和六面树皮的木头也算",
+                "{cfg:machines.ultra_natural_furnace.ticks_log|sec}",
+                "{cfg:machines.ultra_natural_furnace.mru_log} MRU"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "一件的总产出 = 燃烧刻数 × 每刻产出"
+        },
+        {
+          "if": [
+            "cfg:machines.ultra_natural_furnace.ticks_log",
+            "cfg:machines.ultra_natural_furnace.mru_log"
+          ],
+          "type": "p",
+          "text": "一根原木要烧 {cfg:machines.ultra_natural_furnace.ticks_log} 刻，每刻产出 {cfg:machines.ultra_natural_furnace.mru_log} MRU，总产出比其他几类多得多，所以砍树是最好的燃料来源。"
+        },
+        {
+          "type": "p",
+          "text": "向日葵、丁香、玫瑰丛、牡丹等<em>高花都按「草」算</em>，树苗、下界的菌柄、竹子和枯萎的灌木则放不进去。"
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "title": "坑",
+          "text": "它自己只能存 {cfg:machines.ultra_natural_furnace.max_mru} MRU，烧原木时几秒就满，满了以后正在烧的那件<b>多出来的 MRU 就白白烧掉了</b>。机器用得慢的话，可以再绑一台[[storage/charging_chamber]]，往里放一块大的灵魂储存物品，把多出来的 MRU 存起来，留给随身物品用。"
+        },
+        {
+          "type": "h",
+          "text": "进阶细节"
+        },
+        {
+          "type": "list",
+          "items": [
+            "和普通自然熔炉比，小花和草在这里产得更多，高花因为按草算，反倒不如放进普通版里烧。",
+            "存满时它不再点燃新的一件，正在烧的那件照常烧完。",
+            "收到红石信号时停下，燃烧进度保留着。",
+            "漏斗和管道没法把格子里的东西抽出来。",
+            {
+              "if": "cfg:machines.ultra_natural_furnace.balance<0",
+              "text": "放下时它会随机得到一个 0～2 之间的平衡值，界面上看得到，数值不合适就拆下来重新放，详见[[start/glossary]]。"
+            },
+            {
+              "if": "cfg:machines.ultra_natural_furnace.balance>=0",
+              "text": "它产出的 MRU 平衡值固定是 {cfg:machines.ultra_natural_furnace.balance}，见[[start/glossary]]。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<em>想深入</em>：普通版见[[generators/natural_furnace]]，把 MRU 存进随身物品见[[storage/soul_storage]]。"
+        },
+        {
+          "type": "tip",
+          "style": "lore",
+          "text": "在原作里，它会自己到周围十几格内找花草、树叶和原木来烧，还会把附近落在地上的树苗替你种回土里。如今它只烧你放进格子的东西，周围的林子它不再碰。"
+        }
+      ]
+    },
+    {
+      "id": "magical_furnace",
+      "title": "{item:essentialcraft5:magical_furnace}",
+      "icon": "essentialcraft5:magical_furnace",
+      "complete": "essentialcraft5:guide/void_machines/magical_furnace",
+      "optional": true,
+      "items": [
+        "essentialcraft5:magical_furnace"
+      ],
+      "summary": "把东西扔到顶上，熔好的产物落在四个角",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：搭起一座魔力熔炉。把原木、沙子、粗矿这类能进熔炉的东西扔到它顶上，它每 {cfg:machines.magical_furnace.ticks_required|sec}熔好一件，还有一定几率多出一份产物。"
+        },
+        {
+          "type": "h",
+          "text": "准备"
+        },
+        {
+          "type": "list",
+          "items": [
+            "机器本身要用{item:essentialcraft5:magical_screen}、{item:essentialcraft5:void_mru_reactor}、{item:essentialcraft5:world_interactor}、2 块{item:essentialcraft5:magic_fortified_plating}、{item:essentialcraft5:void_core}、2 块{item:essentialcraft5:void_plating}和 1 块{item:essentialcraft5:matter_of_eternity}，配方见下方。",
+            "核心和反应核从哪来见[[hoanna/relics]]，永恒物质要用一颗下界之星，见[[storage/soul_storage]]，其余零件见[[crafting/magician_crafts]]。",
+            "29 块{item:essentialcraft5:void_stone}，颜色不限，见[[hoanna/void_stone]]。",
+            "4 台普通的{item:essentialcraft5:heat_generator}，终极热力产能器代替不了，见[[generators/heat_generator]]。",
+            "一颗连着 MRU 源的{item:essentialcraft5:bound_gem}，见[[crafting/bound_gem]]。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "essentialcraft5:magical_furnace"
+        },
+        {
+          "type": "h",
+          "text": "摆法"
+        },
+        {
+          "type": "structure",
+          "structure": "essentialcraft5:magical_furnace"
+        },
+        {
+          "type": "p",
+          "text": "先铺一层 5×5 的虚空石当地基，把熔炉放在正中那块上，熔炉这一层的四个角各放一块虚空石，再往上一层的四个角各放一台热力产能器。这几台热力产能器只是当架子用，不用点火。"
+        },
+        {
+          "type": "h",
+          "text": "怎么做"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "右键熔炉，把绑定宝石放进它唯一的格子给它供能。结构没搭对时，鼠标移到界面的状态条上，就能看到是哪一格不对。",
+            "站在旁边，把要熔的东西扔到熔炉顶上，一次扔一整组也行。",
+            "每熔好一件，产物落在东南角那台热力产能器的顶上，{item:essentialcraft5:magical_slag}落在东北角。",
+            "隔一段时间回来，把四个角上的东西捡走。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "界面上的状态写着「熔炼中」，扔上去的东西一件件变少，东南角出现产物，东北角出现魔力炉渣。"
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "title": "坑",
+          "text": "某个角上堆了 8 堆以上的掉落物时，它会停下来，状态显示「出口堆满了」，把东西拿走它就接着熔。掉在地上的东西放久了会消失，扔上去一大箱以后最好守在附近。"
+        },
+        {
+          "type": "h",
+          "text": "数值"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "熔一件",
+              "{cfg:machines.magical_furnace.ticks_required|sec}"
+            ],
+            [
+              "耗能",
+              "熔炼时每刻 {cfg:machines.magical_furnace.mru_usage} MRU"
+            ],
+            [
+              "能存",
+              "{cfg:machines.magical_furnace.max_mru} MRU"
+            ],
+            [
+              "多出一份产物",
+              "{cfg:machines.magical_furnace.double_output_chance|pct}，落在西北角"
+            ],
+            [
+              "魔力炉渣",
+              "每件 1 个，落在东北角，另有 {cfg:machines.magical_furnace.double_slag_chance|pct}的几率再多 1 个，落在西南角"
+            ],
+            [
+              "经验",
+              "没有"
+            ]
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "info",
+          "title": "选哪台熔炉",
+          "text": "专门加工矿石和粗矿的话，{item:essentialcraft5:magmatic_smeltery}更划算，见[[magmatic/smeltery]]。魔力熔炉的长处是什么都能熔，不用岩浆，熔得也快。{item:essentialcraft5:magic_magmatic_furnace}和它名字相近，其实是岩浆熔炉的一档，见[[magmatic/furnace_upgrades]]。"
+        },
+        {
+          "type": "h",
+          "text": "进阶细节"
+        },
+        {
+          "type": "list",
+          "items": [
+            "熔到一半 MRU 不够时，进度会停住，补上以后接着熔，已经花掉的不会白费。只有换了一种东西、顶上空了或者结构缺了一块，进度才从头算起。",
+            "收到红石信号时停下，进度保留着。",
+            "产物会先并进旁边同种的那一堆，所以一个角上通常只有一两堆。",
+            "想自动收取，可以在旁边放一台[[logistics/magical_hopper]]，装上只放行产物和炉渣的过滤器，见[[logistics/filters]]。不装过滤器的话，它会连你扔在顶上等着熔的东西也一起搬走。",
+            "湿海绵和各种粉不会多出产物，炉渣照常产出，这样就没法靠「熔完再泡水」「磨成粉再熔」凭空多出东西。",
+            "只许别人拾取的掉落物和展示用的掉落物，它都不会碰。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "lore",
+          "text": "原作研究书给它起的副标题是「不是地狱里那种」。同一时期另一个魔法模组里也有一座吞掉落物的大熔炉，这句话多半是在跟它划清界线。"
+        }
+      ],
+      "_src": [
+        "registry/ECVoidMachines.java:106 — 结构：下一层 5×5 虚空石、同层四角虚空石、上一层四角普通热力产能器（终极热力产能器不算，L91），虚空石合计 29",
+        "data/essentialcraft5/recipes/void_machines/magical_furnace.json — SRI / PCP / VEV：魔力屏幕、MRU 反应核、世界交互器 / 魔力强化板 ×2、虚空核心 / 虚空板 ×2、永恒物质",
+        "data/essentialcraft5/recipes/magician_table/matter_of_eternity.json — 永恒物质 = 下界之星 + 大 MRU 晶块 ×4",
+        "blockentity/MagicalFurnaceBlockEntity.java:60 Config — max_mru 默认 50000（DEVICE_MAX_MRU × 10）；mru_usage 默认每刻 25；ticks_required 默认 20 刻；double_output_chance / double_slag_chance 默认 0.3 / 0.1",
+        "blockentity/MagicalFurnaceBlockEntity.java:210 serverTick — 有红石停机、进度留着（L211）；L237 MRU 不够进度冻结；L215~229 没成形 / 没输入 / 换种类清零",
+        "blockentity/MagicalFurnaceBlockEntity.java:324 findInput — 输入范围从机器本格起往上两格高，下半格是机器本身，实际只吃顶面上那一格；L349 usable 跳过永远捡不起来的和指定了别人拾取的",
+        "blockentity/MagicalFurnaceBlockEntity.java:112 — 四个落点：产物 (+2,+2,+2) 东南、多出的产物 (−2,+2,−2) 西北、炉渣 (+2,+2,−2) 东北、多出的炉渣 (−2,+2,+2) 西南",
+        "blockentity/MagicalFurnaceBlockEntity.java:285 — 这件东西可能落到的角（几率为 0 的不看）1 格内 ≥ 8 个掉落物实体（OUTPUT_LIMIT，L105）就暂停，先看角再掷骰；L440 drop 先并进附近同种、没满的掉落物，并进去的那堆寿命延长",
+        "blockentity/MagicalFurnaceBlockEntity.java:269 — 输入在 essentialcraft5:magical_furnace_no_bonus 里不多出产物；标签默认成员 tools/tags/ecvoidmachines.json（湿海绵、#forge:dusts）",
+        "client/screen/MagicalFurnaceScreen.java:48 — 结构不完整时状态条的悬停提示列出不对的那一格（structure.essentialcraft5.mismatch，details 只在 StatusBar.tooltip 里）；状态文字 tools/lang/keys/ecvoidmachines.json（熔炼中、出口堆满了）",
+        "原作 en_US.lang L623 — 研究书副标题 Not an Infernal one（L650 另有正文页）",
+        "blockentity/MagicalHopperBlockEntity.java:147 transfer — 魔力漏斗收 radius（默认 3）格内的掉落物，只跳过前方那格里的和过滤器不放行的，所以会把熔炉顶上的输入一起搬走",
+        "recipe/OreSmeltingRecipe.java:41 — 冶炼炉矿石 → 掉落数 × 2 个合金、每个合金炼 2 个成品，粗矿减半；魔力熔炉按原版熔炼配方 1 个 + 30% 多一份",
+        "data/essentialcraft5/advancements/guide/void_machines/magical_furnace.json — structure_formed，结构 essentialcraft5:magical_furnace"
+      ]
+    },
+    {
+      "id": "magical_teleporter",
+      "title": "{item:essentialcraft5:magical_teleporter}",
+      "icon": "essentialcraft5:magical_teleporter",
+      "complete": "essentialcraft5:guide/void_machines/magical_teleporter",
+      "optional": true,
+      "items": [
+        "essentialcraft5:magical_teleporter"
+      ],
+      "summary": "站上去，就能传到宝石记下的方块上",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：搭起一座魔力传送器。站上去等它蓄满能量，你就会被传到一颗绑定宝石记下的那个方块顶上，同一个世界里多远都行。"
+        },
+        {
+          "if": "cfg:machines.magical_teleporter.allow_dimensional",
+          "type": "p",
+          "text": "它还能跨维度传送，主世界、下界、末地和海纳尔之间都能直接往来。"
+        },
+        {
+          "type": "p",
+          "if": [
+            "cfg:machines.magical_teleporter.allow_dimensional",
+            "cfg:general.matrix_rank.enabled",
+            "cfg:general.matrix_rank.gates.hoanna_portal>0"
+          ],
+          "text": "不过要往海纳尔传送，你得有矩阵 {cfg:general.matrix_rank.gates.hoanna_portal} 阶，不够时传送器不送你过去。从海纳尔传出来不看矩阵阶。"
+        },
+        {
+          "type": "h",
+          "text": "准备"
+        },
+        {
+          "type": "list",
+          "items": [
+            "机器本身的配方和魔力熔炉一样，只是两侧换成{item:essentialcraft5:magic_plate}，淡青板、米斯莱板或恶魔板也行，同样要一块{item:essentialcraft5:matter_of_eternity}。",
+            "36 块{item:essentialcraft5:void_stone}和 4 块{item:essentialcraft5:magic_plating}，颜色都不限，见[[hoanna/void_stone]]和[[alloys/plating]]。",
+            "两颗{item:essentialcraft5:bound_gem}，一颗连着 MRU 源，另一颗绑在目的地的方块上，见[[crafting/bound_gem]]。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "essentialcraft5:magical_teleporter"
+        },
+        {
+          "type": "h",
+          "text": "摆法"
+        },
+        {
+          "type": "structure",
+          "structure": "essentialcraft5:magical_teleporter"
+        },
+        {
+          "type": "p",
+          "text": "传送器所在的这一层铺成 5×5，正东、正南、正西、正北各隔一格的那四块是魔力护板，其余都是虚空石。"
+        },
+        {
+          "type": "p",
+          "text": "往上的两层，每层在四条边上各放两块虚空石，围成四对柱子，四个角和正中间空着，传送器正上方留出两格高的空间给人站。"
+        },
+        {
+          "type": "h",
+          "text": "怎么做"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "拿绑定宝石右键目的地的方块记下落点，传送时你会落在它顶上，点的是草或薄雪时落在下面那块地上。要点机器、箱子这类能打开的方块，得潜行右键。",
+            "右键传送器，左边的格子放连着 MRU 源的宝石，右边的格子放记着落点的宝石。鼠标移到界面的状态条上，能看到这一趟要花多少 MRU，落点能不能站人。",
+            "站到传送器正上方别动，状态会从「就绪」变成「蓄能中」，蓄能 {cfg:machines.magical_teleporter.ticks_required|sec}后就把你传过去。",
+            "要是正好落在另一台传送器上，得先走下来再站上去，它才会重新蓄能，传送没成功时也一样。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "一声烟花炸响，你已经站在那个方块顶上，传送器也扣掉了这一趟的 MRU。"
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "title": "坑",
+          "text": "蓄满时它会检查落点，脚下要有能站稳的方块，头顶两格要空着，不能有岩浆、火、仙人掌、细雪这类伤人的方块，那里还得是你有权改动方块的地方。下界的基岩顶上去不了。落点不合格时不会传送，也不扣 MRU，界面上会写明原因，走下来改好再站上去就行。"
+        },
+        {
+          "type": "tip",
+          "style": "info",
+          "title": "来回怎么走",
+          "text": "一座传送器只管单程。要往返就在两头各建一座，拿宝石潜行右键对面那座，把它设成目的地，传过去以后先走下来，再站上去就能传回来。每座都要一块永恒物质，先算算下界之星够不够。"
+        },
+        {
+          "type": "h",
+          "text": "费用"
+        },
+        {
+          "type": "formula",
+          "text": "同一个世界：{cfg:machines.magical_teleporter.mru_usage} × 东西、上下、南北三个方向的距离之和 ÷ 3 MRU，最多 {cfg:machines.magical_teleporter.max_mru}"
+        },
+        {
+          "type": "p",
+          "text": "比如往东 60 格、往北 30 格，距离之和是 90，一趟就要 {cfg:machines.magical_teleporter.mru_usage|mul:30} MRU。距离从传送器算到宝石记下的那个方块。"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "蓄能",
+              "{cfg:machines.magical_teleporter.ticks_required|sec}"
+            ],
+            [
+              "容量",
+              "{cfg:machines.magical_teleporter.max_mru} MRU"
+            ],
+            {
+              "if": "cfg:machines.magical_teleporter.allow_dimensional",
+              "cells": [
+                "前往其他维度",
+                "存满才能出发，一次扣光 {cfg:machines.magical_teleporter.max_mru} MRU"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": "进阶细节"
+        },
+        {
+          "type": "list",
+          "items": [
+            "MRU 不够这一趟时，进度会停住，补上后接着蓄能。中途换了人、宝石被拿走或者结构被拆，进度就从头算起。",
+            "收到红石信号时进度停住。",
+            "骑着东西或者身上驮着别的生物时都传送不了，得先下来。",
+            "放在别人领地里的传送器，只有在那里有权限的人站上去才会蓄能。",
+            "蓄能期间它会先把落点那一片区域加载好，到点时还没加载完就再等几秒，还等不到就算这一趟失败。",
+            {
+              "if": "cfg:machines.magical_teleporter.generate_corruption",
+              "text": "每传送一次会向周围泄漏 0～{cfg:machines.magical_teleporter.max_corruption_gen} MRU，见[[crafting/corruption]]。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<em>想深入</em>：宝石的绑定和解绑见[[crafting/bound_gem]]，给它供能的主力可以选[[void_machines/ultra_heat_generator]]。"
+        },
+        {
+          "type": "tip",
+          "style": "lore",
+          "text": "原作的研究书管它叫「传送门」，还接连打了好几个感叹号，强调它能去<em>别的维度</em>。"
+        }
+      ],
+      "_src": [
+        "registry/ECVoidMachines.java:94 — 结构：机器层 5×5，正四向距离 2 是魔力护板、其余虚空石；上两层各 8 块虚空石（合计虚空石 36、护板 4）；正文的「5×5」是结构尺寸，不是 max_corruption_gen",
+        "data/essentialcraft5/recipes/void_machines/magical_teleporter.json — SRI / PCP / VEV，P = #essentialcraft5:plates/magic（src/generated/…/tags/items/plates/magic.json：魔力板、淡青板、米斯莱板、恶魔板），E = 永恒物质",
+        "blockentity/MagicalTeleporterBlockEntity.java:100 Config — max_mru 默认 50000；mru_usage 默认 500；ticks_required 默认 250 刻；allow_dimensional 默认开；generate_corruption 默认关、max_corruption_gen 默认 5",
+        "blockentity/MagicalTeleporterBlockEntity.java:318 cost — 跨维度 = 容量；同维度 (int)(mru_usage × 三轴距离和 / 3)，封顶容量；距离按传送器到宝石坐标",
+        "blockentity/MagicalTeleporterBlockEntity.java:334 serverTick — 站上去：脚在机器正上方那格的真玩家；L366 先走下来；L371 骑乘或有乘客不蓄能；L376 有红石冻结；L388 不能动传送器那格不蓄能；L398 MRU 不够冻结；换人清零",
+        "blockentity/MagicalTeleporterBlockEntity.java:436 — 到点检查；没加载 / 权限没结论最多再等 100 刻（MAX_WAIT，L187），超时失败；L452 传送、L456 清摔落、L457 成功才扣；L458 generate_corruption 开着时 ECCorruption.randomIncreaseAt 漏 0~max_corruption_gen",
+        "blockentity/MagicalTeleporterBlockEntity.java 类注释 — 传成以后落在另一台传送器上、或这次失败了，要先走下来一次；蓄能中给目的地加临时区域票（半径 1、300 刻过期、每 200 刻续）",
+        "teleport/ECTeleport.java:75 check — 脚下要有碰撞形状（点在草、薄雪这类可替换的薄东西上看下面那格）、有天花板的维度不高过逻辑高度（下界顶传不上去）、站立碰撞箱无碰撞、没有会伤人的方块、落脚格和脚下格都要有权限",
+        "client/screen/MagicalTeleporterScreen.java:51~65 — 界面列出不对的结构格、这一趟费用（cost / cost_dimension）、落点预览、蓄能进度；状态文字 tools/lang/keys/ecvoidmachines.json（就绪、蓄能中）",
+        "item/BoundGemItem.java:94 useOn — 右键任意自己能动的方块就绑定；已绑定的不再绑，潜行右键空气解绑（:129）；block/MachineBlock.java:83 机器不潜行右键是打开界面（宝石的 useOn 轮不到），所以绑到另一台传送器、别的机器上要潜行右键",
+        "client/screen/MagicalTeleporterScreen.java:20 — 状态条上只写状态 / 蓄能百分比，费用、落点预览、不对的结构格在悬停提示里",
+        "data/essentialcraft5/advancements/guide/void_machines/magical_teleporter.json — structure_formed，结构 essentialcraft5:magical_teleporter"
+      ]
+    },
+    {
+      "id": "magical_builder",
+      "title": "创世神之杖",
+      "icon": "essentialcraft5:magical_builder_fill",
+      "summary": "圈出一片选区，一次填满、清空或替换整片方块",
+      "complete": "essentialcraft5:guide/void_machines/magical_builder",
+      "optional": true,
+      "items": [
+        "essentialcraft5:magical_builder_fill",
+        "essentialcraft5:magical_builder_clear",
+        "essentialcraft5:magical_builder_clear_matching",
+        "essentialcraft5:magical_builder_clear_others",
+        "essentialcraft5:magical_builder_replace_all"
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：做一根创世神之杖，把一片方块一次填满、清空或者换成另一种。它属于二阶，比一阶的[[gear/paving_wand|铺设魔杖]]多了四种清除和替换的模式、竖墙和沿面两种形状，一次能动的格子也多得多。它靠 MRU 干活，拆下来的东西直接进背包。"
+        },
+        {
+          "type": "h",
+          "text": "准备"
+        },
+        {
+          "type": "p",
+          "text": "需要 2 个{item:essentialcraft5:world_interactor}、2 块{item:essentialcraft5:void_plating}、1 个{item:essentialcraft5:void_core}、2 个{item:essentialcraft5:whitelist_filter}、1 把{item:essentialcraft5:magical_digger}和 1 块{item:essentialcraft5:magic_plate}，最后一样换成淡青板、米斯莱板或恶魔板也行。刚做出来时是填充模式、两点形状。"
+        },
+        {
+          "type": "recipe",
+          "recipe": "essentialcraft5:builder/magical_builder"
+        },
+        {
+          "type": "p",
+          "text": "世界交互器在普通工作台上就能做，见[[crafting/magician_crafts]]，虚空板和核心分别见[[hoanna/void_plating]]和[[hoanna/relics]]，过滤器见[[logistics/filters]]，挖掘器见[[gear/magical_digger]]。"
+        },
+        {
+          "type": "p",
+          "text": "已经有铺设魔杖的话，用它顶替配方里任意一个白名单过滤器，就能直接升成创世神之杖，存着的 MRU、选定方块和装着的模块都会留下。"
+        },
+        {
+          "type": "recipe",
+          "recipe": "essentialcraft5:builder/magical_builder_from_paver",
+          "caption": "上下两个过滤器顶替哪一个都可以"
+        },
+        {
+          "type": "h",
+          "text": "怎么做"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "拿着魔杖右键一个方块定下第一个角，再右键另一个方块定下第二个角，两个角之间的长方体就是选区，主手拿着魔杖时它会用品红色的框标出来。",
+            "潜行右键一个方块，就把它<hl>选定</hl>了，填充和全部替换放的就是它，清除选定方块、清除选定以外这两种模式也拿它来比对。",
+            "填充、全部替换这类要放方块的模式，得先在身上备好选定方块对应的物品，再对着空气右键开工。魔杖逐格施工，期间要一直拿着它，人也要留在附近。",
+            "想停下就潜行对着空气右键。没在施工时这样做会清掉两个角，选定的方块还留着，两个角都设好以后想重新框选，也要先这样清一次。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "主手拿着魔杖时看得到品红色的选区框，对着空气右键以后开始施工，做完时会报告改了多少格。"
+        },
+        {
+          "type": "p",
+          "text": "铺面、直线两种形状，魔杖键、蓝图台、材料从哪里取、撤销的用法，都和铺设魔杖一样，见[[gear/paving_wand]]。"
+        },
+        {
+          "type": "h",
+          "text": "三阶对照"
+        },
+        {
+          "type": "p",
+          "text": "这类魔杖分三阶：一阶是[[gear/paving_wand|铺设魔杖]]，二阶是这一根，三阶是在魔力工作台里升格而成的[[void_machines/ascended_builder|创世神之杖·升格]]。"
+        },
+        {
+          "type": "table",
+          "header": [
+            "项目",
+            "一阶",
+            "二阶",
+            "三阶"
+          ],
+          "widths": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "rows": [
+            [
+              "模式",
+              "只有填充",
+              "<t>5</t> 种",
+              "<t>5</t> 种"
+            ],
+            [
+              "形状",
+              "两点、铺面、直线",
+              "再加竖墙、沿面",
+              "同二阶"
+            ],
+            [
+              "一次最多",
+              "{cfg:general.builder.paver.max_volume} 格",
+              "{cfg:general.builder.max_volume} 格",
+              "{cfg:general.builder.ascended.max_volume} 格"
+            ],
+            [
+              "边长",
+              "{cfg:general.builder.paver.max_side} 格",
+              "{cfg:general.builder.max_side} 格",
+              "{cfg:general.builder.ascended.max_side} 格"
+            ],
+            [
+              "两个角最远",
+              "{cfg:general.builder.paver.max_point_distance} 格",
+              "{cfg:general.builder.max_point_distance} 格",
+              "{cfg:general.builder.ascended.max_point_distance} 格"
+            ],
+            [
+              "施工距离",
+              "{cfg:general.builder.paver.max_reach} 格",
+              "{cfg:general.builder.max_reach} 格",
+              "{cfg:general.builder.ascended.max_reach} 格"
+            ],
+            [
+              "每刻最多",
+              "{cfg:general.builder.paver.cells_per_tick} 格",
+              "{cfg:general.builder.cells_per_tick} 格",
+              "{cfg:general.builder.ascended.cells_per_tick} 格"
+            ],
+            [
+              "每格 MRU",
+              "放 <t>25</t>",
+              "放 <t>25</t>、拆 <t>250</t>、换 <t>300</t>",
+              "放 {cfg:general.builder.ascended.cost_multiplier|mul:25|int}、拆 {cfg:general.builder.ascended.cost_multiplier|mul:250|int}、换 {cfg:general.builder.ascended.cost_multiplier|mul:300|int}"
+            ],
+            [
+              "自带 MRU",
+              "<t>5000</t>",
+              "<t>5000</t>",
+              "<t>20000</t>"
+            ],
+            {
+              "if": "cfg:general.builder.undo_window_seconds>0",
+              "cells": [
+                "可撤销",
+                "最近 <t>1</t> 次",
+                "最近 <t>1</t> 次",
+                "最近 <t>3</t> 次"
+              ]
+            },
+            [
+              "模块槽",
+              "<t>2</t>",
+              "<t>3</t>",
+              "<t>4</t>"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "装上模块以后，上限还会变化，见[[void_machines/builder_module]]。"
+        },
+        {
+          "type": "h",
+          "text": "五种模式"
+        },
+        {
+          "type": "table",
+          "header": [
+            "模式",
+            "做什么",
+            "每格 MRU"
+          ],
+          "widths": [
+            3,
+            6,
+            2
+          ],
+          "rows": [
+            [
+              "填充",
+              "只往空气格里放选定方块",
+              "<t>25</t>"
+            ],
+            [
+              "清除",
+              "拆掉范围里的所有方块，不需要选定方块",
+              "<t>250</t>"
+            ],
+            [
+              "清除选定方块",
+              "只拆掉和选定方块同种的方块",
+              "<t>250</t>"
+            ],
+            [
+              "清除选定以外",
+              "拆掉选定方块以外的方块",
+              "<t>250</t>"
+            ],
+            [
+              "全部替换",
+              "在空气、水和岩浆格里放上选定方块，其他方块换成它，已经是它的保持不动",
+              "放 <t>25</t>，换 <t>300</t>"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "表里的 MRU 是二阶的价，三阶见上一节。"
+        },
+        {
+          "type": "tip",
+          "style": "info",
+          "title": "换模式",
+          "text": "在工作台里单独放一根魔杖，它就会换到下一个模式，依次是填充 → 清除 → 清除选定方块 → 清除选定以外 → 全部替换 → 填充。也可以在蓝图台的「范围」页里直接点选。存着的 MRU、两个角、选定方块和模块都不会丢。"
+        },
+        {
+          "type": "h",
+          "text": "竖墙"
+        },
+        {
+          "type": "p",
+          "text": "二阶起多了两种形状，<hl>竖墙</hl>和<hl>沿面</hl>，都在蓝图台的「范围」页里切换，右键一下就开工。填充时，竖墙从点中那一面外侧的格子起往上砌，以准星为中心沿视线的左右方向展开。清除和替换时从点中的那一格本身算起，详见下文「清除和替换时的范围」。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "默认宽 <t>5</t>、高 <t>4</t>。按住魔杖键滚动滚轮调宽度，同时按住潜行调高度；宽是偶数时多出的一格在右手边。",
+            "点中方块的底面时，墙从它下方那格起往下砌，可以贴着天花板往下挂。",
+            "对着空气右键时，墙立在身前一格，从脚下这一层起往上砌。",
+            "宽和高都不超过边长上限，宽乘高不超过一次最多的格数，超了先压低高度。"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "沿面"
+        },
+        {
+          "type": "p",
+          "text": "沿面点中一个方块的一个面，顺着和它相连的同种方块，把这一面外侧的那一层全部铺满，适合给起伏的地面盖一层、给整面墙贴一层。沿面的范围由相连的方块决定，没有尺寸可调。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "连在一起的条件：方块种类相同，朝同一方向的那一面露在外面，外侧是空气、草、水这类能被替换的东西。高低差一格的也算连着，差两格以上的不算。",
+            "以点中处为中心，整片的外框每边不超过边长上限，格数不超过一次最多的格数；超出时只铺离点中处最近的部分，开工提示里会写明。",
+            "右键以后魔杖先<hl>测量</hl>几刻，找出相连的这一片再开工，期间准星下方显示「测量中」。测量期间再右键不会重复开工，潜行对着空气右键可以取消。",
+            "点中的面被别的方块挡住时，这一面不能沿着铺，会有提示。"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "瞄准距离"
+        },
+        {
+          "type": "p",
+          "text": "铺面、竖墙和沿面可以对准施工距离以内的方块。准星对着远处的方块时，那里照样标出要动的范围，右键就在那里开工。施工距离见上文的档位表。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "两点和直线不能远距离瞄准，仍按平常的交互距离点方块。",
+            "远处点中的那一面要看得清。中间被别的方块挡住、或者离得太远对不准时，会提示「看不清那一面」，换个角度再点。",
+            "整片范围仍要在施工距离以内，所在的区块也要已经加载。"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "清除和替换时的范围"
+        },
+        {
+          "type": "p",
+          "text": "清除、清除选定方块、清除选定以外和全部替换都作用于已有的方块，所以在这几种模式下，铺面、直线和竖墙从点中的那一格本身算起，不从它外侧那格算起。"
+        },
+        {
+          "type": "list",
+          "items": [
+            "铺面点中顶面或底面时，处理的是点中那格所在的一层，以这一格为中心；点中侧面时，处理的是从点中那格起往方块里面延伸的一层。",
+            "竖墙点中顶面或侧面时，从点中那格起往上；点中底面时，从点中那格起往下。点中侧面时，墙沿点中的这一面左右展开，处理的就是这面墙。",
+            "直线从点中那格起，仍沿面朝的方向延伸。",
+            "对着空气右键时，起点和填充模式相同。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "沿面在这几种模式下作用于相连的那一层方块本身，可以把一整片地表或墙皮剥掉、换掉。填充模式不受影响，照旧铺在外侧。"
+        },
+        {
+          "type": "h",
+          "if": "cfg:general.builder.undo_window_seconds>0",
+          "text": "撤销"
+        },
+        {
+          "type": "list",
+          "if": "cfg:general.builder.undo_window_seconds>0",
+          "items": [
+            "按住魔杖键再右键，或者点蓝图台底栏的「撤销上一次」，撤销上一次放置，规则见[[gear/paving_wand]]。二阶只能撤销最近的一次，三阶可以依次撤销最近 3 次。",
+            "清除类模式拆掉的方块不能撤销。全部替换只撤销放下的那部分，被换掉的原方块不会回来。",
+            "上一单是清除时，不论清除做完没有，按住魔杖键右键和「撤销上一次」都不会去撤更早的放置，只提示「上一次是清除，清除的结果无法撤销」。清除之后再放下的那一单照常可以撤销。"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "MRU 从哪里来"
+        },
+        {
+          "type": "p",
+          "text": "魔杖自己能存 5000 MRU，刚做出来时是空的，可以放进[[storage/charging_chamber]]充能。用的时候先扣身上储存物品里的 MRU，不够了才扣魔杖自己的，储存物品见[[storage/soul_storage]]。"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "填满最大的一片",
+              "{cfg:general.builder.max_volume|mul:25} MRU"
+            ],
+            [
+              "拆光最大的一片",
+              "{cfg:general.builder.max_volume|mul:250} MRU"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "魔杖自己那 5000 MRU 只够拆 20 格，大工程最好带上灵魂储存物品，一块{item:essentialcraft5:matter_of_eternity}就能存 100 万。MRU 只按<em>做成的格子</em>扣，空气格和跳过的格子都不扣。"
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "title": "坑",
+          "text": "别人领地里的格子不会被改动，也不扣 MRU，可被拒的格子累计到 {cfg:general.builder.denied_limit} 格时魔杖就会停下。碰到第一格被拒以后，后面的格子会先问一声能不能动再放，不会一格格去撞，所以框选时要避开别人的领地。整单做完时，提示里会写明有几格因为没有权限未改动。基岩、屏障，以及箱子、熔炉、告示牌、机器这类方块，哪种模式都不会碰，清除时水和岩浆也会跳过。"
+        },
+        {
+          "type": "p",
+          "if": [
+            "cfg:general.builder.denied_streak_limit>0",
+            "cfg:general.builder.probe_after_denied"
+          ],
+          "text": "有的领地允许拆、不允许放，先问时放行，真放时却被拒；连续 {cfg:general.builder.denied_streak_limit} 格真放或真拆被拒时，魔杖同样会停下，中间只要成功改动一格就重新计数。用全部替换时，这类领地里的格子会被拆掉、放不上新方块，结束提示里会另起一行写明几格只拆未放。"
+        },
+        {
+          "type": "h",
+          "text": "进阶细节"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "一次最多",
+              "{cfg:general.builder.max_volume} 格"
+            ],
+            [
+              "两个角最远",
+              "{cfg:general.builder.max_point_distance} 格"
+            ],
+            [
+              "施工距离",
+              "{cfg:general.builder.max_reach} 格以内"
+            ],
+            [
+              "速度",
+              "每刻最多 {cfg:general.builder.cells_per_tick} 格"
+            ],
+            [
+              "铺面、直线、竖墙边长",
+              "最多 {cfg:general.builder.max_side} 格"
+            ],
+            {
+              "if": "cfg:general.builder.material_pause_seconds>0",
+              "cells": [
+                "材料用完后等",
+                "{cfg:general.builder.material_pause_seconds} 秒"
+              ]
+            },
+            {
+              "if": "cfg:general.builder.undo_window_seconds>0",
+              "cells": [
+                "撤销时限",
+                "{cfg:general.builder.undo_window_seconds} 秒"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "拆下来的东西进背包，放不下的掉在脚下；装了回收模块时先进随身容器，见[[void_machines/builder_module]]。掉什么按方块自己的掉落表算，不管工具合不合适，也不带附魔效果，所以石头给圆石，钻石矿给 1 颗钻石，玻璃、冰这类要精准采集才会掉的方块，拆了就没了。",
+            "门、高花和伸出的活塞会整个拆下来。清除时从最上一层往下拆，沙子、砂砾就不会塌下来。",
+            "门、床、高花，以及箱子、告示牌、营火、机器这类方块都不能选定。全部替换时，某一格要是能拆不能放，就会留成空气，按拆除扣 MRU。",
+            "副手拿着一种方块时，填充和全部替换放的就是副手这种，不用重新选定。",
+            "放下的方块朝向、立不住的格子、会掉落的方块、排队和创造模式的规则，和铺设魔杖相同，见[[gear/paving_wand]]。创造模式下拆下来的东西也不会给。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<em>想深入</em>：三阶的升格见[[void_machines/ascended_builder]]，模块见[[void_machines/builder_module]]；如果只是挖矿、不需要圈选区，[[gear/magical_digger]]更顺手。"
+        },
+        {
+          "type": "tip",
+          "style": "lore",
+          "text": "原作研究书给它的副标题只有一行代码「world.edit();」，正文头一句说这把法杖几乎无所不能，接着叮嘱能力越大，责任越大。"
+        }
+      ],
+      "_src": [
+        "data/essentialcraft5/recipes/builder/magical_builder.json — RVC / FDV / MFR：世界交互器 ×2、虚空板 ×2、虚空核心、白名单过滤器 ×2、魔力挖掘器、#essentialcraft5:plates/magic",
+        "data/essentialcraft5/recipes/builder/magical_builder_from_paver.json、magical_builder_from_paver_lower.json — 铺设魔杖顶替上 / 下白名单过滤器，crafting_shaped_keep_nbt，NBT（MRU、选定方块、模块）照抄，产物填充模式",
+        "data/essentialcraft5/recipes/materials/world_interactor.json — 世界交互器是普通工作台的无序配方",
+        "item/BuilderTier.java — 三档数值表；:83 defaultShape 二 / 三阶默认两点；:38 自带 MRU 5000 / 5000 / 20000、撤销栈深 1 / 1 / 3、模块槽 2 / 3 / 4；:121 三阶花费 = 原价 × cost_multiplier 向下取整",
+        "registry/ECBuilder.java:125 PAVER_DEFAULTS、:127 ASCENDED_DEFAULTS（16384、96、96、96、128、0.8）；general.builder 二阶 max_volume 4096、max_side 48、max_point_distance 48、max_reach 64、cells_per_tick 64",
+        "item/MagicalBuilderItem.java onItemUseFirst / selectPoint / use — 两点：右键设点、潜行右键选定、对空气右键开工、潜行对空气停下或清点",
+        "item/BuilderMode.java:16 — 放 25、拆 250、换 300 MRU；:34 换模式顺序；:62 decide",
+        "data/essentialcraft5/recipes/builder/cycle_fill.json — 换模式是保留 NBT 的无序配方（另 4 条同样）",
+        "item/BuilderShape.java:9 WALL 默认 5 × 4；item/BuilderShapes.java:118 wall — 点中顶面 / 侧面从外侧那格往上、点中底面从下方那格往下、没点中从脚下那层前一格往上；宽沿玩家朝向的右手方向居中，偶数宽多出的一格在右手边",
+        "item/BuilderShapes.java:26 clamp — 宽、高各不超过 maxSide，格数超 maxVolume 先缩高",
+        "client/BuilderInput.java:298 — 竖墙：滚轮调宽，加潜行调高",
+        "item/BuilderSurface.java — 沿面：同一种方块、同朝向的面外侧可替换才连；上一级、下一级台阶也连，高两格不连；每轴离起点不超过 radius(maxSide) = (maxSide − 1) / 2；格数到上限截断、留离起点近的",
+        "item/BuilderJobs.java:429 — 沿面测量用 stats.maxVolume() 和 radius(stats.maxSide())；SURVEYING 状态、face_scan_per_tick；message.essentialcraft5.builder.started_capped / face_covered / surveying_busy",
+        "item/BuilderShapes.java area / wall、item/BuilderSurface.java — 清除类和全部替换模式下（BuilderMode.inPlace），铺面、直线、竖墙从点中那格本身算起：铺面侧面往里延伸、竖墙侧面沿点中那一面展开；沿面作用于相连的那层方块本身；填充模式照旧在外侧",
+        "item/BuilderUndo.java、BuilderJobs.java undo — 只撤放置，清除类不记录；全部替换只记放下的部分；三阶栈深 3",
+        "item/MRUStaffItem.java / BuilderTier.java mruCapacity — 二阶自带 5000；5000 / 250 = 20 格",
+        "mru/MRUDrain.java:20 playerUseMRU — 先扣身上储存物品，再扣魔杖自己的",
+        "registry/ECItems.java:35 — 永恒物质容量 1000000",
+        "item/BuilderJobs.java preProbe / probeMode — 抽样探测、被拒后先探后放（probe_after_denied）；denied_limit 256；denied_streak_limit 8 只在先探后放时数；全部替换拆成了、放置被拒单独计数 broken_only",
+        "item/BuilderMode.java:62 decide / BuilderJobs.java classify — 带方块实体、硬度 < 0 的格子五种模式都跳过；清除时纯液体跳过",
+        "util/ECProtection.java:439 harvestGuarded — 掉落按掉落表、空手，不带附魔；BuilderSalvage — 回收模块生效时先进随身容器",
+        "item/BuilderJobs.java breakMainPart — 门、高花、伸出的活塞整个拆；bottomUp 清除类从上往下",
+        "item/MagicalBuilderItem.java recordFailure — 不能选定：带方块实体、分两半、builder_blacklist 等；BuilderJobs replace — 能拆不能放留空气、按拆除扣",
+        "item/BuilderJobs.java chooseBlock — 魔杖在主手、副手是能选定的方块物品时放副手那种",
+        "原作 lang en_US.lang L1013 / L1049 — 研究书副标题 world.edit();、第一页「能力越大，责任越大」"
+      ]
+    },
+    {
+      "id": "ascended_builder",
+      "title": "创世神之杖·升格",
+      "icon": "essentialcraft5:magical_builder_fill",
+      "summary": "在魔力工作台升成三阶，范围更大、更省 MRU",
+      "complete": "essentialcraft5:guide/void_machines/ascended_builder",
+      "optional": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：在魔力工作台里把创世神之杖升格成三阶。升格以后一次能动的格子从 {cfg:general.builder.max_volume} 格增加到 {cfg:general.builder.ascended.max_volume} 格，施工距离和速度都更高，每格的 MRU 按原价的 {cfg:general.builder.ascended.cost_multiplier|pct} 计，模块槽也多一个。"
+        },
+        {
+          "type": "h",
+          "text": "准备"
+        },
+        {
+          "type": "p",
+          "text": "魔力工作台中心放一根创世神之杖，哪种模式都行；四周放 2 个{item:essentialcraft5:demonic_core}、1 个{item:essentialcraft5:void_mru_reactor}和 1 块{item:essentialcraft5:ackronite_ingot}，合成要 100000 MRU。"
+        },
+        {
+          "type": "recipe",
+          "recipe": "essentialcraft5:builder/magical_builder_ascend"
+        },
+        {
+          "type": "p",
+          "text": "魔力工作台见[[crafting/magician_table]]，恶魔核心和阿克罗尼特锭见[[demons/ackronite]]，MRU 反应核见[[hoanna/relics]]。"
+        },
+        {
+          "type": "h",
+          "text": "怎么做"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "把创世神之杖放进魔力工作台的中心格，四周按配方放好材料。",
+            "给魔力工作台供上 MRU，进度走满就得到升格后的魔杖。",
+            "魔杖原来的模式、存着的 MRU、两个角、选定方块、形状和装着的模块都会留下，自带的 MRU 容量从 5000 变成 20000。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "拿到升格后的创世神之杖，这一步就打勾了。物品名变成「创世神之杖·升格」，外观也换了一套，提示框里写着「三阶」。"
+        },
+        {
+          "type": "h",
+          "text": "多了什么"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "一次最多",
+              "{cfg:general.builder.max_volume} → {cfg:general.builder.ascended.max_volume} 格"
+            ],
+            [
+              "铺面、直线、竖墙边长",
+              "{cfg:general.builder.max_side} → {cfg:general.builder.ascended.max_side} 格"
+            ],
+            [
+              "两个角最远",
+              "{cfg:general.builder.max_point_distance} → {cfg:general.builder.ascended.max_point_distance} 格"
+            ],
+            [
+              "施工距离",
+              "{cfg:general.builder.max_reach} → {cfg:general.builder.ascended.max_reach} 格"
+            ],
+            [
+              "每刻最多",
+              "{cfg:general.builder.cells_per_tick} → {cfg:general.builder.ascended.cells_per_tick} 格"
+            ],
+            [
+              "每格 MRU",
+              "放 {cfg:general.builder.ascended.cost_multiplier|mul:25|int}、拆 {cfg:general.builder.ascended.cost_multiplier|mul:250|int}、换 {cfg:general.builder.ascended.cost_multiplier|mul:300|int}"
+            ],
+            [
+              "自带 MRU",
+              "5000 → 20000"
+            ],
+            {
+              "if": "cfg:general.builder.undo_window_seconds>0",
+              "cells": [
+                "可撤销",
+                "最近 1 次 → 最近 3 次"
+              ]
+            },
+            [
+              "模块槽",
+              "3 → 4"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            {
+              "if": "cfg:general.builder.undo_window_seconds>0",
+              "text": "依次撤销：按住魔杖键右键一次，撤销最近一次放置；再按一次，撤销再往前的那一次，最多往前 3 次，每一次都要在放下后 {cfg:general.builder.undo_window_seconds} 秒以内。中间做过清除时，只能撤到清除之后放下的那几次。"
+            },
+            "升格后的魔杖照样能在工作台里换模式，换完仍是三阶。",
+            "已经升格的魔杖不能再升一次，放进魔力工作台的中心格也不会开工。"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<em>想深入</em>：多出来的那个模块槽装什么，见[[void_machines/builder_module]]。"
+        }
+      ],
+      "_src": [
+        "data/essentialcraft5/recipes/builder/magical_builder_ascend.json — magician_table_keep_nbt：中心五种模式任一、恶魔核心 ×2、MRU 反应核、阿克罗尼特锭，mru 100000，set_nbt builder_tier 3",
+        "recipe/MagicianTableKeepNbtRecipe.java:82 assemble — 产物 = 中心那件（整份 NBT 和 MRU 照留）合并 set_nbt，所以模式照留；已带 set_nbt 的不匹配、漏斗也不送进中心格",
+        "data/essentialcraft5/advancements/guide/void_machines/ascended_builder.json — 拿到 builder_tier:3 的魔杖就打勾",
+        "item/BuilderTier.java:40 ASCENDED — 自带 MRU 20000、撤销栈深 3、模块槽 4；:121 花费 = 原价 × cost_multiplier 向下取整",
+        "registry/ECBuilder.java:127 ASCENDED_DEFAULTS — general.builder.ascended.*：max_volume 16384、max_side 96、max_point_distance 96、max_reach 96、cells_per_tick 128、cost_multiplier 0.8",
+        "item/MagicalBuilderItem.java getName / appendHoverText — 三阶物品名 .ascended、提示「三阶」行；ECBuilder TIER_PREDICATE 切三阶外观",
+        "item/BuilderUndo.java — 栈深记在每条记录上，三阶最多存 3 条，每条各自 undo_window_seconds 秒内",
+        "data/essentialcraft5/recipes/builder/cycle_fill.json 等 — 换模式整份抄 NBT，builder_tier 跟着走"
+      ]
+    },
+    {
+      "id": "builder_module",
+      "title": "创世神之杖模块",
+      "icon": "essentialcraft5:builder_module_range",
+      "summary": "扩域、疾工、节能、远域、混铺、回收",
+      "complete": "essentialcraft5:guide/void_machines/builder_module",
+      "optional": true,
+      "items": [
+        "essentialcraft5:builder_module_range",
+        "essentialcraft5:builder_module_haste",
+        "essentialcraft5:builder_module_efficiency",
+        "essentialcraft5:builder_module_reach",
+        "essentialcraft5:builder_module_mix",
+        "essentialcraft5:builder_module_salvage"
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：做一块魔杖模块，装到创世神之杖或铺设魔杖上。模块让魔杖一次铺得更多、更快、更省 MRU、够得更远，或者混着铺几种方块、把拆下来的东西直接收进随身容器。"
+        },
+        {
+          "type": "h",
+          "text": "准备"
+        },
+        {
+          "type": "p",
+          "text": "六种模块都在普通工作台上做，不用摆形状。"
+        },
+        {
+          "type": "recipe",
+          "items": [
+            "essentialcraft5:builder_module_range",
+            "essentialcraft5:builder_module_haste",
+            "essentialcraft5:builder_module_efficiency",
+            "essentialcraft5:builder_module_reach",
+            "essentialcraft5:builder_module_mix",
+            "essentialcraft5:builder_module_salvage"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "{item:essentialcraft5:pale_plate}见[[alloys/pale]]，{item:essentialcraft5:elemental_core}见[[elements/parts]]。",
+            "{item:essentialcraft5:magic_purified_redstone_alloy}见[[alloys/purified_alloys]]，{item:essentialcraft5:air_focus}见[[essence/fuel_and_focus]]。",
+            "{item:essentialcraft5:mru_resonating_crystal}见[[alloys/resonating_crystal]]，{item:essentialcraft5:soul_shard}见[[storage/soul_storage]]。",
+            "{item:essentialcraft5:eye_of_absorption}见[[crafting/radiating_chamber]]，{item:essentialcraft5:world_interactor}见[[crafting/magician_crafts]]。",
+            "{item:essentialcraft5:crystal_dust}见[[alloys/crystal_dust]]，{item:essentialcraft5:whitelist_filter}见[[logistics/filters]]，{item:essentialcraft5:magical_chest}见[[logistics/magical_chest]]。"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "装上和拆下"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "在工作台里放一根魔杖和一块模块，别的格子空着，合出来的就是装上模块的魔杖。一次装一块，存着的 MRU 和设置都会留下。",
+            "铺设魔杖有 2 个模块槽，创世神之杖 3 个，创世神之杖·升格 4 个。同一种模块只能装一块，槽满了就装不上。",
+            "拆模块在蓝图台的「模块」页：点模块旁边的 ×，模块回到背包，背包满了就掉在脚下。同一页里也可以单独关掉某一块，关掉的照样占着槽。",
+            "施工、暂停、排队或测量期间不能拆下或开关模块。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "拿到任意一块模块，这一步就打勾了。装上以后，魔杖的提示框里多一行「模块」，写着装了哪几块、占了几个槽。"
+        },
+        {
+          "type": "p",
+          "text": "魔杖升阶、换模式时，装着的模块都会跟着留下，升阶后槽只多不少。"
+        },
+        {
+          "type": "h",
+          "text": "六种模块"
+        },
+        {
+          "type": "table",
+          "header": [
+            "模块",
+            "效果",
+            "能装在"
+          ],
+          "widths": [
+            3,
+            7,
+            2
+          ],
+          "rows": [
+            [
+              "{item:essentialcraft5:builder_module_range}",
+              "一次最多的格数 ×{cfg:general.builder.modules.range.volume_multiplier}，边长 ×{cfg:general.builder.modules.range.side_multiplier}",
+              "各阶"
+            ],
+            [
+              "{item:essentialcraft5:builder_module_haste}",
+              "每刻最多的格数 ×{cfg:general.builder.modules.haste.cells_multiplier}",
+              "各阶"
+            ],
+            [
+              "{item:essentialcraft5:builder_module_efficiency}",
+              "每格 MRU ×{cfg:general.builder.modules.efficiency.cost_multiplier}",
+              "各阶"
+            ],
+            [
+              "{item:essentialcraft5:builder_module_reach}",
+              "施工距离增加 {cfg:general.builder.modules.reach.reach_bonus} 格，铺面、竖墙、沿面的瞄准距离随之增加",
+              "各阶"
+            ],
+            [
+              "{item:essentialcraft5:builder_module_mix}",
+              "最多 {cfg:general.builder.modules.mix.max_kinds} 种方块按比例混着铺",
+              "各阶"
+            ],
+            [
+              "{item:essentialcraft5:builder_module_salvage}",
+              "拆下的东西先放进随身容器，可设丢弃清单",
+              "二阶起"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "扩域、疾工、节能"
+        },
+        {
+          "type": "list",
+          "items": [
+            "扩域放大的是一次最多的格数和边长，乘出来的数向下取整；两点形状的两个角最远相隔多少不变。不论装了什么，一次都不超过 {cfg:general.builder.hard_max_volume} 格。",
+            "疾工让这根魔杖每刻做得更多，但同时施工的人多时，大家共用每刻的总量，实际速度不一定达到这个倍数。",
+            "节能按魔杖本身的价打折，向下取整。升格的三阶先按升格后的价算，再乘节能的倍率。",
+            "装上以后的实际上限，写在魔杖的提示框和蓝图台「模块」页里。"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "远域"
+        },
+        {
+          "type": "p",
+          "text": "远域让施工距离增加 {cfg:general.builder.modules.reach.reach_bonus} 格，走得远一些施工也不会停下。铺面、竖墙、沿面的瞄准距离等于施工距离，也一起变远。"
+        },
+        {
+          "type": "h",
+          "text": "混铺"
+        },
+        {
+          "type": "p",
+          "text": "装了混铺模块，填充和全部替换可以按比例混着铺几种方块，铺出带花纹的地面或斑驳的墙。比例记在魔杖的<hl>混铺表</hl>里。"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "打开蓝图台，切到「方块」页，右边就是混铺表。",
+            "点「加一种」，再从左边的列表里点一种方块，它就加进表里，权重从 1 起。最多 {cfg:general.builder.modules.mix.max_kinds} 种。",
+            "每种方块的权重是 1 到 9 的整数，用两边的 − 和 + 调整，权重越大铺得越多，旁边写着它所占的百分比。点 × 把这一种去掉。"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "表里有方块时，魔杖按表铺，不再用选定方块和副手的方块；表空着时照常铺选定的那一种。",
+            "每一格铺哪一种按位置算好，蓝图上画出的花样就是铺出来的样子。同一张表铺在不同地方，花样各不相同；重新设一次表，花样也会换。",
+            "某一种用完时，那一格由表里其余几种补上，几种都用完才暂停。",
+            "要用的材料不全时，开工前会列出每一种持有多少、要用多少，再点一次照样开工。",
+            "全部替换时，表里的几种都算选定方块，已经是其中一种的格子保持不动。清除类模式不混铺。",
+            "撤销时，每一格按实际铺下的那一种退还材料。"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "回收"
+        },
+        {
+          "type": "p",
+          "text": "装了回收模块，清除和全部替换拆下来的东西先放进身上的随身容器，放不下再进背包，背包也满了就掉在脚下。回收模块只能装在二阶以上的魔杖上。"
+        },
+        {
+          "type": "steps",
+          "if": "cfg:general.builder.modules.salvage.discard_max>0",
+          "items": [
+            "打开蓝图台，切到「模块」页，右边就是<hl>丢弃清单</hl>。",
+            "候选里先列已在清单里的物品，再列最近拆下来过的物品，最后是身上带着的方块。点一下加进清单，带红框的就是清单里的，再点一下移出。",
+            "清单里的物品拆下来直接舍弃，不进容器也不进背包。清单最多 {cfg:general.builder.modules.salvage.discard_max} 种。"
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "随身容器的顺序和取料时一样：背包、副手、盔甲栏、饰品栏里的背包类物品，只放进最外面这一层。",
+            "开着别的容器界面时，拆下来的东西不进随身容器，直接进背包。",
+            {
+              "if": "cfg:general.builder.modules.salvage.discard_max>0",
+              "text": "丢弃清单按物品种类认，不看附魔和名字。"
+            },
+            "撤销退回的材料不经过回收，直接进背包。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "if": "cfg:general.builder.modules.salvage.discard_max>0",
+          "title": "坑",
+          "text": "丢弃清单里的东西拆下来就没了，找不回来。拆到稀有的方块之前，先看一眼清单。"
+        }
+      ],
+      "_src": [
+        "data/essentialcraft5/recipes/builder/builder_module_*.json — 无序配方：扩域 淡青板 ×4 + 元素核心；疾工 提纯红石合金 ×2 + 风之焦点；节能 MRU 共鸣水晶 ×2 + 灵魂碎片；远域 吸收之眼 + 世界交互器；混铺 水晶粉 ×4 + 白名单过滤器；回收 魔力箱 + 白名单过滤器",
+        "data/essentialcraft5/advancements/guide/void_machines/builder_module.json — 拿到任意一块模块就打勾",
+        "recipe/BuilderModuleRecipe.java — 工作台里正好一根魔杖（任何模式、任何档位）+ 一块模块，别的格子空；槽满、同种已有、回收装一阶不出产物；整份 NBT 照抄",
+        "item/BuilderModules.java:35 Kind — 回收 minTier 二阶；check / install；removeFromHand 施工、暂停、排队中回 BUSY，先删 NBT 再 giveOrDrop；toggleFromHand 停用（builder_modules_off）照样占槽",
+        "item/BuilderTier.java:38 — 模块槽 2 / 3 / 4；:128 withModules 扩域乘格数和边长、疾工乘每刻格数、节能乘放 / 拆 / 换、远域加施工距离，各自向下取整；:173 capped 夹 hard_max_volume；两点最远（maxPointDistance）不受模块影响",
+        "registry/ECBuilder.java:134 MODULE_DEFAULTS — range.volume_multiplier 2、range.side_multiplier 1.4、haste.cells_multiplier 2、efficiency.cost_multiplier 0.6、reach.reach_bonus 32；:142 reach.aim_distance 48；hard_max_volume 32768",
+        "item/BuilderJobs.java tickJobs — 每刻全服 max_cells_per_tick_total 和 max_millis_per_tick 共用，几人同时施工时平分",
+        "item/BuilderShape.java:49 longAim — 铺面、竖墙、沿面；直线、两点不放远；item/BuilderAim distance — 瞄准距离 = 施工距离（含远域），不超过 general.builder.max_aim_distance",
+        "item/BuilderAim.java start / verify — 服务端视线复核，同一格同一面或紧挨着的格子才认，不认提示 message.essentialcraft5.builder.aim_unclear；没加载的格子不认",
+        "item/BuilderMix.java:29 HARD_MAX_KINDS 4、:29 MIN_WEIGHT 1、:30 MAX_WEIGHT 9；seedFor / pick 每格按种子和外框下标选，同一张表在不同锚点花样不同，设表时换种子；forWand 只在填充、全部替换生效",
+        "item/BuilderJobs.java chooseBlock / place — 混铺优先于副手和选定方块；选中那种没料按表的顺序往后找；全部用完才暂停；confirm_mix 列出每种持有 / 要用",
+        "item/BuilderUndo.java — 每格记实际放下的那种，1 比 1 退",
+        "item/BuilderSalvage.java — 拆下的掉落先过丢弃清单，再 insertItem 进随身容器（同取料的 listContainers，只看一层），塞不下 giveOrDrop；containersUsable 开着别的容器界面时不碰容器；丢弃清单按物品比、不比 NBT，最多 general.builder.modules.salvage.discard_max 项；:38 RECENT_LIMIT 最近拆下的 16 种给面板挑；撤销退回的材料不走回收",
+        "item/BuilderPanel.java — 面板清单：身上的材料、撤销状态、最近拆下过的物品"
+      ]
+    },
+    {
+      "id": "ember_forge",
+      "title": "{item:essentialcraft5:ember_forge}",
+      "icon": "essentialcraft5:ember_forge",
+      "complete": "essentialcraft5:guide/void_machines/ember_forge",
+      "optional": true,
+      "items": [
+        "essentialcraft5:ember_forge"
+      ],
+      "summary": "把余烬和焦点锻成一把剑",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：搭起一座余烬锻炉，把 4 个余烬和 4 个元素焦点锻成一把{item:essentialcraft5:forged_elemental_sword}，锻炉本身不耗 MRU。余烬是海纳尔那场大火烧剩的火种。"
+        },
+        {
+          "type": "h",
+          "text": "准备"
+        },
+        {
+          "type": "list",
+          "items": [
+            "锻炉本身要用{item:essentialcraft5:magical_screen}、{item:essentialcraft5:void_mru_reactor}、{item:essentialcraft5:magic_purified_ender_scale_alloy}、2 块{item:essentialcraft5:magic_fortified_plating}、{item:essentialcraft5:void_core}、2 块{item:essentialcraft5:void_plating}和 1 块{item:essentialcraft5:matter_of_eternity}，配方见下方。",
+            "29 块{item:essentialcraft5:void_stone}、4 块{item:essentialcraft5:pale_plating}和 4 块{item:essentialcraft5:magic_plating}，颜色都不限，虚空石见[[hoanna/void_stone]]，护板见[[alloys/plating]]。",
+            "每锻一把要 4 个余烬和 4 个元素焦点。余烬在海纳尔遗迹的箱子里很常见，平均每箱约 9 个，见[[hoanna/relics]]。",
+            "难的是焦点，每锻一把就要整整用掉 4 个，得靠水晶提取精华一点点攒，见[[essence/fuel_and_focus]]。最好先想好要什么元素再开始攒，各元素的效果见[[void_machines/ember_sword]]。主线的[[demons/demonic_pentacle]]还要 4 个{item:essentialcraft5:fire_focus}，记得先留出来。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "essentialcraft5:ember_forge"
+        },
+        {
+          "type": "h",
+          "text": "摆法"
+        },
+        {
+          "type": "structure",
+          "structure": "essentialcraft5:ember_forge"
+        },
+        {
+          "type": "p",
+          "text": "先铺一层 5×5 的虚空石当地基，把锻炉放在正中那块上，锻炉这一层的四个角各放一块虚空石，前后左右各隔一格放一块淡青护板。"
+        },
+        {
+          "type": "p",
+          "text": "再往上一层的四个角各放一块魔力护板，正好叠在那四块虚空石上。"
+        },
+        {
+          "type": "h",
+          "text": "怎么做"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "往四块淡青护板顶上各扔一个余烬，往四块魔力护板顶上各扔一个焦点。东西落上去以后会被摆正、托住，路过的人和怪都捡不走。",
+            {
+              "if": "cfg:machines.ember_forge.night_required",
+              "text": "等到天黑，八样材料都到位以后再过 {cfg:machines.ember_forge.ticks_required|sec}，剑就会从锻炉顶上弹出来。"
+            },
+            {
+              "if": "!cfg:machines.ember_forge.night_required",
+              "text": "八样材料都到位以后再等 {cfg:machines.ember_forge.ticks_required|sec}，剑就会从锻炉顶上弹出来。"
+            },
+            "不知道卡在哪时，空手右键锻炉，它会告诉你缺哪一格、还差几样、是不是在等天黑，或者现在的进度。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "结构搭对以后，锻炉一带会飘起法术粒子，放好的余烬和锻炉之间连起一串红色光点，焦点上方亮起蓝点，紫色粒子流进锻炉。锻了一阵以后，锻炉顶上迸出岩浆火星，每隔两三秒响一声传送门的声音。"
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "title": "坑",
+          "text": "剑弹出来以后落在锻炉顶上，夜里会捡东西的怪能把它捡走，所以要把锻炉一带照亮，守在旁边等它出炉。"
+        },
+        {
+          "type": "h",
+          "text": "进阶细节"
+        },
+        {
+          "type": "list",
+          "items": [
+            "每锻一次，每格只用掉 1 个，一整堆余烬扔在同一块护板上，也是一次用一个，剩下的留着锻下一把。焦点不管还剩多少耐久，都会整个用掉。",
+            {
+              "if": "cfg:machines.ember_forge.night_required",
+              "text": "它只在夜里干活，白天八样齐全也不会动，锻到一半天亮了，就要等天黑后从头算起。下界、末地这类看不到天的地方随时都能锻，雷暴天的白天也算夜里。"
+            },
+            "收到红石信号时暂停，进度保留着，少了一样材料或者结构缺了一块，进度就从头算起。",
+            "潜行空手右键能放开所有托着的东西，之后 10 秒内不再托住，放错了或者改了主意，就这样把东西取回来。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "lore",
+          "text": "原作的研究书给它的副标题只有一句「好亮……好暖……」。"
+        }
+      ],
+      "_src": [
+        "registry/ECEmberForge.java:45 — 结构：下一层 5×5 虚空石；锻炉层四角虚空石、正四向距离 2 的淡青护板；上一层四角魔力护板（虚空石 29、淡青护板 4、魔力护板 4，颜色随意）",
+        "data/essentialcraft5/recipes/ember_forge/ember_forge.json — SRI / PCP / VEV：魔力屏幕、MRU 反应核、末影鳞合金 / 魔力强化板 ×2、虚空核心 / 虚空板 ×2、永恒物质",
+        "blockentity/EmberForgeBlockEntity.java:136 — 原作 TileMRUGeneric(0)：锻炉没有 MRU、没有格子",
+        "blockentity/EmberForgeBlockEntity.java:82 — 余烬格在淡青护板正上方（EMBER_SLOTS）、焦点格在魔力护板正上方（FOCUS_SLOTS）；按物品本身认，焦点不看耐久",
+        "blockentity/EmberForgeBlockEntity.java:64 — night_required 默认开；:66 ticks_required 默认 500 刻（10~72 000）",
+        "blockentity/EmberForgeBlockEntity.java:213 canForge — 不要求夜里 / 维度没有天光 / 不是白天才推进；Level.isDay 在雷暴里为假（单下雨不算）",
+        "blockentity/EmberForgeBlockEntity.java:252 scan — 有红石只托不推进、进度留着，没成形、缺件、白天（要求夜里时）进度清零；:374 hold 摆到格子水平正中，拾取延迟续到 20 刻、寿命续期",
+        "blockentity/EmberForgeBlockEntity.java:329 — 到点先记 8 件注册名再每格扣 1，剑在锻炉上方 2.1 格生成、竖直速度 0.2（SWORD_HEIGHT L97）",
+        "blockentity/EmberForgeBlockEntity.java:418 releaseHeld — 潜行空手右键放开，RELEASE_TICKS（L95）200 刻 = 10 秒内不再托住；:437 statusMessage 空手右键报状态（缺几样、第一个空位、等天黑、进度；结构不对时报不对的那一格）",
+        "blockentity/EmberForgeBlockEntity.java:531 clientTick — 成形后每 4 刻一团法术粒子；余烬格：锻炉到余烬一串 10 个红色尘粒；焦点格：传送门粒子流向锻炉 + 焦点上方一个蓝色尘粒；锻造中客户端累计到 100 刻起冒岩浆粒子（最多 5 个）；服务端每 SOUND_INTERVAL（L96）50 刻 = 2.5 秒一声传送门声",
+        "data/essentialcraft5/loot_tables/chests/town_tower.json — 8 种余烬各权重 10（总权重 343）、每次 1~6 个，每箱 6~17 次：一箱合计约 9.4 个；catacombs.json 同一张表",
+        "原作 en_US.lang L625 — 研究书副标题 So shiny... So warm...（L654 另有正文页）",
+        "焦点靠培育水晶、提取精华，起步慢",
+        "data/essentialcraft5/advancements/guide/void_machines/ember_forge.json — structure_formed，结构 essentialcraft5:ember_forge",
+        "data/essentialcraft5/recipes/demon/demonic_pentacle.json — 火之焦点 ×4"
+      ]
+    },
+    {
+      "id": "ember_sword",
+      "title": "{item:essentialcraft5:forged_elemental_sword}",
+      "icon": "essentialcraft5:forged_elemental_sword",
+      "complete": "essentialcraft5:guide/void_machines/ember_sword",
+      "optional": true,
+      "items": [
+        "essentialcraft5:forged_elemental_sword"
+      ],
+      "summary": "焦点决定元素，余烬配对追加伤害和效果",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：在[[void_machines/ember_forge]]里锻出一把余烬元素剑。它的攻击力和特殊效果全看锻造时放进去的焦点和余烬。"
+        },
+        {
+          "type": "p",
+          "text": "四个焦点决定<hl>主元素</hl>和<hl>副元素</hl>，四个余烬两两配对，决定额外的伤害和命中效果，下面三张表依次讲这三样。"
+        },
+        {
+          "type": "tip",
+          "style": "info",
+          "title": "先想好要哪种剑",
+          "text": "四个焦点都放同一种，主元素和副元素就都是它。三个同种加一个别的，主元素是定的，副元素在这两种里随机。余烬放四种不同的，配出的组合最多。"
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "剑的物品提示上列着主元素、副元素、余烬加成，以及它会触发的每一种效果。"
+        },
+        {
+          "type": "h",
+          "text": "主元素"
+        },
+        {
+          "type": "p",
+          "text": "四个焦点里，哪种元素比其余三种都多，它就是主元素，两两持平或四种各一时是「复合」。主元素决定基础攻击力和命中效果，每次命中扣 <t>50</t> MRU。"
+        },
+        {
+          "type": "table",
+          "header": [
+            "主元素",
+            "攻击加成",
+            "命中效果"
+          ],
+          "rows": [
+            [
+              "火",
+              "+7",
+              "目标着火 5 秒"
+            ],
+            [
+              "水",
+              "+3",
+              "目标虚弱、缓慢 2 秒"
+            ],
+            [
+              "地",
+              "+8",
+              "目标失明、挖掘疲劳 2 秒"
+            ],
+            [
+              "风",
+              "+8",
+              "自己迅捷、力量 2.5 秒"
+            ],
+            [
+              "复合",
+              "+5",
+              "没有，也不扣 MRU"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "攻击加成的算法和原版剑相同，物品提示上显示的攻击伤害还要加上空手的 1 点。对照一下，下界合金剑是 +7。"
+        },
+        {
+          "type": "h",
+          "text": "副元素"
+        },
+        {
+          "type": "p",
+          "text": "副元素从放进去的焦点里出现过的元素中随机挑一个，按下右键时触发，扣 <t>50</t> MRU，剑同时举起来，能像盾牌一样格挡。"
+        },
+        {
+          "type": "kv",
+          "rows": [
+            [
+              "火",
+              "自己获得 2.5 秒抗火，身边 2 格内的敌对生物着火 2 秒，村民、宠物和其他玩家不受波及"
+            ],
+            [
+              "水",
+              "生命恢复 2.5 秒，身上已有生命恢复时不生效，也不扣 MRU"
+            ],
+            [
+              "地",
+              "抗性提升 2 秒"
+            ],
+            [
+              "风",
+              "迅捷、力量 1.5 秒"
+            ]
+          ]
+        },
+        {
+          "type": "h",
+          "text": "余烬组合"
+        },
+        {
+          "type": "items",
+          "items": [
+            "essentialcraft5:acidic_ember",
+            "essentialcraft5:chaos_ember",
+            "essentialcraft5:common_ember",
+            "essentialcraft5:corrupted_ember",
+            "essentialcraft5:crystal_ember",
+            "essentialcraft5:divine_ember",
+            "essentialcraft5:magical_ember",
+            "essentialcraft5:flame_ember"
+          ],
+          "per_row": 4
+        },
+        {
+          "type": "p",
+          "text": "4 个余烬按种类两两配对，4 个同种时一对也配不出，4 种各一时有 6 对。每一对都去查下表，伤害加成一对一对往上加，合计最多算到 {cfg:general.ember_sword.max_ember_damage|sign}，几对给出同一个效果时只算一次。"
+        },
+        {
+          "type": "p",
+          "text": "带命中效果的话，每次命中另扣 <t>50</t> MRU，效果持续 3 秒，只有伤害加成时不扣。"
+        },
+        {
+          "type": "table",
+          "header": [
+            "组合",
+            "效果"
+          ],
+          "widths": [
+            2,
+            3
+          ],
+          "rows": [
+            [
+              "酸蚀 + 混沌",
+              "伤害 +4"
+            ],
+            [
+              "酸蚀 + 阴燃",
+              "伤害 +2"
+            ],
+            [
+              "酸蚀 + 腐化",
+              "目标缓慢"
+            ],
+            [
+              "酸蚀 + 水晶",
+              "伤害 +6"
+            ],
+            [
+              "酸蚀 + 神圣",
+              "目标中毒"
+            ],
+            [
+              "酸蚀 + 魔力",
+              "目标中毒 II"
+            ],
+            [
+              "酸蚀 + 燃烧",
+              "伤害 +8"
+            ],
+            [
+              "混沌 + 阴燃",
+              "伤害 +7，<b>反噬自身</b>"
+            ],
+            [
+              "混沌 + 腐化",
+              "目标缓慢 II"
+            ],
+            [
+              "混沌 + 水晶",
+              "伤害 +5"
+            ],
+            [
+              "混沌 + 神圣",
+              "引雷"
+            ],
+            [
+              "混沌 + 魔力",
+              "伤害 +6"
+            ],
+            [
+              "混沌 + 燃烧",
+              "伤害 +4"
+            ],
+            [
+              "阴燃 + 腐化",
+              "目标虚弱"
+            ],
+            [
+              "阴燃 + 水晶",
+              "伤害 +3"
+            ],
+            [
+              "阴燃 + 神圣",
+              "自己力量"
+            ],
+            [
+              "阴燃 + 魔力",
+              "自己迅捷"
+            ],
+            [
+              "阴燃 + 燃烧",
+              "伤害 +11"
+            ],
+            [
+              "腐化 + 水晶",
+              "吸血，回复 1 点生命"
+            ],
+            [
+              "腐化 + 神圣",
+              "<b>反噬自身</b>，目标饥饿 II"
+            ],
+            [
+              "腐化 + 魔力",
+              "强效吸血，回复 3 点生命"
+            ],
+            [
+              "腐化 + 燃烧",
+              "伤害 +5"
+            ],
+            [
+              "水晶 + 神圣",
+              "伤害 +9"
+            ],
+            [
+              "水晶 + 魔力",
+              "伤害 +7"
+            ],
+            [
+              "水晶 + 燃烧",
+              "自己迅捷 II"
+            ],
+            [
+              "神圣 + 魔力",
+              "驱散，剥掉目标一个有益效果"
+            ],
+            [
+              "神圣 + 燃烧",
+              "目标腐蚀，无法回血"
+            ],
+            [
+              "魔力 + 燃烧",
+              "伤害 +6"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            "<em>引雷</em>：一道闪电落在被砍的目标头上，造成 <t>5</t> 点伤害并让它着火 8 秒，你自己获得 3 秒抗火 II。闪电只劈那一个目标，不会点燃方块，也不会把村民和猪劈成别的生物，每 2 秒最多劈一次。",
+            "<em>反噬自身</em>：每次命中时你自己受到 <t>2</t> 点伤害。",
+            "<em>驱散</em>：剥掉目标身上一个有益的状态效果，先剥没有时限的，没有的话剥剩余时间最长的，有害效果不动。<em>腐蚀</em>：目标 3 秒内回不了血，自然回复、生命恢复和瞬间治疗都不起作用。",
+            {
+              "if": "!cfg:general.ember_sword.max_ember_damage<36",
+              "text": "伤害最高的四种余烬是酸蚀、混沌、阴燃和燃烧，6 对加起来 +36，代价是会反噬自己。"
+            },
+            {
+              "if": "cfg:general.ember_sword.max_ember_damage<36",
+              "text": "酸蚀、混沌、阴燃、燃烧这四种余烬的 6 对加起来是 +36，可余烬加成最多只算到 {cfg:general.ember_sword.max_ember_damage|sign}，凑够这个数就行，用不着硬凑这组带反噬的。"
+            },
+            "不想挨反噬、也不想每次多扣 MRU，就放酸蚀、阴燃、燃烧三种，第四个随便重复其中一种，3 对加起来 +21，不带任何命中效果。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "title": "坑",
+          "text": "MRU 用光以后所有效果都会停，反噬也一样，只剩下攻击力。用得勤的话，身上最好带一件灵魂储存物品，剑会先从里面扣。"
+        },
+        {
+          "type": "p",
+          "if": "cfg:general.ember_inlay.enabled",
+          "text": "带命中效果的这些组合也能做成余烬嵌片，嵌进别的武器里，见[[void_machines/ember_inlay]]。"
+        },
+        {
+          "type": "p",
+          "if": "cfg:general.attunement.enabled",
+          "text": "拿着它打仗会攒同调度，最高同调到 2 阶：每阶攻击伤害按原有数值提高 {cfg:general.gear_growth.ember_sword.attack_per_stage|pct}，1 阶起砍中能吸血，2 阶觉醒<hl>元素爆发</hl>，砍中时有几率在目标身边炸开主元素。升到 2 阶以后还能升格成{item:essentialcraft5:verdict_blade}，见[[attunement/ember_sword]]。"
+        },
+        {
+          "type": "h",
+          "text": "进阶细节"
+        },
+        {
+          "type": "list",
+          "items": [
+            "它不掉耐久，可以附魔，拿来挖东西、格挡也一样不掉。",
+            "它自己能存 5000 MRU，放进[[storage/charging_chamber]]充能。扣 MRU 时先扣你身上{item:essentialcraft5:soul_shard}这类储存物品里的，不够再扣剑自己的，见[[storage/soul_storage]]。",
+            "格挡和盾牌一样，挨了斧头一下会被打掉，冷却 5 秒。",
+            "同样的材料锻两次，副元素可能不一样。",
+            "创造模式物品栏里有两把余烬元素剑，一把是空的，一把充满了 MRU，它们都没经过锻造，没有主副元素，也没有余烬加成。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "lore",
+          "text": "原作里这张组合表一直躺在代码里，几乎从没生效过，到了这一版才真正用上。"
+        }
+      ],
+      "_src": [
+        "item/ember/ForgedSwordData.java:103 forge — 某种焦点严格多于其余三种才是主元素，否则复合；副元素在出现过的元素里用世界随机数等概率挑（四个同种时只有它一种）",
+        "item/ember/ForgedSwordData.java:39 Element — 主元素攻击加成 火 7 / 水 3 / 地 8 / 风 8 / 复合 5；余烬按种类集合两两配对（emberKinds / combos），emberDamage 每对都算（最好的组合 36），effects 是集合",
+        "item/ForgedElementalSwordItem.java:157 emberBonus — 按 general.ember_sword.max_ember_damage（:100，默认 36）封顶；:183 build 属性用 BASE_ATTACK_DAMAGE_UUID，提示显示的数含玩家空手的 1 点（同原版剑；下界合金剑 +7）",
+        "item/ForgedElementalSwordItem.java:205 applyPrimary — 火着火 5 秒、水虚弱 + 缓慢 40 刻、地失明 + 挖掘疲劳 40 刻、风自己迅捷 + 力量 50 刻，各扣 COST（:69）50；复合不扣",
+        "item/ForgedElementalSwordItem.java:191 hurtEnemy — 余烬效果（含反噬、引雷）只在扣到 50 MRU 时生效，没有效果不扣；持续 EmberEffect.DURATION 60 刻（item/ember/EmberEffect.java:38）",
+        "item/ember/EmberEffect.java:63 COMBOS — 按表穷举 2~4 种余烬：一个效果都不带的组合里伤害最高的是酸蚀 + 阴燃 + 燃烧（2 + 8 + 11 = 21）；带效果的组合每次命中另扣 50（ForgedElementalSwordItem.java:191）",
+        "item/ember/EmberEffect.java — 28 对组合表（原作 ItemElementalSword L344~431，三处笔误已修：corruption → corrupted、Greater Slow、Damage +11；:96 / :97 神圣 + 魔力 → DISPEL、神圣 + 燃烧 → CORROSION，原作这两对没有效果，这里补上）；正文的「+36」是酸蚀、混沌、阴燃、燃烧 6 对的合计（代码常量 ForgedElementalSwordItem.MAX_EMBER_DAMAGE），配置只决定封顶",
+        "item/ForgedElementalSwordItem.java:246 strike — 视觉闪电、5 点闪电伤害带攻击者、着火 8 秒、自己抗火 II 60 刻，每名持剑人 LIGHTNING_COOLDOWN 40 刻一次",
+        "item/ForgedElementalSwordItem.java:225 applyEmber — 反噬 ember_backlash 2 点；吸血 1、强效吸血 3；腐蚀 gun/LensEffects.corrode（60 刻）、驱散 gun/LensEffects.dispelOne（BENEFICIAL，无限时长优先、其余比剩余时间）；余烬嵌刻（item/ember/InlayEvents）也调这一段",
+        "item/ForgedElementalSwordItem.java:313 applySecondary — 火抗火 50 刻 + 点燃 igniteArea（:351，x/z ±2、y −1~+3）里的敌对生物 2 秒（ignites 跳过村民、驯服的、玩家）；水生命恢复 50 刻（已有不生效不扣）；地抗性提升 40 刻；风迅捷 + 力量 30 刻",
+        "item/ForgedElementalSwordItem.java:298 canPerformAction — 剑的动作 + 盾的格挡；:132 canBeDepleted 为假（不掉耐久）；:112 自带 5000 MRU（MRUStaffItem.MAX_MRU）",
+        "mru/MRUDrain.java:20 playerUseMRU — 先扣身上的储存物品，凑不够再扣物品自己的",
+        "tools/lang/keys/ecemberforge.json — 物品提示：主元素、副元素、余烬加成、命中 / 右键效果",
+        "data/essentialcraft5/advancements/guide/void_machines/ember_sword.json — inventory_changed 余烬元素剑",
+        "item/ForgedElementalSwordItem.java:425 creativeVariants → MRUStaffItem.variants：空的、满 MRU 的两份",
+        "余烬元素剑同调最高 2 阶：每阶攻击 gear_growth.ember_sword.attack_per_stage（属性栏攻击，AttunementBonuses.bladeAttackBonus），1 阶吸血 gear_growth.ember_sword.lifesteal，2 阶元素爆发（item/ember/ElementBurst，burst.stage 2）；2 阶升格成裁决之刃"
+      ]
+    },
+    {
+      "id": "ember_inlay",
+      "title": "{item:essentialcraft5:ember_inlay}",
+      "icon": "essentialcraft5:ember_inlay",
+      "complete": "essentialcraft5:guide/void_machines/ember_inlay",
+      "optional": true,
+      "items": [
+        "essentialcraft5:ember_inlay"
+      ],
+      "summary": "把一对余烬的效果嵌进任何武器",
+      "if": "cfg:general.ember_inlay.enabled",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<em>目标</em>（可选）：做一片余烬嵌片，在铁砧上把它嵌进一把武器。之后拿这把武器每打实一下，就会触发这一对余烬在[[void_machines/ember_sword]]上的命中效果，其他模组的剑、斧、弓也都能嵌。"
+        },
+        {
+          "type": "recipe",
+          "item": "essentialcraft5:ember_inlay"
+        },
+        {
+          "type": "p",
+          "text": "在工作台里把两个<em>不同</em>的余烬、{item:essentialcraft5:pale_gem}和{item:essentialcraft5:combined_magical_alloys}无序合成，就能得到一片记着这对余烬的嵌片。只有带命中效果的 14 对做得出来，只加伤害的那些，以及加伤害又反噬的混沌 + 阴燃，都做不出。"
+        },
+        {
+          "type": "h",
+          "text": "怎么嵌"
+        },
+        {
+          "type": "steps",
+          "items": [
+            "把武器放进{item:minecraft:anvil}的左格，嵌片放进右格。",
+            "取出嵌好的武器，这要花 {cfg:general.ember_inlay.anvil_levels} 级经验、用掉 1 片嵌片，武器的物品提示上会多出一行「余烬嵌刻：……」。",
+            "一把武器只能嵌一片，再嵌别的一对会把原来的换掉，旧的那片不退还。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "good",
+          "title": "做成的标志",
+          "text": "从铁砧里取出第一把嵌好的武器。"
+        },
+        {
+          "type": "h",
+          "text": "哪些武器能嵌"
+        },
+        {
+          "type": "list",
+          "items": [
+            "剑、斧、镐、锹、锄、三叉戟这些武器和工具，以及其他模组里的同类物品，盾牌和钓鱼竿也能嵌，拿在主手打实时触发；",
+            "弓和弩；",
+            "{item:essentialcraft5:forged_elemental_sword}不能嵌，它本身就带着余烬；",
+            "一次只能放一件，叠在一起的无法镶嵌。"
+          ]
+        },
+        {
+          "type": "h",
+          "text": "打实以后"
+        },
+        {
+          "type": "p",
+          "text": "拿嵌好的武器近战打实一下，或者主手拿着嵌好的弓 / 弩，射出的箭打实一下，就会扣 {cfg:general.ember_inlay.mru_per_hit} MRU，触发这一对的效果。MRU 先从身上的储存物品里扣，扣不起时什么也不会发生。"
+        },
+        {
+          "type": "p",
+          "text": "效果和余烬元素剑上同一对完全相同，持续 3 秒，引雷照样每 2 秒最多一次，反噬也照样有，组合表见[[void_machines/ember_sword]]。嵌片<em>只给效果，不加伤害</em>，嵌好的剑攻击力和原来一样。"
+        },
+        {
+          "type": "tip",
+          "style": "warn",
+          "title": "坑",
+          "text": "攻击被领地、队伍或「玩家之间不能互相伤害」挡下，伤害被别的东西取消，或者打在对方受击后的无敌时间里没造成伤害，这些都不算打实，不扣 MRU，也不会触发。荆棘反弹、法术伤害、{item:essentialcraft5:nu_amulet}的连锁这类饰品打出的伤害，还有{item:essentialcraft5:spiky_shield}举满时扎出的那一圈，都不算武器打的。"
+        },
+        {
+          "type": "h",
+          "text": "进阶细节"
+        },
+        {
+          "type": "list",
+          "items": [
+            "横扫攻击扫到的每个生物各算一下，各扣一次 MRU。",
+            "同一瞬间对同一个生物打出的几段伤害只算一下，也只扣一次，比如其他模组的武器攻击时附带的那一下。",
+            "就算这一下被对方的伤害吸收整个吃掉，比如金苹果给的黄心，也算打实，照样会触发，也照样扣 MRU。",
+            "弓 / 弩看的是箭打中那一刻你主手拿着什么，射出去以后换成别的，这支箭就不会触发。",
+            "挖方块和格挡都不扣 MRU，只有打实生物时才扣。",
+            "14 种嵌片在配方书里都看得到，嵌片的物品提示上写着它记的是哪一对、会触发什么效果。"
+          ]
+        },
+        {
+          "type": "tip",
+          "style": "lore",
+          "text": "原作里的余烬只能锻进余烬元素剑，嵌片是后来才加上的。"
+        }
+      ],
+      "_src": [
+        "item/EmberInlayItem.java:181 craftable / tools/gen/ember_inlay_recipes.py — 有命中效果、又不是「伤害 + 只有反噬」的对：14 条（data/essentialcraft5/recipes/ember_inlay/），无序：两个余烬 + pale_gem + combined_magical_alloys，结果 NBT essentialcraft5:embers",
+        "item/ember/InlayEvents.java:65 onInlayAnvilUpdate / :76 inlayResult — 左格 isInlayable（EmberInlayItem.java:206：一件、不是嵌片和余烬元素剑、不在 inlay_blacklist；inlayable、弓弩三叉戟、#forge:tools、主手攻击伤害 > 0）、右格记着一对的嵌片、嵌着同一对不给；cost = general.ember_inlay.anvil_levels（EmberInlayItem.java:66，10），材料 1；改名照原版",
+        "Forge 47.4.16 data/forge/tags/items/tools.json — #forge:tools = 剑、斧、镐、锹、锄 + forge:tools/shields、bows、crossbows、fishing_rods、tridents（盾牌、钓鱼竿都在里面；原版锄的攻击伤害修饰符是 0，所以不写成「有攻击伤害的」）",
+        "item/ember/InlayEvents.java:97 onInlayAnvilRepair —取走产物时发 guide/void_machines/ember_inlay（data/essentialcraft5/advancements/guide/void_machines/ember_inlay.json，awarded_by_code）",
+        "item/ember/InlayEvents.java:138 onInlayDamage / :177 weaponHit — 真玩家；近战 = 直接来源是本人、不是荆棘 / 弹射物 / 魔法；箭 = 自己的箭、主手是弓或弩（ProjectileWeaponItem）；:134 notFromWeapon — 饰品伤害（BaubleEffects.isBaubleDamage：ν 的连锁、σ 的反弹）和 :120 notWeaponHit 里打出的（item/SpikyShieldItem.java:41 spike）不算；本刻末 :323 resolve 再看事件没被取消、最终伤害 > 0 或吃掉了伤害吸收",
+        "util/ECLandedHit.java:55 landed / :84 onLandedHitHurtNote（LivingHurtEvent LOWEST 记下目标当时的伤害吸收）— 同一个目标、同一个伤害源对象、同一刻，LivingDamageEvent 时伤害 > 0 或伤害吸收少了就算打实（LivingDamageEvent 里的数是扣过伤害吸收的，原版 LivingEntity.actuallyHurt）",
+        "item/ember/InlayEvents.java:193 flush — 同一名玩家对同一个生物这一刻只结算第一条成了的，前面没成的让后面的顶上",
+        "item/ember/InlayEvents.java:214 resolve — MRUDrain.playerUseMRU(玩家, 武器, general.ember_inlay.mru_per_hit)（EmberInlayItem.java:65，50；先扣身上的储存物品），扣不起不触发；逐个 ForgedElementalSwordItem.applyEmber（:256），不改伤害",
+        "item/ForgedElementalSwordItem.java:225 applyEmber — 和余烬元素剑同一段：持续 EmberEffect.DURATION（item/ember/EmberEffect.java:42，60 刻）、引雷每人 LIGHTNING_COOLDOWN（:71，40 刻）、反噬 BACKLASH_DAMAGE（:73，2）",
+        "原版 Player.attack — 横扫对每个被扫到的生物各 hurt 一次（各是一下 LivingDamageEvent）",
+        "item/EmberInlayItem.java:86 general.ember_inlay.enabled — 关掉时铁砧不给、嵌好的也不触发"
+      ]
+    }
+  ]
+}

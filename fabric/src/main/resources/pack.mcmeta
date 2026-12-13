@@ -1,0 +1,12 @@
+{
+  "pack": {
+    "description": {
+      "text": "EssentialCraft5 resources"
+    },
+    "pack_format": 34,
+    "supported_formats": [
+      34,
+      48
+    ]
+  }
+}

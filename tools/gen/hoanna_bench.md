@@ -10,7 +10,7 @@ python tools/gen/hoanna_bench.py --rounds 3       # 多跑几轮
 python tools/gen/hoanna_bench.py --analyze run/hoanna_bench_<时间>   # 不开服，重新统计留下的录像
 ```
 
-- 跑之前：`runData` 已经跑过（噪声设置 `essentialcraft5:hoanna` 是生成物，没有它海纳尔维度加载失败）；机器空闲（采两次 `Get-Process` 的 CPU 相减来确认；别的冒烟服、测试客户端、Gradle 都会搅乱数据）。
+- 跑之前：`:neoforge:runData` 已经跑过（噪声设置 `essentialcraft5:hoanna` 是生成物，没有它海纳尔维度加载失败）；机器空闲（采两次 `Get-Process` 的 CPU 相减来确认；别的冒烟服、测试客户端、Gradle 都会搅乱数据）。
 - 脚本临时改 `run/server.properties`（新存档 `hoanna_bench_<时间>`、种子 20260929、只听 127.0.0.1、端口 25995 / RCON 25996、关看门狗、视距 / 模拟距离 2），
   没有 `run/eula.txt` 就临时写一个；跑完还原。**被打断以后**（硬杀 python 不走 finally）：下次运行一开头按 `run/server.properties.hoanna_bench_backup`
   和 `run/eula.txt.hoanna_bench_made` 还原然后退出；重跑前先查有没有留下的 runServer / Gradle 进程（按命令行核对是本工程的 java 再结束）。同一时间只跑一个。

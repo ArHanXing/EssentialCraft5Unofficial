@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "essentialcraft5",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description} Bundles Forge Config API Port (MPL-2.0, https://github.com/Fuzss/forgeconfigapiport) and Team Reborn Energy (MIT, https://github.com/TechReborn/Energy). 内嵌 Forge Config API Port（MPL-2.0）与 Team Reborn Energy（MIT），源码地址同上。",
+  "authors": ["${mod_authors}"],
+  "contributors": ["Modbder", "TheLMiffy1111", "mrAppleXZ", "InfinityStudio"],
+  "contact": {
+    "homepage": "https://github.com/Roinflam/EssentialCraft5Unofficial",
+    "sources": "https://github.com/Roinflam/EssentialCraft5Unofficial",
+    "issues": "https://github.com/Roinflam/EssentialCraft5Unofficial/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "essentialcraft5_logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.flameforge.essentialcraft5.shim.core.ShimMain"],
+    "client": ["com.flameforge.essentialcraft5.shim.core.ShimClient"],
+    "jei_mod_plugin": ["com.flameforge.essentialcraft5.compat.jei.EC5JeiPlugin"]
+  },
+  "mixins": [
+    "essentialcraft5.living.mixins.json",
+    "essentialcraft5.world.mixins.json",
+    "essentialcraft5.registry.mixins.json",
+    "essentialcraft5.caps.mixins.json",
+    {
+      "config": "essentialcraft5.client.mixins.json",
+      "environment": "client"
+    },
+    "essentialcraft5.gametest.mixins.json",
+    "essentialcraft5.trinkets.mixins.json",
+    "essentialcraft5.seal.mixins.json",
+    "essentialcraft5.legacy.mixins.json",
+    "essentialcraft5.dev.mixins.json"
+  ],
+  "accessWidener": "essentialcraft5.accesswidener",
+  "depends": {
+    "fabricloader": ">=${fabric_loader_min}",
+    "fabric-api": ">=${fabric_api_min}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21",
+    "trinkets": ">=${trinkets_version}"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/class_1792": ["com/flameforge/essentialcraft5/shim/common/extensions/IItemExtension"],
+      "net/minecraft/class_2248": ["com/flameforge/essentialcraft5/shim/common/extensions/IBlockExtension"],
+      "net/minecraft/class_2586": [
+        "com/flameforge/essentialcraft5/shim/common/extensions/IBlockEntityExtension",
+        "com/flameforge/essentialcraft5/shim/attachment/IAttachmentHolder"
+      ],
+      "net/minecraft/class_1297": [
+        "com/flameforge/essentialcraft5/shim/common/extensions/IEntityExtension",
+        "com/flameforge/essentialcraft5/shim/attachment/IAttachmentHolder"
+      ],
+      "net/minecraft/class_1308": ["com/flameforge/essentialcraft5/shim/common/extensions/IMobExtension"],
+      "net/minecraft/class_1309": ["com/flameforge/essentialcraft5/shim/common/extensions/ILivingEntityExtension"],
+      "net/minecraft/class_1657": ["com/flameforge/essentialcraft5/shim/common/extensions/IPlayerExtension"],
+      "net/minecraft/class_1799": ["com/flameforge/essentialcraft5/shim/common/extensions/IItemStackExtension"],
+      "net/minecraft/class_2680": ["com/flameforge/essentialcraft5/shim/common/extensions/IBlockStateExtension"],
+      "net/minecraft/class_3611": ["com/flameforge/essentialcraft5/shim/common/extensions/IFluidExtension"],
+      "net/minecraft/class_1291": ["com/flameforge/essentialcraft5/shim/common/extensions/IMobEffectExtension"],
+      "net/minecraft/class_4590": ["com/flameforge/essentialcraft5/shim/common/extensions/ITransformationExtension"],
+      "net/minecraft/class_1937": [
+        "com/flameforge/essentialcraft5/shim/common/extensions/ILevelExtension",
+        "com/flameforge/essentialcraft5/shim/attachment/IAttachmentHolder"
+      ],
+      "net/minecraft/class_2791": ["com/flameforge/essentialcraft5/shim/attachment/IAttachmentHolder"],
+      "net/minecraft/class_304": ["com/flameforge/essentialcraft5/shim/client/extensions/IKeyMappingExtension"],
+      "net/minecraft/class_5294": ["com/flameforge/essentialcraft5/shim/client/extensions/IDimensionSpecialEffectsExtension"],
+      "net/minecraft/class_1087": ["com/flameforge/essentialcraft5/shim/client/extensions/IBakedModelExtension"],
+      "net/minecraft/class_827": ["com/flameforge/essentialcraft5/shim/client/extensions/IBlockEntityRendererExtension<TT;>"]
+    }
+  }
+}

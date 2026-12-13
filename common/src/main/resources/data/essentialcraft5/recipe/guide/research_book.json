@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CBF",
+    "MBK",
+    "YBK"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:dyes/cyan"
+    },
+    "M": {
+      "tag": "c:dyes/magenta"
+    },
+    "Y": {
+      "tag": "c:dyes/yellow"
+    },
+    "K": {
+      "tag": "c:dyes/black"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "F": {
+      "tag": "c:feathers"
+    }
+  },
+  "result": {
+    "id": "essentialcraft5:research_book"
+  }
+}

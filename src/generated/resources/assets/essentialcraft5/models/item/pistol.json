@@ -1,8 +1,0 @@
-{
-  "parent": "forge:item/default-tool",
-  "gun_type": "pistol",
-  "loader": "essentialcraft5:gun",
-  "textures": {
-    "layer0": "essentialcraft5:item/guns/pistol/pistol_generic"
-  }
-}

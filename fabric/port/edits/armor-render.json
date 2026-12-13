@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/item/armor/ECArmorItem.java",
+    "old": "public class ECArmorItem extends ArmorItem {",
+    "new": "public class ECArmorItem extends ArmorItem implements IClientItemExtensions.Provider {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/MHSArmorItem.java",
+    "old": "public class MHSArmorItem extends ArmorItem implements IMRUResistanceItem,",
+    "new": "public class MHSArmorItem extends ArmorItem implements IClientItemExtensions.Provider, IMRUResistanceItem,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/PlayerCloneRenderer.java",
+    "old": "Model model = getArmorModelHook(entity, stack, slot, base);\n                IClientItemExtensions extensions = IClientItemExtensions.of(stack);\n                extensions.setupModelAnimations(entity, stack, slot, model, limbSwing, limbSwingAmount, partialTick, ageInTicks, netHeadYaw, headPitch);",
+    "new": "IClientItemExtensions extensions = IClientItemExtensions.of(stack);\n                HumanoidModel<?> model = extensions.getHumanoidArmorModel(entity, stack, slot, base);\n                com.flameforge.essentialcraft5.shim.core.client.ArmorRendering.pose(base, model, slot);"
+  }
+]

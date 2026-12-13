@@ -16,7 +16,7 @@ SURVEY_CHANCE = 0.3
 
 
 def tables(lib):
-    """返回 {相对 loot_tables 的路径（不带 .json）: 表}"""
+    """返回 {相对 loot_table 的路径（不带 .json）: 表}"""
     # 遗物池 2 次 = 两个和城塔同样的池（各抽 6～17 次，合计期望约 23 件；拆成两个池比一个 12～34 次的池波动小）
     pools = [
         {

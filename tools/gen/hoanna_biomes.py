@@ -5,16 +5,16 @@
     python tools/gen/hoanna_biomes.py          # 工程根目录下跑；改了表就重跑，结果和脚本一起提交
 
 输出（都是静态 JSON，不走 datagen；别手改，改这里的表）：
-  src/main/resources/data/essentialcraft5/worldgen/biome/<群系>.json            ×7
-  src/main/resources/data/essentialcraft5/dimension/hoanna.json                 维度：类型 essentialcraft5:hoanna、噪声设置 essentialcraft5:hoanna（runData 生成）、multi_noise
-  src/main/resources/data/essentialcraft5/tags/worldgen/biome/is_hoanna.json    7 个
-  src/main/resources/data/essentialcraft5/tags/worldgen/biome/hoanna_land.json  6 个（不含海）
-  src/main/resources/data/minecraft/tags/worldgen/biome/snow_golem_melts.json   恐惧之地、海纳尔沙漠（replace false，追加到原版标签）
-  src/main/resources/data/essentialcraft5/worldgen/configured_feature/<地物>.json、placed_feature/<地物>.json
+  common/src/main/resources/data/essentialcraft5/worldgen/biome/<群系>.json            ×7
+  common/src/main/resources/data/essentialcraft5/dimension/hoanna.json                 维度：类型 essentialcraft5:hoanna、噪声设置 essentialcraft5:hoanna（:neoforge:runData 生成）、multi_noise
+  common/src/main/resources/data/essentialcraft5/tags/worldgen/biome/is_hoanna.json    7 个
+  common/src/main/resources/data/essentialcraft5/tags/worldgen/biome/hoanna_land.json  6 个（不含海）
+  common/src/main/resources/data/minecraft/tags/worldgen/biome/snow_golem_melts.json   恐惧之地、海纳尔沙漠（replace false，追加到原版标签）
+  common/src/main/resources/data/essentialcraft5/worldgen/configured_feature/<地物>.json、placed_feature/<地物>.json
       海纳尔的植被地物（M1，D11 A：树、草丛、绿花、恐惧仙人掌、魔力果实块）+ placed feature elder_mrucu_hoanna（D12 A）
-  src/main/resources/data/essentialcraft5/worldgen/configured_carver/hoanna/placeholder_{0,1,2}.json
+  common/src/main/resources/data/essentialcraft5/worldgen/configured_carver/hoanna/placeholder_{0,1,2}.json
       群系 carver 列表前面的 3 个占位（不开挖，只为把真正的洞穴、峡谷的随机种子和主世界错开，见 CARVER_PLACEHOLDERS）
-  src/main/resources/data/essentialcraft5/forge/biome_modifier/hoanna_ores.json、hoanna_elder_mrucu.json、wind_mage_spawns_hoanna.json
+  common/src/main/resources/data/essentialcraft5/neoforge/biome_modifier/hoanna_ores.json、hoanna_elder_mrucu.json、wind_mage_spawns_hoanna.json
       主世界 6 种 EC 矿、上古遗迹、风法师进海纳尔（biomes = #essentialcraft5:is_hoanna；和维度同批上线，否则已探索的区块永远没有矿和遗迹）
   tools/lang/keys/echoanna.json 里的 biome.essentialcraft5.<群系>（只改这几个键，文件里别的键原样保留）
 维度类型 dimension_type/hoanna.json 是手写的静态文件，不归这个脚本。
@@ -43,7 +43,7 @@
     原版的温度分段本来就不是等分。改成陆地上温度的五分位点（6 个种子 × 131 072² 格合计 157 万点：−0.326 / −0.098 / 0.102 / 0.331，取两位小数）
     和湿度的 98% 分位点 0.5（暗影约 2.1%）；复算：各种子 131 072² 格五个主群系 17.5~21.4%、暗影 1.7~2.6%，海约 30%。
     温度噪声一个起伏约 4 000 格，普查窗口小了占比会随种子乱跳（16 384² 格窗口 12~30%），所以 GameTest 用 65 536² 格、步长 512。
-  - 群系标签只挂 essentialcraft5:*，**不进任何 #minecraft:is_* / #forge:is_***（否则主世界整套 biome_modifier、结构都会灌进来）。
+  - 群系标签只挂 essentialcraft5:*，**不进任何 #minecraft:is_* / #c:is_***（否则主世界整套 biome_modifier、结构都会灌进来）。
 群系名的中英文按 tools/lang/glossary.md（原作英文名在 BiomeRegistry L27~34：X Corrupted Land、Hoanna Dreadlands、Hoanna Desert）。
 """
 import json
@@ -53,9 +53,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-DATA = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5')
-DATA_MC = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'minecraft')
+DATA = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5')
+DATA_MC = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'minecraft')
 LANG = os.path.join(ROOT, 'tools', 'lang', 'keys', 'echoanna.json')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'port121'))
+import data as port121  # noqa: E402
 MOD = 'essentialcraft5:'
 
 sys.path.insert(0, HERE)
@@ -254,7 +256,7 @@ def dimension_json():
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+        json.dump(port121.convert_for(path, data), f, indent=2, ensure_ascii=False)
         f.write('\n')
     with open(path, encoding='utf-8') as f:
         json.load(f)
@@ -320,7 +322,7 @@ def write_features():
     modifiers = dict(features.feature_modifiers())
     modifiers.update(spawns.spawn_modifiers())
     for name, body in modifiers.items():
-        write(os.path.join(DATA, 'forge', 'biome_modifier', name + '.json'), body)
+        write(os.path.join(DATA, 'neoforge', 'biome_modifier', name + '.json'), body)
     write(os.path.join(DATA_MC, 'tags', 'worldgen', 'biome', 'snow_golem_melts.json'),
           {'replace': False, 'values': [MOD + b for b in SNOW_GOLEM_MELTS]})
     for name in CARVER_PLACEHOLDERS:

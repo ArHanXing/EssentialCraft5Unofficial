@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:mithriline_furnace",
+  "ingredient": {
+    "tag": "c:gems/diamond"
+  },
+  "count": 2,
+  "result": {
+    "id": "minecraft:emerald"
+  },
+  "espe": 512
+}

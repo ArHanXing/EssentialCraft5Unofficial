@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:magical_essence"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:mru_magnet"
+      ]
+    }
+  ],
+  "type": "essentialcraft5:radiating_chamber",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "essentialcraft5:magical_essence"
+    }
+  ],
+  "result": {
+    "id": "essentialcraft5:mru_magnet"
+  },
+  "mru": 1000,
+  "cost_modifier": 1.0
+}

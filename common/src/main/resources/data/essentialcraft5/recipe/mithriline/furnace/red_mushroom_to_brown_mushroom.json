@@ -1,0 +1,10 @@
+{
+  "type": "essentialcraft5:mithriline_furnace",
+  "ingredient": {
+    "item": "minecraft:red_mushroom"
+  },
+  "result": {
+    "id": "minecraft:brown_mushroom"
+  },
+  "espe": 1
+}

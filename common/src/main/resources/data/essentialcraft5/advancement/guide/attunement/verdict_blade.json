@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "verdict_blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#essentialcraft5:attunement/verdict_blade"
+          }
+        ]
+      }
+    }
+  },
+  "sends_telemetry_event": false
+}

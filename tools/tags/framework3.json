@@ -1,5 +1,6 @@
 {
  "blocks": {
-  "essentialcraft5:needs_wind_tool": []
+  "essentialcraft5:needs_wind_tool": [],
+  "essentialcraft5:incorrect_for_wind_tool": []
  }
 }

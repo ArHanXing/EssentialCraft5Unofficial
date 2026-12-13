@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "essentialcraft5:emerald_plate",
+  "pattern": [
+    "I I",
+    "SES",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "S": {
+      "tag": "essentialcraft5:emeralds"
+    },
+    "E": {
+      "item": "essentialcraft5:elemental_gem"
+    }
+  },
+  "result": {
+    "id": "essentialcraft5:emerald_plate",
+    "count": 1
+  }
+}

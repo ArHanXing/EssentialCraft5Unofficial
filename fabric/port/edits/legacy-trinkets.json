@@ -1,0 +1,7 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/mixin/legacy/EntityLoadMixin.java",
+    "old": "        LegacyEntityData.migrate(tag);",
+    "new": "        com.flameforge.essentialcraft5.shim.core.trinkets.migration.TrinketMigration.beforeLegacy((Entity) (Object) this, tag);\n        LegacyEntityData.migrate(tag);"
+  }
+]

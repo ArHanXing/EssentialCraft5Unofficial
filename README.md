@@ -4,8 +4,8 @@
 
 # EssentialCraft 5 Unofficial | 源质魔法5非官方版
 
-[![MC Version](https://img.shields.io/badge/Minecraft-1.20.1-brightgreen?style=for-the-badge&logo=minecraft)](https://minecraft.net)
-[![Forge](https://img.shields.io/badge/Forge-47.4.13+-orange?style=for-the-badge)](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.20.1.html)
+[![MC Version](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.1-brightgreen?style=for-the-badge&logo=minecraft)](https://minecraft.net)
+![Loaders](https://img.shields.io/badge/Forge%20%7C%20NeoForge%20%7C%20Fabric-orange?style=for-the-badge)
 [![License](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey?style=for-the-badge)](LICENSE)
 
 [![GitHub](https://img.shields.io/badge/GitHub-Roinflam-181717?style=for-the-badge&logo=github)](https://github.com/Roinflam)
@@ -18,7 +18,7 @@ Download: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/essentialcra
 <details open>
 <summary><h2>English</h2></summary>
 
-**EssentialCraft 5 Unofficial** is a port of [EssentialCraft 4 Unofficial](https://github.com/TheLMiffy1111/EssentialCraft4Unofficial) to Minecraft 1.20.1 Forge. The original was made by TheLMiffy1111 and contributors, based on Modbder's EssentialCraft 3. It is a magic mod built around one form of energy, MRU (Magical Radiation Units): machines gather it, Bound Gems carry it through the air, crystals and batteries store it, and it powers machines, tools, armor and rituals. Machines leak MRU as they work, and the clusters the leaks form slowly corrupt anyone who stays too close.
+**EssentialCraft 5 Unofficial** is a port of [EssentialCraft 4 Unofficial](https://github.com/TheLMiffy1111/EssentialCraft4Unofficial) to Minecraft 1.20.1 and 1.21.1. The original was made by TheLMiffy1111 and contributors, based on Modbder's EssentialCraft 3. It is a magic mod built around one form of energy, MRU (Magical Radiation Units): machines gather it, Bound Gems carry it through the air, crystals and batteries store it, and it powers machines, tools, armor and rituals. Machines leak MRU as they work, and the clusters the leaks form slowly corrupt anyone who stays too close.
 
 Everything from the original is ported, except what was removed on purpose (listed in the in-game appendix). New chapters, monsters and bosses carry the game past where the original stopped, and the research book has been rewritten as a step-by-step guide: a main line of 23 chapters, from your first elemental drops to the final boss, plus side chapters you can build whenever you like.
 
@@ -44,16 +44,20 @@ Everything from the original is ported, except what was removed on purpose (list
 
 ### Installation
 
-| Component | Version |
-| --- | --- |
-| Minecraft | 1.20.1 |
-| Forge | 47.4.13 or newer |
-| Java | 17 |
-| Curios API | 5.14 or newer (required) |
-| JEI | optional: shows the mod's machine recipes |
-| Botania | optional: the MRU Converter can output mana |
+Install the same file on the client and server. Choose one row for your game version and loader.
 
-Install on both the client and the server. DummyCore and Baubles are no longer needed. Every player gets the Research Book on first join; hold **Ctrl** over an item's tooltip to open the page about it.
+| Minecraft | Loader | Java | Required mods |
+|---|---|---|---|
+| 1.20.1 | Forge 47.4.13+ | 17 | Curios API 5.14+ |
+| 1.20.1 | Fabric Loader 0.16.10+ | 17 | Fabric API 0.92.6+ and [Trinkets 3.7.2](https://modrinth.com/mod/trinkets/version/3.7.2) |
+| 1.21.1 | NeoForge 21.1.265+ | 21 | Curios API 9.6.1+ |
+| 1.21.1 | Fabric Loader 0.16.1+ | 21 | Fabric API 0.116.18+ and Trinkets 3.10.0+ |
+
+JEI displays machine recipes. For EMI, install JEI alongside it. On 1.20.1, the MRU Converter can also supply mana to Botania. If you use Sodium 0.5 on 1.20.1 Fabric, install Indium for mimic block rendering.
+
+Back up your world before switching loaders. When you first join a Fabric world with Curios data, compatible accessories move to Trinkets slots. Other items go to your inventory or drop at your feet if it is full. Keep a backup for switching back. On 1.20.1 Fabric, copy the server configuration from the world's `serverconfig/` folder to `config/` before starting the server.
+
+On first join you receive the Research Book. Hold **Ctrl** over an item's tooltip to open its page.
 
 ### Differences from EssentialCraft 4 Unofficial
 
@@ -65,11 +69,11 @@ The full list, including where every renamed item went, is in the Research Book 
 - The Ley Projector, which turns MRU into ore inside the machine, and its upgrade, the Ley Condenser.
 - The Inquisitorium chapter, modules and the Computer Terminal for the Computer Guy's Suit, Demonic Renown for demon trades, attunement for armor and weapons, and two final chapters ending with the Heart of Calamity.
 - Hoanna expanded with new structures, the mana tide and ley storms; 13 new monsters and 6 new bosses in all.
-- Optional JEI and Botania support, and an MRU Converter that outputs Forge Energy.
+- The MRU Converter outputs energy through the loader’s energy API. Fabric uses Team Reborn Energy.
 
 **Changed and removed**
 
-- Baubles are worn in Curios slots (two rings, a necklace and a belt), and only one of each kind takes effect.
+- Baubles are worn in Curios or Trinkets slots (two rings, a necklace and a belt), and only one of each kind takes effect.
 - Machines never dig or place blocks in the world: the Magical Quarry, activators, block breakers and the Magical Replanter are gone. Explosions from the mod never break blocks.
 - Removed the machines that made mob farms trivial (Spawner Collector, Darkness Obelisk, Monster Duplicator, Monster Holding Device), the large-scale world tools (Biome Wand, Weather Controller, MRU Chunk Loader) and the Magical Inventory Manager network, which could duplicate or eat items.
 - Void armor and the Computer Guy's Suit are no longer invulnerable while charged; they have real armor points and extra health instead.
@@ -79,24 +83,23 @@ The full list, including where every renamed item went, is in the Research Book 
 
 ### Building from source
 
-Build with JDK 17 (on Windows, use `gradlew.bat`):
+Check out the branch named for your Minecraft version. Use JDK 17 for `1.20.1` and JDK 21 for `1.21.1`. On Windows use `gradlew.bat`.
 
-```bash
-./gradlew build            # the jar is in build/libs/
-./gradlew runData          # regenerates src/generated/resources (block states, models, loot tables, tags, lang)
-python tools/guide/make_traditional.py --lang-only   # rebuilds the zh_tw / zh_hk lang files from zh_cn
-./gradlew runGameTestServer   # optional: runs the GameTests
-```
+| Branch | Loader | Build command | Output |
+|---|---|---|---|
+| `1.20.1` | Forge | `./gradlew :forge:build` | `build/libs/` |
+| `1.20.1` or `1.21.1` | Fabric | `./gradlew :fabric:build` | `fabric/build/libs/` |
+| `1.21.1` | NeoForge | `./gradlew :neoforge:build` | `build/libs/` |
 
-- Run `make_traditional.py --lang-only` after every `runData`, since the Traditional Chinese lang files are generated from the Simplified Chinese one. It needs Python 3 and `pip install opencc-python-reimplemented`.
-- Run `runData` before `runGameTestServer`; the loot tables the tests check are generated.
-- Curios, JEI and Botania are fetched from Maven; no jars have to be added by hand.
+The `common` module holds shared code and resources. Fabric builds generate a separate source tree in `fabric/build/`. Edit the sources or the rules in `fabric/port/` to make changes. The build checks replacements against the original source.
+
+To build only Forge or NeoForge, add `-PnoFabric` to skip Fabric setup and dependency resolution. For data generation, run `:forge:runData` or `:neoforge:runData`, then `python tools/guide/make_traditional.py --lang-only`. Run game tests with `:forge:runGameTestServer`, `:neoforge:runGameTestServer` or `:fabric:runGametest`.
 
 ### License and credits
 
 - Licensed under [CC BY-SA 4.0](LICENSE), the same license as the original works. You may share and adapt this mod, including in modpacks, as long as you give credit and share your adaptations under the same license.
 - This work is a derivative of **EssentialCraft 4 Unofficial** and **DummyCore Unofficial** by **TheLMiffy1111**, with **mrAppleXZ**, **InfinityStudio** and other contributors, which are in turn derivatives of **EssentialCraft 3** and **DummyCore** by **Modbder**. All are licensed under CC BY-SA 4.0.
-- The code was rewritten for 1.20.1 Forge by **Roinflam**. Most textures, models, sounds and translations come from EssentialCraft 4 Unofficial; full attribution and the list of changed assets are in [CREDITS.md](CREDITS.md).
+- **Roinflam** ported the code to Minecraft 1.20.1 and 1.21.1. Most textures, models, sounds and translations come from EssentialCraft 4 Unofficial. Full attribution and the list of changed assets are in [CREDITS.md](CREDITS.md).
 - A few GUI backgrounds and recolored textures inherited from the original are based on Minecraft's own textures. Those parts belong to Mojang Studios and are not covered by CC BY-SA.
 - This project is not affiliated with or endorsed by Modbder or TheLMiffy1111.
 
@@ -105,7 +108,7 @@ python tools/guide/make_traditional.py --lang-only   # rebuilds the zh_tw / zh_h
 <details>
 <summary><h2>中文</h2></summary>
 
-**源质魔法5非官方版**是[源质魔法4非官方版](https://github.com/TheLMiffy1111/EssentialCraft4Unofficial)（TheLMiffy1111 等人）的 Minecraft 1.20.1 Forge 移植，源质魔法4非官方版本身源自 Modbder 的源质魔法3。这是一个围绕单一能量 MRU（魔法辐射单位）展开的魔法模组：机器收集 MRU，绑定宝石隔空输送 MRU，晶体和电池储存 MRU，再由 MRU 驱动机器、工具、盔甲与仪式。机器运转时会泄漏 MRU，泄漏形成的聚集体会逐渐腐化长时间待在附近的玩家。
+**源质魔法5非官方版**是[源质魔法4非官方版](https://github.com/TheLMiffy1111/EssentialCraft4Unofficial)（TheLMiffy1111 等人）的 Minecraft 1.20.1 和 1.21.1 移植，源质魔法4非官方版本身源自 Modbder 的源质魔法3。这是一个围绕单一能量 MRU（魔法辐射单位）展开的魔法模组：机器收集 MRU，绑定宝石隔空输送 MRU，晶体和电池储存 MRU，再由 MRU 驱动机器、工具、盔甲与仪式。机器运转时会泄漏 MRU，泄漏形成的聚集体会逐渐腐化长时间待在附近的玩家。
 
 原作的内容已全部移植，有意去掉的除外（清单见游戏内附录）。在此之上，新增的章节、怪物与首领把游戏延续到原作止步之处以后；研究手册也重新编写为循序渐进的教程：主线共 23 章，从第一批元素掉落物一直到最终首领，另有可随时制作的支线章节。
 
@@ -131,16 +134,20 @@ python tools/guide/make_traditional.py --lang-only   # rebuilds the zh_tw / zh_h
 
 ### 安装
 
-| 组件 | 版本 |
-| --- | --- |
-| Minecraft | 1.20.1 |
-| Forge | 47.4.13 及以上 |
-| Java | 17 |
-| Curios API | 5.14 及以上（必装） |
-| JEI | 可选：显示本模组机器的配方 |
-| 植物魔法（Botania） | 可选：MRU 转换器可输出魔力 |
+客户端和服务端安装同一份文件。按游戏版本和加载器选择下表中的一行。
 
-客户端和服务端都需要安装，不再需要 DummyCore 和 Baubles。玩家第一次进入世界时会获得研究手册；在物品提示上按住 **Ctrl** 即可翻到介绍该物品的页面。
+| Minecraft | 加载器 | Java | 必装模组 |
+|---|---|---|---|
+| 1.20.1 | Forge 47.4.13 及以上 | 17 | Curios API 5.14 及以上 |
+| 1.20.1 | Fabric Loader 0.16.10 及以上 | 17 | Fabric API 0.92.6 及以上、[Trinkets 3.7.2](https://modrinth.com/mod/trinkets/version/3.7.2) |
+| 1.21.1 | NeoForge 21.1.265 及以上 | 21 | Curios API 9.6.1 及以上 |
+| 1.21.1 | Fabric Loader 0.16.1 及以上 | 21 | Fabric API 0.116.18 及以上、Trinkets 3.10.0 及以上 |
+
+安装 JEI 可以查看机器配方。使用 EMI 时也需要同时安装 JEI。1.20.1 安装植物魔法后，MRU 转换器还可以输出魔力。1.20.1 Fabric 使用 Sodium 0.5 时，请同时安装 Indium，以便正常显示拟态方块。
+
+更换加载器前请备份存档。带着 Curios 饰品首次进入 Fabric 版时，符合条件的饰品会移入 Trinkets 的对应槽位。放不下的物品会移入背包，背包满时会掉在脚边。切回原加载器时请使用备份。1.20.1 Fabric 版沿用服务端配置时，请在开服前把世界目录 `serverconfig/` 中的本模组配置复制到 `config/`。
+
+玩家第一次进入世界时会获得研究手册。在物品提示上按住 **Ctrl** 即可翻到介绍该物品的页面。
 
 ### 与源质魔法4非官方版的区别
 
@@ -152,11 +159,11 @@ python tools/guide/make_traditional.py --lang-only   # rebuilds the zh_tw / zh_h
 - 地脉投影仪：消耗 MRU 在机器内部投影出矿物，不挖掘世界里的方块；后期可升级为地脉凝聚器。
 - 审判庭一章、宅男套装的模块与宅男终端、恶魔交易的契约之誉、盔甲与武器的同调，以及以天灾之心收尾的最后两章。
 - 海纳尔新增多种结构以及魔力潮汐与地脉风暴；全模组共新增 13 种怪物和 6 个首领。
-- 可选的 JEI 与植物魔法支持，以及可输出 Forge 能量的 MRU 转换器。
+- MRU 转换器通过加载器对应的能量接口输出能量。Fabric 版使用 Team Reborn Energy。
 
 **调整与移除**
 
-- 原作的 Baubles 饰品改为佩戴在 Curios 饰品栏中（两枚指环、一条项链、一条腰带），同一种饰品只有一件生效。
+- 原作的 Baubles 饰品改为佩戴在 Curios 或 Trinkets 饰品栏中（两枚指环、一条项链、一条腰带），同一种饰品只有一件生效。
 - 机器不再挖掘或放置世界里的方块：魔力采石场、执行器、方块破坏器和补种器已移除。本模组的爆炸一律不破坏方块。
 - 移除了让刷怪塔过于简单的机器（刷怪笼采集者、黑暗方尖碑、怪物复制器、怪物约束装置）、大范围改动世界的工具（生态魔杖、天气控制器、MRU 区块加载器），以及可能复制或吞掉物品的魔力仓库管理器。
 - 虚空套装与宅男套装不再「有电即无敌」，改为提供真正的护甲值和额外生命值。
@@ -166,24 +173,23 @@ python tools/guide/make_traditional.py --lang-only   # rebuilds the zh_tw / zh_h
 
 ### 从源码构建
 
-使用 JDK 17 构建（Windows 下使用 `gradlew.bat`）：
+按游戏版本检出同名分支。`1.20.1` 使用 JDK 17，`1.21.1` 使用 JDK 21。Windows 下使用 `gradlew.bat`。
 
-```bash
-./gradlew build            # 产物在 build/libs/
-./gradlew runData          # 重新生成 src/generated/resources（方块状态、模型、战利品表、标签、语言文件）
-python tools/guide/make_traditional.py --lang-only   # 由 zh_cn 重新生成 zh_tw / zh_hk 语言文件
-./gradlew runGameTestServer   # 可选：运行 GameTest
-```
+| 分支 | 加载器 | 构建命令 | 输出目录 |
+|---|---|---|---|
+| `1.20.1` | Forge | `./gradlew :forge:build` | `build/libs/` |
+| `1.20.1` 或 `1.21.1` | Fabric | `./gradlew :fabric:build` | `fabric/build/libs/` |
+| `1.21.1` | NeoForge | `./gradlew :neoforge:build` | `build/libs/` |
 
-- 繁体中文语言文件由简体中文生成，每次执行 `runData` 之后都需要重新运行 `make_traditional.py --lang-only`。该脚本需要 Python 3，并需先执行 `pip install opencc-python-reimplemented`。
-- 运行 `runGameTestServer` 之前需先执行 `runData`，测试所检查的战利品表是生成的。
-- Curios、JEI 与植物魔法均从 Maven 仓库获取，无需手动放入 jar。
+共用的源码和资源在 `common` 模块中。Fabric 构建会在 `fabric/build/` 下生成独立的源码副本。修改时请编辑原始源码或 `fabric/port/` 中的规则。构建会检查替换规则与原文是否匹配。
+
+只构建 Forge 或 NeoForge 时，可加 `-PnoFabric` 跳过 Fabric 模块的配置和依赖解析。重新生成数据时，先运行 `:forge:runData` 或 `:neoforge:runData`，再运行 `python tools/guide/make_traditional.py --lang-only`。各加载器的游戏测试任务分别是 `:forge:runGameTestServer`、`:neoforge:runGameTestServer` 和 `:fabric:runGametest`。
 
 ### 许可与致谢
 
 - 本模组采用 [CC BY-SA 4.0](LICENSE)（知识共享 署名-相同方式共享 4.0 国际）协议，与原作相同：可以分享、改编、加入整合包，但需署名，并以相同协议发布改编作品。
 - 本作品改编自 **TheLMiffy1111** 及 **mrAppleXZ**、**InfinityStudio** 等贡献者的**源质魔法4非官方版**与 **DummyCore Unofficial**，二者又改编自 **Modbder** 的**源质魔法3**与 **DummyCore**，均采用 CC BY-SA 4.0 协议。
-- 代码由 **Roinflam** 按 1.20.1 Forge 重写；贴图、模型、音效与译文大多取自源质魔法4非官方版，完整署名与改动素材清单见 [CREDITS.md](CREDITS.md)。
+- **Roinflam** 将代码移植至 Minecraft 1.20.1 和 1.21.1。贴图、模型、音效与译文大多取自源质魔法4非官方版，完整署名与改动素材清单见 [CREDITS.md](CREDITS.md)。
 - 原作继承下来的少数界面底图和改色贴图以 Minecraft 原版贴图为底，这些部分属于 Mojang Studios，不在 CC BY-SA 授权范围内。
 - 本项目与 Modbder、TheLMiffy1111 无关，也未获得其认可。
 

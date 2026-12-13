@@ -1,0 +1,10 @@
+{
+  "type": "essentialcraft5:mithriline_furnace",
+  "ingredient": {
+    "item": "minecraft:oxeye_daisy"
+  },
+  "result": {
+    "id": "minecraft:cornflower"
+  },
+  "espe": 1
+}

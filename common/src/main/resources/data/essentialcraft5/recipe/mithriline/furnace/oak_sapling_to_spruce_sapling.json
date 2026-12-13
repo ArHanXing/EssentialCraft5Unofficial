@@ -1,0 +1,10 @@
+{
+  "type": "essentialcraft5:mithriline_furnace",
+  "ingredient": {
+    "item": "minecraft:oak_sapling"
+  },
+  "result": {
+    "id": "minecraft:spruce_sapling"
+  },
+  "espe": 1
+}

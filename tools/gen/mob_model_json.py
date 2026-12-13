@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """从手写 LayerDefinition 的模型源码生成 mob_preview.py 用的模型表（tools/gen/mob_preview/<id>.json）。
 
-  python tools/gen/mob_model_json.py --java src/main/java/.../client/model/mob/XxxModel.java --id xxx [--out 目录]
+  python tools/gen/mob_model_json.py --java common/src/main/java/.../client/model/mob/XxxModel.java --id xxx [--out 目录]
 
 读法（正则，够读本模组手写的模型）：
   - LayerDefinition.create(mesh, 宽, 高) 取贴图尺寸；mesh.getRoot() 赋给的变量当根；

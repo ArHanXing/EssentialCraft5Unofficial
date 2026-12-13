@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/diamond"
+  },
+  "output": {
+    "id": "minecraft:diamond"
+  },
+  "drop_amount": 1,
+  "color": "#5DECF5"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/quartz"
+  },
+  "output": {
+    "id": "minecraft:quartz"
+  },
+  "drop_amount": 1,
+  "color": "#D1BEB1"
+}

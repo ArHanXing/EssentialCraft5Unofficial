@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/emerald"
+  },
+  "output": {
+    "id": "minecraft:emerald"
+  },
+  "drop_amount": 1,
+  "color": "#17DD62"
+}

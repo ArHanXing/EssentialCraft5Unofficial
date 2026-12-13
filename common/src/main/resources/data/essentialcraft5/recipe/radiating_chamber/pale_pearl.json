@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "essentialcraft5:pale_pearl"
+    }
+  ],
+  "type": "essentialcraft5:radiating_chamber",
+  "ingredients": [
+    {
+      "tag": "c:gems/lapis"
+    },
+    {
+      "tag": "c:dusts/glowstone"
+    }
+  ],
+  "result": {
+    "id": "essentialcraft5:pale_pearl"
+  },
+  "mru": 250,
+  "cost_modifier": 20.0
+}

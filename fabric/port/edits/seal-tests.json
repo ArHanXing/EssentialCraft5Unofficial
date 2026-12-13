@@ -1,0 +1,37 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/CurioSealCoreTests.java",
+    "old": "import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/CurioSealCoreTests.java",
+    "old": "import net.neoforged.neoforge.event.entity.player.PlayerEvent;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/CurioSealCoreTests.java",
+    "old": "import net.neoforged.neoforge.event.tick.EntityTickEvent;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/CurioSealCoreTests.java",
+    "old": "    // 有的 Curios 构建按 tickCount 缓存原版钩子的结果、刚进世界 10 刻内不缩槽，测试玩家不走真 tick，不拨的话这些缓存永远不过期",
+    "new": "    // 离线玩家跳过刚进世界时的保护期。"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/CurioSealCoreTests.java",
+    "old": "    private static void tick(LivingEntity entity) {\n        NeoForge.EVENT_BUS.post(new EntityTickEvent.Pre(entity));\n        NeoForge.EVENT_BUS.post(new EntityTickEvent.Post(entity));\n        entity.tickCount++;\n    }",
+    "new": "    private static void tick(ServerPlayer player) {\n        player.tickCount++;\n        player.doTick();\n    }"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/CurioSealCoreTests.java",
+    "old": "            NeoForge.EVENT_BUS.post(new PlayerEvent.Clone(clone, player, false));",
+    "new": "            clone.restoreFrom(player, true);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/CurioSealCoreTests.java",
+    "old": "            List<ItemEntity> drops = new ArrayList<>();\n            NeoForge.EVENT_BUS.post(new LivingDropsEvent(player, player.damageSources().generic(), drops, false));\n            helper.assertTrue(drops.stream().anyMatch(entity -> entity.getItem().is(Items.NAUTILUS_SHELL)), \"被压制玩家死亡时探针照常掉落\");",
+    "new": "            var area = player.getBoundingBox().inflate(3);\n            List<ItemEntity> before = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area);\n            player.setHealth(0F);\n            player.die(player.damageSources().genericKill());\n            List<ItemEntity> drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class, area,\n                    entity -> !before.contains(entity) && entity.getItem().is(Items.NAUTILUS_SHELL));\n            try {\n                helper.assertTrue(drops.size() == 1 && drops.get(0).getItem().getCount() == 1\n                        && realStack(player, BELT, 0).isEmpty(), \"被压制玩家死亡时探针照常掉落一件，原槽清空\");\n            } finally {\n                drops.forEach(ItemEntity::discard);\n            }"
+  }
+]

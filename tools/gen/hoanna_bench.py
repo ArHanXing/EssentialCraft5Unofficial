@@ -10,7 +10,7 @@
 做的事（照 ley_projector/survey.py 的写法）：
   1. 备份 run/server.properties，临时改成：新存档 hoanna_bench_<时间>（不碰 run/world 和别的存档）、固定种子、只听 127.0.0.1、
      非默认端口、开 RCON（随机密码）、关看门狗、模拟距离 2；run/ 下没有 eula.txt 就临时写一个。
-  2. 后台 `gradlew runServer`（专用服：本模组 + Curios + run/mods 里的东西），等 RCON 连上，确认海纳尔维度在（新建世界会并入数据包维度）。
+  2. 后台 `gradlew :neoforge:runServer`（专用服：本模组 + Curios + run/mods 里的东西），等 RCON 连上，确认海纳尔维度在（新建世界会并入数据包维度）。
   3. 每轮、每个维度：`/jfr start` → 在从没生成过的地方 forceload 25 × 25 区块（两个维度同一轮用同一块坐标，轮与轮之间换地方）→
      抽样 `execute if loaded` 等全部生成完 → `/jfr stop` → `forceload remove all`。一段录像只含一个维度的生成
      （JFR 自带的 json 汇总把所有维度的 chunkGen 合在一起，分不开，所以每个维度单独录；原因见 batch6a.md §4.4 核查）。
@@ -369,7 +369,7 @@ def main():
         env = dict(os.environ)
         env.setdefault('JAVA_TOOL_OPTIONS', '-Djdk.net.unixdomain.tmpdir=' + os.path.join(ROOT, '.gradle', 'uds-tmp').replace(os.sep, '/'))
         log = open(LOG, 'w', encoding='utf-8', errors='replace')
-        process = subprocess.Popen(['cmd', '/c', os.path.join(ROOT, 'gradlew.bat'), 'runServer', '--console=plain'], cwd=ROOT, env=env,
+        process = subprocess.Popen(['cmd', '/c', os.path.join(ROOT, 'gradlew.bat'), ':neoforge:runServer', '--console=plain'], cwd=ROOT, env=env,
                                    stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
         print(f'runServer PID {process.pid}，日志 {LOG}，存档 run/{world_name}')
         rcon = None

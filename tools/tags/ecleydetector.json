@@ -1,23 +1,23 @@
 {
   "blocks": {
     "essentialcraft5:ley_detector/targets": [
-      "#forge:ores"
+      "#c:ores"
     ],
     "essentialcraft5:ley_detector/valuable": [
-      "#forge:ores/diamond",
-      "#forge:ores/emerald",
-      "#forge:ores/netherite_scrap",
-      "#forge:ores/gold",
+      "#c:ores/diamond",
+      "#c:ores/emerald",
+      "#c:ores/netherite_scrap",
+      "#c:ores/gold",
       "essentialcraft5:mithriline_ore",
       "essentialcraft5:nether_mithriline_ore",
       "essentialcraft5:end_mithriline_ore"
     ],
     "essentialcraft5:ley_detector/ec": [
-      "#forge:ores/elemental",
-      "#forge:ores/fire_elemental",
-      "#forge:ores/water_elemental",
-      "#forge:ores/earth_elemental",
-      "#forge:ores/air_elemental"
+      "#c:ores/elemental",
+      "#c:ores/fire_elemental",
+      "#c:ores/water_elemental",
+      "#c:ores/earth_elemental",
+      "#c:ores/air_elemental"
     ],
     "essentialcraft5:ley_detector/ignored": []
   }

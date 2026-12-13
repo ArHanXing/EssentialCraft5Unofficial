@@ -5,28 +5,28 @@
       "fortifiedstone:*"
     ],
     "use": "tag",
-    "tag": "forge:stone",
+    "tag": "c:stones",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreDictionaryRegistry 登记",
       "配方 JSON 1 个：elemental_core"
     ],
-    "notes": "原作把自己的方块登记成通用矿辞 stone，和原版/别的模组冲突（会让它能顶替原版材料）；不照搬，不加进 forge:stone。elemental_core.json 用到 stone，直接引用 forge:stone（原版石头类）即可"
+    "notes": "原作把自己的方块登记成通用矿辞 stone，和原版/别的模组冲突（会让它能顶替原版材料）；不照搬，不加进 c:stones。elemental_core.json 用到 stone，直接引用 c:stones（原版石头类）即可"
   },
   "glass": {
     "members": [
       "fortifiedglass:*"
     ],
     "use": "tag",
-    "tag": "forge:glass",
+    "tag": "c:glass_blocks",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
       "OreDictionaryRegistry 登记",
       "没有任何配方或代码用到"
     ],
-    "notes": "原作把自己的方块登记成通用矿辞 glass，和原版/别的模组冲突（会让它能顶替原版材料）；不照搬，不加进 forge:glass。EC 配方没用到 glass（玻璃都用 blockGlass）"
+    "notes": "原作把自己的方块登记成通用矿辞 glass，和原版/别的模组冲突（会让它能顶替原版材料）；不照搬，不加进 c:glass_blocks。EC 配方没用到 glass（玻璃都用 blockGlass）"
   },
   "dirt": {
     "members": [
@@ -91,35 +91,35 @@
       "ffence:*"
     ],
     "use": "tag",
-    "tag": "forge:fences",
+    "tag": "c:fences",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
       "OreDictionaryRegistry 登记",
       "没有任何配方或代码用到"
     ],
-    "notes": "原作把自己的方块登记成通用矿辞 fence，和原版/别的模组冲突（会让它能顶替原版材料）；不照搬，不加进 forge:fences。EC 配方没用到。注意：栅栏互相连接靠的是方块标签 minecraft:fences，那是方块本身的行为，由方块表按原版做法处理，与矿辞无关"
+    "notes": "原作把自己的方块登记成通用矿辞 fence，和原版/别的模组冲突（会让它能顶替原版材料）；不照搬，不加进 c:fences。EC 配方没用到。注意：栅栏互相连接靠的是方块标签 minecraft:fences，那是方块本身的行为，由方块表按原版做法处理，与矿辞无关"
   },
   "chest": {
     "members": [
       "chest:*"
     ],
     "use": "tag",
-    "tag": "forge:chests",
+    "tag": "c:chests",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
       "OreDictionaryRegistry 登记",
       "没有任何配方或代码用到"
     ],
-    "notes": "原作把自己的方块登记成通用矿辞 chest，和原版/别的模组冲突（会让它能顶替原版材料）；不照搬，不加进 forge:chests。魔力箱/虚空箱加进去会被别的配方当木箱用；EC 配方没用到 chest（用的是 chestWood）"
+    "notes": "原作把自己的方块登记成通用矿辞 chest，和原版/别的模组冲突（会让它能顶替原版材料）；不照搬，不加进 c:chests。魔力箱/虚空箱加进去会被别的配方当木箱用；EC 配方没用到 chest（用的是 chestWood）"
   },
   "blockChest": {
     "members": [
       "chest:*"
     ],
     "use": "tag",
-    "tag": "forge:chests",
+    "tag": "c:chests",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
@@ -599,14 +599,14 @@
       "oredrops:11"
     ],
     "use": "tag",
-    "tag": "forge:ores/fire_elemental",
+    "tag": "c:ores/fire_elemental",
     "item": null,
     "datagen": "建 forge 命名空间标签并加入本模组成员",
     "sources": [
       "OreDictionaryRegistry 登记",
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 forge:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemFireElemental"
+    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 c:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemFireElemental"
   },
   "oreWaterElemental": {
     "members": [
@@ -615,14 +615,14 @@
       "oredrops:12"
     ],
     "use": "tag",
-    "tag": "forge:ores/water_elemental",
+    "tag": "c:ores/water_elemental",
     "item": null,
     "datagen": "建 forge 命名空间标签并加入本模组成员",
     "sources": [
       "OreDictionaryRegistry 登记",
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 forge:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemWaterElemental"
+    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 c:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemWaterElemental"
   },
   "oreEarthElemental": {
     "members": [
@@ -631,14 +631,14 @@
       "oredrops:13"
     ],
     "use": "tag",
-    "tag": "forge:ores/earth_elemental",
+    "tag": "c:ores/earth_elemental",
     "item": null,
     "datagen": "建 forge 命名空间标签并加入本模组成员",
     "sources": [
       "OreDictionaryRegistry 登记",
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 forge:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemEarthElemental"
+    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 c:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemEarthElemental"
   },
   "oreAirElemental": {
     "members": [
@@ -647,14 +647,14 @@
       "oredrops:14"
     ],
     "use": "tag",
-    "tag": "forge:ores/air_elemental",
+    "tag": "c:ores/air_elemental",
     "item": null,
     "datagen": "建 forge 命名空间标签并加入本模组成员",
     "sources": [
       "OreDictionaryRegistry 登记",
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 forge:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemAirElemental"
+    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 c:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemAirElemental"
   },
   "oreElemental": {
     "members": [
@@ -663,14 +663,14 @@
       "oredrops:10"
     ],
     "use": "tag",
-    "tag": "forge:ores/elemental",
+    "tag": "c:ores/elemental",
     "item": null,
     "datagen": "建 forge 命名空间标签并加入本模组成员",
     "sources": [
       "OreDictionaryRegistry 登记",
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 forge:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemElemental"
+    "notes": "主世界/下界/末地三种元素矿。矿石按惯例用 forge 标签（同时加进 c:ores）；岩浆冶炼厂（OreSmeltingRecipe）按它把矿石冶成 ×3 gemElemental"
   },
   "oreMithriline": {
     "members": [
@@ -679,7 +679,7 @@
       "oremithriline:2"
     ],
     "use": "tag",
-    "tag": "forge:ores/mithriline",
+    "tag": "c:ores/mithriline",
     "item": null,
     "datagen": "建 forge 命名空间标签并加入本模组成员",
     "sources": [
@@ -837,7 +837,7 @@
       "配方 JSON 6 个：eye_of_absorption、matrix_link、mim_ejector、mim_ejector_persistant、mithriline_crystal、mru_catcher",
       "RecipesCore 6 处"
     ],
-    "notes": "原作自己的「末影珍珠或淡青珍珠」矿辞。标签内容：#forge:ender_pearls + essentialcraft5:pale_pearl"
+    "notes": "原作自己的「末影珍珠或淡青珍珠」矿辞。标签内容：#c:ender_pearls + essentialcraft5:pale_pearl"
   },
   "ingotPale": {
     "members": [
@@ -852,7 +852,7 @@
       "配方 JSON 1 个：block_pale",
       "RecipesCore 4 处"
     ],
-    "notes": "只此一个成员且是本模组物品；如需让别的模组认出，可另加 forge:ingots/pale，但配方里直接用物品"
+    "notes": "只此一个成员且是本模组物品；如需让别的模组认出，可另加 c:ingots/pale，但配方里直接用物品"
   },
   "essentialcraft:ingotGold": {
     "members": [
@@ -867,7 +867,7 @@
       "OreDictionaryRegistry 登记",
       "配方 JSON 6 个：air_focus、earth_focus、fire_focus、matrix_link、mru_catcher、water_focus"
     ],
-    "notes": "原作自己的「金锭或淡青锭」矿辞（register1 还把所有 ingotGold 成员复制进来）。标签内容：#forge:ingots/gold + essentialcraft5:pale_ingot"
+    "notes": "原作自己的「金锭或淡青锭」矿辞（register1 还把所有 ingotGold 成员复制进来）。标签内容：#c:ingots/gold + essentialcraft5:pale_ingot"
   },
   "coreMagic": {
     "members": [
@@ -1013,7 +1013,7 @@
       "配方 JSON 9 个：biome_wand、chaos_fork、frozen_mace、holy_mace、mithriline_ingot、mru_conversion_matrix…",
       "RecipesCore 4 处"
     ],
-    "notes": "原作把魔力锭登记成神秘时代的 ingotThaumium（外模组矿辞），不做联动，不建 forge:ingots/thaumium；配方直接用魔力锭"
+    "notes": "原作把魔力锭登记成神秘时代的 ingotThaumium（外模组矿辞），不做联动，不建 c:ingots/thaumium；配方直接用魔力锭"
   },
   "plateThaumium": {
     "members": [
@@ -1691,7 +1691,7 @@
       "minecraft:nether_star"
     ],
     "use": "tag",
-    "tag": "forge:nether_stars",
+    "tag": "c:nether_stars",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1707,7 +1707,7 @@
       "genitem:38（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:ender_pearls",
+    "tag": "c:ender_pearls",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1721,7 +1721,7 @@
       "genitem:38（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:ender_pearls",
+    "tag": "c:ender_pearls",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
@@ -1735,7 +1735,7 @@
       "genitem:38（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:ender_pearls",
+    "tag": "c:ender_pearls",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
@@ -1749,7 +1749,7 @@
       "genitem:38（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:ender_pearls",
+    "tag": "c:ender_pearls",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
@@ -1778,7 +1778,7 @@
       "genitem:39（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:ingots/gold",
+    "tag": "c:ingots/gold",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1807,7 +1807,7 @@
       "genitem:40（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:gems/diamond",
+    "tag": "c:gems/diamond",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1823,7 +1823,7 @@
       "genitem:40（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:gems/emerald",
+    "tag": "c:gems/emerald",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1838,7 +1838,7 @@
       "genitem:40（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:gems/ruby",
+    "tag": "c:gems/ruby",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
@@ -1852,7 +1852,7 @@
       "genitem:40（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:gems/sapphire",
+    "tag": "c:gems/sapphire",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
@@ -1866,7 +1866,7 @@
       "genitem:40（仅配置 allowPaleItemsInOtherRecipes 开启时）"
     ],
     "use": "tag",
-    "tag": "forge:gems/peridot",
+    "tag": "c:gems/peridot",
     "item": null,
     "datagen": "无（不移植）",
     "sources": [
@@ -1880,7 +1880,7 @@
       "minecraft:iron_ingot"
     ],
     "use": "tag",
-    "tag": "forge:ingots/iron",
+    "tag": "c:ingots/iron",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1894,7 +1894,7 @@
       "minecraft:gold_nugget"
     ],
     "use": "tag",
-    "tag": "forge:nuggets/gold",
+    "tag": "c:nuggets/gold",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1907,7 +1907,7 @@
       "minecraft:redstone"
     ],
     "use": "tag",
-    "tag": "forge:dusts/redstone",
+    "tag": "c:dusts/redstone",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1921,7 +1921,7 @@
       "minecraft:glowstone_dust"
     ],
     "use": "tag",
-    "tag": "forge:dusts/glowstone",
+    "tag": "c:dusts/glowstone",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1934,7 +1934,7 @@
       "minecraft:lapis_lazuli"
     ],
     "use": "tag",
-    "tag": "forge:gems/lapis",
+    "tag": "c:gems/lapis",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1948,7 +1948,7 @@
       "minecraft:quartz"
     ],
     "use": "tag",
-    "tag": "forge:gems/quartz",
+    "tag": "c:gems/quartz",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1962,7 +1962,7 @@
       "minecraft:lapis_block"
     ],
     "use": "tag",
-    "tag": "forge:storage_blocks/lapis",
+    "tag": "c:storage_blocks/lapis",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -1977,21 +1977,21 @@
       "minecraft:stained_glass:*"
     ],
     "use": "tag",
-    "tag": "forge:glass",
+    "tag": "c:glass_blocks",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "RecipesCore 5 处",
       "TileCrystalFormer"
     ],
-    "notes": "原作 blockGlass 含染色玻璃，forge:glass 同样包含"
+    "notes": "原作 blockGlass 含染色玻璃，c:glass_blocks 同样包含"
   },
   "cobblestone": {
     "members": [
       "minecraft:cobblestone"
     ],
     "use": "tag",
-    "tag": "forge:cobblestone",
+    "tag": "c:cobblestones",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2004,7 +2004,7 @@
       "minecraft:obsidian"
     ],
     "use": "tag",
-    "tag": "forge:obsidian",
+    "tag": "c:obsidians",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2017,7 +2017,7 @@
       "minecraft:netherrack"
     ],
     "use": "tag",
-    "tag": "forge:netherrack",
+    "tag": "c:netherracks",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2030,7 +2030,7 @@
       "minecraft:slime_ball"
     ],
     "use": "tag",
-    "tag": "forge:slimeballs",
+    "tag": "c:slime_balls",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2043,7 +2043,7 @@
       "minecraft:feather"
     ],
     "use": "tag",
-    "tag": "forge:feathers",
+    "tag": "c:feathers",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2056,7 +2056,7 @@
       "minecraft:string"
     ],
     "use": "tag",
-    "tag": "forge:string",
+    "tag": "c:strings",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2069,7 +2069,7 @@
       "minecraft:leather"
     ],
     "use": "tag",
-    "tag": "forge:leather",
+    "tag": "c:leathers",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2082,7 +2082,7 @@
       "minecraft:stick"
     ],
     "use": "tag",
-    "tag": "forge:rods/wooden",
+    "tag": "c:rods/wooden",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2096,7 +2096,7 @@
       "minecraft:trapped_chest"
     ],
     "use": "tag",
-    "tag": "forge:chests/wooden",
+    "tag": "c:chests/wooden",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2123,7 +2123,7 @@
       "minecraft:dye:0"
     ],
     "use": "tag",
-    "tag": "forge:dyes/black",
+    "tag": "c:dyes/black",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2136,7 +2136,7 @@
       "minecraft:dye:6"
     ],
     "use": "tag",
-    "tag": "forge:dyes/cyan",
+    "tag": "c:dyes/cyan",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2149,7 +2149,7 @@
       "minecraft:dye:13"
     ],
     "use": "tag",
-    "tag": "forge:dyes/magenta",
+    "tag": "c:dyes/magenta",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2162,7 +2162,7 @@
       "minecraft:dye:11"
     ],
     "use": "tag",
-    "tag": "forge:dyes/yellow",
+    "tag": "c:dyes/yellow",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
@@ -2214,270 +2214,270 @@
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/coal",
+    "tag": "c:ores/coal",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 gemCoal（→ minecraft:coal）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 gemCoal（→ minecraft:coal）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreIron": {
     "members": [
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/iron",
+    "tag": "c:ores/iron",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotIron（→ forge:ingots/iron）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotIron（→ c:ingots/iron）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreGold": {
     "members": [
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/gold",
+    "tag": "c:ores/gold",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotGold（→ forge:ingots/gold）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotGold（→ c:ingots/gold）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreDiamond": {
     "members": [
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/diamond",
+    "tag": "c:ores/diamond",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 gemDiamond（→ forge:gems/diamond）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 gemDiamond（→ c:gems/diamond）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreEmerald": {
     "members": [
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/emerald",
+    "tag": "c:ores/emerald",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 gemEmerald（→ forge:gems/emerald）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 gemEmerald（→ c:gems/emerald）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreQuartz": {
     "members": [
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/quartz",
+    "tag": "c:ores/quartz",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 gemQuartz（→ forge:gems/quartz）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 gemQuartz（→ c:gems/quartz）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreRedstone": {
     "members": [
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/redstone",
+    "tag": "c:ores/redstone",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 8 个 dustRedstone（→ forge:dusts/redstone）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 8 个 dustRedstone（→ c:dusts/redstone）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreLapis": {
     "members": [
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/lapis",
+    "tag": "c:ores/lapis",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 16 个 gemLapis（→ forge:gems/lapis）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 16 个 gemLapis（→ c:gems/lapis）。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreCopper": {
     "members": [
       "minecraft 原版矿石（Forge 自带）"
     ],
     "use": "tag",
-    "tag": "forge:ores/copper",
+    "tag": "c:ores/copper",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotCopper（→ forge:ingots/copper）。1.20.1 原版有铜矿，标签自带成员。1.20.1 原版矿石还有深层变种和粗矿（raw_*），forge:ores 已含深层矿；要不要也收粗矿（forge:raw_materials/*）另议。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotCopper（→ c:ingots/copper）。1.20.1 原版有铜矿，标签自带成员。1.20.1 原版矿石还有深层变种和粗矿（raw_*），c:ores 已含深层矿；要不要也收粗矿（c:raw_materials/*）另议。"
   },
   "oreTin": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/tin",
+    "tag": "c:ores/tin",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotTin（→ forge:ingots/tin）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotTin（→ c:ingots/tin）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreLead": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/lead",
+    "tag": "c:ores/lead",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotLead（→ forge:ingots/lead）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotLead（→ c:ingots/lead）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreSilver": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/silver",
+    "tag": "c:ores/silver",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotSilver（→ forge:ingots/silver）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotSilver（→ c:ingots/silver）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreCobalt": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/cobalt",
+    "tag": "c:ores/cobalt",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotCobalt（→ forge:ingots/cobalt）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。钴/阿迪特是旧版匠魂的矿，1.20.1 匠魂已没有阿迪特，可以直接删掉这条。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotCobalt（→ c:ingots/cobalt）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。钴/阿迪特是旧版匠魂的矿，1.20.1 匠魂已没有阿迪特，可以直接删掉这条。"
   },
   "oreArdite": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/ardite",
+    "tag": "c:ores/ardite",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotArdite（→ forge:ingots/ardite）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。钴/阿迪特是旧版匠魂的矿，1.20.1 匠魂已没有阿迪特，可以直接删掉这条。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotArdite（→ c:ingots/ardite）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。钴/阿迪特是旧版匠魂的矿，1.20.1 匠魂已没有阿迪特，可以直接删掉这条。"
   },
   "oreNickel": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/nickel",
+    "tag": "c:ores/nickel",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotNickel（→ forge:ingots/nickel）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotNickel（→ c:ingots/nickel）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreAluminum": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/aluminum",
+    "tag": "c:ores/aluminum",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotAluminum（→ forge:ingots/aluminum）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotAluminum（→ c:ingots/aluminum）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreUranium": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/uranium",
+    "tag": "c:ores/uranium",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotUranium（→ forge:ingots/uranium）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotUranium（→ c:ingots/uranium）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreIridium": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/iridium",
+    "tag": "c:ores/iridium",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotIridium（→ forge:ingots/iridium）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotIridium（→ c:ingots/iridium）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreAlchemite": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/alchemite",
+    "tag": "c:ores/alchemite",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 5 个 gemAlchemite（→ forge:gems/alchemite）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。炼金石来自旧模组，1.20.1 基本不会有，可删。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 5 个 gemAlchemite（→ c:gems/alchemite）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。炼金石来自旧模组，1.20.1 基本不会有，可删。"
   },
   "oreSaltpeter": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/saltpeter",
+    "tag": "c:ores/saltpeter",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 5 个 dustSaltpeter（→ forge:dusts/saltpeter）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 5 个 dustSaltpeter（→ c:dusts/saltpeter）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreSulfur": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/sulfur",
+    "tag": "c:ores/sulfur",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 5 个 dustSulfur（→ forge:dusts/sulfur）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 5 个 dustSulfur（→ c:dusts/sulfur）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "orePlatinum": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/platinum",
+    "tag": "c:ores/platinum",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotPlatinum（→ forge:ingots/platinum）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotPlatinum（→ c:ingots/platinum）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   },
   "oreMithril": {
     "members": [],
     "use": "tag",
-    "tag": "forge:ores/mithril",
+    "tag": "c:ores/mithril",
     "item": null,
     "datagen": "引用现成标签，不加本模组物品",
     "sources": [
       "OreSmeltingRecipe（岩浆冶炼厂）"
     ],
-    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotMithril（→ forge:ingots/mithril）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
+    "notes": "岩浆冶炼厂（OreSmeltingRecipe）的矿石输入，原作按矿辞名把矿冶成岩浆合金（magmatic_alloy 的 NBT 记矿名），再炼回 1 个 ingotMithril（→ c:ingots/mithril）。非原版矿石：只被动引用通用标签，不写任何联动代码；标签为空时这条冶炼和对应的岩浆合金都不出现。"
   }
 }

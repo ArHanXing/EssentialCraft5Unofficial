@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/coal"
+  },
+  "output": {
+    "id": "minecraft:coal"
+  },
+  "drop_amount": 1,
+  "color": "#343434"
+}

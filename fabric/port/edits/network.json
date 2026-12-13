@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/network/ECNetwork.java",
+    "old": "import net.neoforged.neoforge.network.connection.ConnectionType;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/network/ECNetwork.java",
+    "old": "new RegistryFriendlyByteBuf(Unpooled.buffer(), access, ConnectionType.NEOFORGE)",
+    "new": "new RegistryFriendlyByteBuf(Unpooled.buffer(), access)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/config/ECConfig.java",
+    "old": "ConfigTracker.INSTANCE.registerConfig(ModConfig.Type.SERVER, serverSpec, container)",
+    "new": "ConfigTracker.INSTANCE.registerConfig(ModConfig.Type.SERVER, serverSpec, container.getModId())"
+  }
+]

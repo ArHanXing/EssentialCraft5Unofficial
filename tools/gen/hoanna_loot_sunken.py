@@ -58,7 +58,7 @@ def tyrant_table(lib):
 
 
 def tables(lib):
-    """返回 {相对 loot_tables 的路径（不带 .json）: 表}"""
+    """返回 {相对 loot_table 的路径（不带 .json）: 表}"""
     return {
         CHEST: chest_table(lib),
         TYRANT: tyrant_table(lib),

@@ -1,0 +1,7 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/matrix/MatrixRankData.java",
+    "old": "makeConditionalOps()",
+    "new": "com.mojang.serialization.JsonOps.INSTANCE"
+  }
+]

@@ -1,0 +1,237 @@
+package com.flameforge.essentialcraft5.registry;
+
+import com.flameforge.essentialcraft5.block.ColdStoneBlock;
+import com.flameforge.essentialcraft5.block.DropsClusterBlock;
+import com.flameforge.essentialcraft5.block.DyeableBlock;
+import com.flameforge.essentialcraft5.item.GlitchyCoreItem;
+import com.flameforge.essentialcraft5.item.MagicalWaterItem;
+import com.flameforge.essentialcraft5.item.MatrixProjectionItem;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
+import org.jetbrains.annotations.Nullable;
+
+// 新旧名：gem_elemental:0~4 → fire / water / earth / air_drops、elemental_gem；genItem:N 的 meta 写在各字段注释里；
+// mruMatrixProjection:0~4 → empty / chaos / frozen / magic / shade_matrix_projection；magicalSlag → magical_slag；
+// compressed:0~5 → fire / water / earth / air / elemental_drops_block、mithriline_dust_block；
+// Drops:0~3 → *_drops_cluster；fortifiedStone / Glass、coldStone → fortified_stone / fortified_glass、cold_stone。
+public final class ECMaterials {
+
+    public static final DeferredItem<Item> FIRE_DROPS = item("fire_drops", "item/elemental/drop_fire");
+    public static final DeferredItem<Item> WATER_DROPS = item("water_drops", "item/elemental/drop_water");
+    public static final DeferredItem<Item> EARTH_DROPS = item("earth_drops", "item/elemental/drop_earth");
+    public static final DeferredItem<Item> AIR_DROPS = item("air_drops", "item/elemental/drop_air");
+    public static final DeferredItem<Item> ELEMENTAL_GEM = item("elemental_gem", "item/elemental/drop_elemental");
+
+    /** genItem:1；魔力工作台升级（×1.2） */
+    public static final DeferredItem<Item> ELEMENTAL_CORE = item("elemental_core", "item/misc/elementalcore");
+    /** genItem:5；原作矿辞 ingotThaumium，不照搬 */
+    public static final DeferredItem<Item> MAGICAL_INGOT = item("magical_ingot", "item/misc/magicalingot");
+    /** genItem:6；可以喝 */
+    public static final DeferredItem<MagicalWaterItem> MAGICAL_WATER = ECItems.register("magical_water",
+            () -> new MagicalWaterItem(new Item.Properties()), ItemSpec.generated("item/misc/magicalwater"));
+    /** genItem:7 */
+    public static final DeferredItem<Item> MAGIC_FORTIFIED_PLATING = item("magic_fortified_plating", "item/misc/magicfortifiedplating");
+    // genItem:8（原拼写 magicPurifyedEnderScaleAlloy）；魔力工作台升级（×2.5），末影产能器的材料
+    public static final DeferredItem<Item> MAGIC_PURIFIED_ENDER_SCALE_ALLOY = item("magic_purified_ender_scale_alloy",
+            "item/misc/magicpurifyedenderscalealloy");
+    /** genItem:12~16：MRU 碎片 → 水晶 → 宝石 → 晶块 → 大晶块（魔力工作台逐级做） */
+    public static final DeferredItem<Item> MRU_SHARD = item("mru_shard", "item/misc/mrushard");
+    public static final DeferredItem<Item> MRU_CRYSTAL = item("mru_crystal", "item/misc/mrucrystal");
+    public static final DeferredItem<Item> MRU_GEM = item("mru_gem", "item/misc/mrugem");
+    public static final DeferredItem<Item> MRU_CHUNK = item("mru_chunk", "item/misc/mruchunk");
+    public static final DeferredItem<Item> MRU_LARGE_CHUNK = item("mru_large_chunk", "item/misc/mrulargechunk");
+    /** genItem:21 */
+    public static final DeferredItem<Item> DIAMOND_PLATE = item("diamond_plate", "item/misc/diamondplate");
+    /** genItem:22 */
+    public static final DeferredItem<Item> EMERALD_PLATE = item("emerald_plate", "item/misc/emeraldplate");
+    /** genItem:23（原拼写 eyeOfAbsorbtion）；魔力工作台升级（×3） */
+    public static final DeferredItem<Item> EYE_OF_ABSORPTION = item("eye_of_absorption", "item/misc/eyeofabsorbtion");
+    /** genItem:24 */
+    public static final DeferredItem<Item> FORTIFIED_FRAME = item("fortified_frame", "item/misc/fortifiedframe");
+    /** genItem:25 */
+    public static final DeferredItem<Item> HEATING_ROD = item("heating_rod", "item/misc/heatingrod");
+    /** genItem:26（显示名 Iron Frame） */
+    public static final DeferredItem<Item> IRON_SUPPORT = item("iron_support", "item/misc/ironsupport");
+    /** genItem:27 */
+    public static final DeferredItem<Item> MAGICAL_SCREEN = item("magical_screen", "item/misc/magicalscreen");
+    /** genItem:28 */
+    public static final DeferredItem<Item> MATRIX_LINK = item("matrix_link", "item/misc/matrixlink");
+    /** genItem:29 */
+    public static final DeferredItem<Item> MRU_CATCHER = item("mru_catcher", "item/misc/mrucatcher");
+    /** genItem:30 */
+    public static final DeferredItem<Item> MRU_CONVERSION_MATRIX = item("mru_conversion_matrix", "item/misc/mruconversionmatrix");
+    /** genItem:31 */
+    public static final DeferredItem<Item> OBSIDIAN_PLATE = item("obsidian_plate", "item/misc/obsidianplate");
+    /** genItem:33 */
+    public static final DeferredItem<Item> WORLD_INTERACTOR = item("world_interactor", "item/misc/worldinteractor");
+    /** genItem:34；原作矿辞 plateThaumium，不照搬；在 essentialcraft5:plates/magic 标签里 */
+    public static final DeferredItem<Item> MAGIC_PLATE = item("magic_plate", "item/misc/magicplate");
+    /** genItem:51；米斯莱矿的掉落 */
+    public static final DeferredItem<Item> MITHRILINE_DUST = item("mithriline_dust", "item/misc/mithrilinedust");
+
+    // 青金石核心原作生存里拿不到，只放创造栏：不给配方、不进战利品和交易，也没有任何配方用它
+
+    /** genItem:45；原作没有配方也没有用途，只登记了矿辞 coreLapis（不照搬） */
+    public static final DeferredItem<Item> LAPIS_CORE = item("lapis_core", "item/misc/lapiscore");
+    // genItem:76；原作只当研究书「全息投影」条目的图标，没有来源也没有用途；贴图是动画。
+    // 这里由全息投影必掉、带目标平衡值，辐射仓解码出审判庭坐标，见 GlitchyCoreItem、ECInquisitorium。
+    public static final DeferredItem<Item> GLITCHY_CORE = ECItems.register("glitchy_core", () -> new GlitchyCoreItem(new Item.Properties()),
+            ItemSpec.generated("item/misc/glitchycore"));
+
+    // mruMatrixProjection:0~4，原作一组 1 个
+
+    public static final DeferredItem<MatrixProjectionItem> EMPTY_MATRIX_PROJECTION = projection("empty_matrix_projection", 0, "mrumatrix_empty");
+    public static final DeferredItem<MatrixProjectionItem> CHAOS_MATRIX_PROJECTION = projection("chaos_matrix_projection", 1, "mrumatrix_chaos");
+    public static final DeferredItem<MatrixProjectionItem> FROZEN_MATRIX_PROJECTION = projection("frozen_matrix_projection", 2, "mrumatrix_frozen");
+    public static final DeferredItem<MatrixProjectionItem> MAGIC_MATRIX_PROJECTION = projection("magic_matrix_projection", 3, "mrumatrix_magic");
+    /** 原作配方里没有产出途径（只在研究书里出现），留着给后期的暗影枪械透镜 */
+    public static final DeferredItem<MatrixProjectionItem> SHADE_MATRIX_PROJECTION = projection("shade_matrix_projection", 4, "mrumatrix_shade");
+
+    /** magicalSlag：热力产能器每烧一个燃料出 1 个 */
+    public static final DeferredItem<Item> MAGICAL_SLAG = item("magical_slag", "item/misc/magicalslag");
+
+    // 魔晶块原作：Material.ROCK（要镐）、SoundType.METAL、setHardness(0.4).setResistance(1)（先硬度后抗爆）
+
+    public static final DeferredBlock<Block> FIRE_DROPS_BLOCK = compressed("fire_drops_block", MapColor.COLOR_ORANGE, "drops_flame");
+    public static final DeferredBlock<Block> WATER_DROPS_BLOCK = compressed("water_drops_block", MapColor.WATER, "drops_water");
+    public static final DeferredBlock<Block> EARTH_DROPS_BLOCK = compressed("earth_drops_block", MapColor.DIRT, "drops_earth");
+    public static final DeferredBlock<Block> AIR_DROPS_BLOCK = compressed("air_drops_block", MapColor.WOOL, "drops_air");
+    public static final DeferredBlock<Block> ELEMENTAL_DROPS_BLOCK = compressed("elemental_drops_block", MapColor.COLOR_PURPLE, "drops_elemental");
+    public static final DeferredBlock<Block> MITHRILINE_DUST_BLOCK = compressed("mithriline_dust_block", MapColor.COLOR_GREEN, "mithriline");
+
+    // 魔晶簇模型借原版贴图；1.13 起水的贴图是灰的、靠生物群系水色染，所以水之魔晶簇用带 tintindex 的模型
+
+    public static final DeferredBlock<DropsClusterBlock> FIRE_DROPS_CLUSTER = cluster("fire_drops_cluster", FIRE_DROPS, "minecraft:block/lava_still", false);
+    public static final DeferredBlock<DropsClusterBlock> WATER_DROPS_CLUSTER = cluster("water_drops_cluster", WATER_DROPS, "minecraft:block/water_still", true);
+    public static final DeferredBlock<DropsClusterBlock> EARTH_DROPS_CLUSTER = cluster("earth_drops_cluster", EARTH_DROPS, "minecraft:block/podzol_top", false);
+    public static final DeferredBlock<DropsClusterBlock> AIR_DROPS_CLUSTER = cluster("air_drops_cluster", AIR_DROPS, "minecraft:block/quartz_block_top", false);
+
+    /** 原作 BlockDyeable(Material.ROCK).setHardness(3).setResistance(15) → 抗爆 9；要镐 */
+    public static final DeferredBlock<DyeableBlock> FORTIFIED_STONE = ECBlocks.register("fortified_stone",
+            () -> new DyeableBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(3F, ECBlocks.legacyResistance(3F, 15F, false))
+                    .requiresCorrectToolForDrops(), false),
+            BlockSpec.of(dyeableModel("block/fortifiedstone", false)));
+
+    /**
+     * 原作 BlockDyeable(Material.GLASS).setHardness(3).setResistance(15).setLightOpacity(0) → 抗爆 9。
+     * Material.GLASS 不要求工具（空手也掉自己，原作没有「玻璃挖了没掉落」那一套），也没有哪种工具挖得更快，所以不进 mineable 标签。
+     */
+    public static final DeferredBlock<DyeableBlock> FORTIFIED_GLASS = ECBlocks.register("fortified_glass",
+            () -> new DyeableBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.NONE)
+                    .instrument(NoteBlockInstrument.HAT)
+                    .strength(3F, ECBlocks.legacyResistance(3F, 15F, false))
+                    .sound(SoundType.GLASS)
+                    .noOcclusion()
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false), true),
+            BlockSpec.of(dyeableModel("block/transparentglass", true)).blockTags());
+
+    /**
+     * 原作 BlockColdStone(Material.ICE).setHardness(1).setResistance(1).setLightOpacity(0) → 抗爆 0.6。
+     * Material.ICE 不要求工具、镐也不加速，所以不进 mineable 标签；不透光度 0 → noOcclusion + 天空光穿透（见 ColdStoneBlock）。
+     */
+    public static final DeferredBlock<ColdStoneBlock> COLD_STONE = ECBlocks.register("cold_stone",
+            () -> new ColdStoneBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.ICE)
+                    .strength(1F, ECBlocks.legacyResistance(1F, 1F, false))
+                    .noOcclusion()
+                    // 原作 Material.ICE 半透明：不导红石、怪物不能在上面生成
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)),
+            BlockSpec.of(BlockSpec.cubeAll("block/coldstone")).blockTags());
+
+    private ECMaterials() {
+    }
+
+    public static void init() {
+    }
+
+    private static DeferredItem<Item> item(String name, String texture) {
+        return ECItems.register(name, () -> new Item(new Item.Properties()), ItemSpec.generated(texture));
+    }
+
+    private static DeferredItem<MatrixProjectionItem> projection(String name, int matrixType, String texture) {
+        return ECItems.register(name, () -> new MatrixProjectionItem(new Item.Properties().stacksTo(1), matrixType),
+                ItemSpec.generated("item/matrix/" + texture));
+    }
+
+    private static DeferredBlock<Block> compressed(String name, MapColor color, String texture) {
+        return ECBlocks.register(name, () -> new Block(BlockBehaviour.Properties.of()
+                        .mapColor(color)
+                        .instrument(NoteBlockInstrument.BASEDRUM)
+                        .sound(SoundType.METAL)
+                        .strength(0.4F, ECBlocks.legacyResistance(0.4F, 1F, false))
+                        .requiresCorrectToolForDrops()),
+                BlockSpec.of(BlockSpec.cubeAll("block/compressed/" + texture)));
+    }
+
+    /**
+     * 魔晶簇：瞬间破坏、没有碰撞、掉 1~6 颗对应魔晶（原作 quantityDropped = 1 + rand(6)，不吃时运，精准采集也一样）。
+     * 原作 Material.CLOTH 不要求工具，所以不进 mineable 标签。
+     */
+    private static DeferredBlock<DropsClusterBlock> cluster(String name, DeferredItem<Item> drop, String texture, boolean tinted) {
+        // forceSolidOn：原作 Material.CLOTH 挡液体；1.20 没碰撞箱的方块默认会被水冲掉、被岩浆烧掉（岩浆烧掉时一颗魔晶都不掉）。
+        // 同原版蜘蛛网、压力板的写法
+        return ECBlocks.register(name, () -> new DropsClusterBlock(BlockBehaviour.Properties.of()
+                        .mapColor(MapColor.NONE)
+                        .forceSolidOn()
+                        .instabreak()
+                        .noCollission()
+                        .noOcclusion()),
+                BlockSpec.of((provider, block) -> provider.simpleBlockWithItem(block,
+                                provider.models().withExistingParent(provider.name(block),
+                                                provider.modLoc(tinted ? "block/drops_cluster_tinted" : "block/drops_cluster"))
+                                        .texture("base", provider.tex(texture))))
+                        .loot((loot, block) -> loot.counted(block, drop.get(), 1, 6))
+                        .blockTags());
+    }
+
+    /** 可染色方块的模型：原作 cube_colored（六面带 tintindex 0）+ 一张贴图；玻璃用 cutout 渲染层 */
+    private static BlockSpec.ModelGen dyeableModel(String texture, boolean cutout) {
+        return dyeableModel(texture, cutout ? "cutout" : null);
+    }
+
+    // 半透明的贴图要传 translucent：照 cutout 画时 alpha 不是 0 的像素全变成不透明；null 用默认实心层
+    public static BlockSpec.ModelGen dyeableModel(String texture, @Nullable String renderType) {
+        return (provider, block) -> {
+            ResourceLocation tex = provider.tex(texture);
+            BlockModelBuilder model = provider.models().withExistingParent(provider.name(block), provider.modLoc("block/cube_colored"))
+                    .texture("particle", tex);
+            for (Direction direction : Direction.values()) {
+                model.texture(direction.getSerializedName(), tex);
+            }
+            if (renderType != null) {
+                model.renderType(renderType);
+            }
+            provider.simpleBlockWithItem(block, model);
+        };
+    }
+
+    // 底图很暗的方块整张乘色，16 种颜色都接近黑色、分不清，所以只在灰度纹路层上乘色，纹路核心满亮度。
+    // 镂空层两层整格共面，同 fancy_overlayed：顶点完全相同、深度逐像素相等，后画的纹路在 LEQUAL 下总能盖上去。
+    // 半透明层按面中心到镜头的距离排序，共面时谁先画说不准，玻璃后画会把纹路压暗；所以纹路每面只沿法线外推 0.05 像素。
+    // 纹路贴图由 tools/gen/void_veins.py 生成，四个出口在对边同一位置，相邻两格接得上。
+    public static BlockSpec.ModelGen veinedDyeableModel(String base, String veins, boolean glass) {
+        return (provider, block) -> provider.simpleBlockWithItem(block, provider.models()
+                .withExistingParent(provider.name(block), provider.modLoc(glass ? "block/dyeable_veined_glass" : "block/dyeable_veined"))
+                .texture("base", provider.tex(base))
+                .texture("veins", provider.tex(veins))
+                .texture("particle", provider.tex(base))
+                .renderType(glass ? "translucent" : "cutout_mipped"));
+    }
+}

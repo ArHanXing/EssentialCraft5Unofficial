@@ -5,7 +5,7 @@ import sys
 SMIN = float(sys.argv[1]) if len(sys.argv) > 1 else 0.30
 from PIL import Image
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', '')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', '')
 SETS = {
     'ember_sword': ['item/tools/elementalsword.png'],
     'verdict_blade': ['item/tools/verdict_blade.png'],

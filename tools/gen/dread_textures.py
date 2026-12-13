@@ -6,7 +6,7 @@
     python tools/gen/dread_textures.py check    # 只打印项目里现有四张的 L*
 
 输入是原作（../EssentialCraft4Unofficial 的 HEAD，textures/blocks/firstworld/）的原图，不是项目里的文件，所以重跑结果不变、不会越提越亮。
-输出 src/main/resources/assets/essentialcraft5/textures/block/firstworld/{cactus_side,cactus_top,cactus_bottom,dreaddirt}.png，脚本和结果都提交。
+输出 common/src/main/resources/assets/essentialcraft5/textures/block/firstworld/{cactus_side,cactus_top,cactus_bottom,dreaddirt}.png，脚本和结果都提交。
 tools/import_assets.py 重新导入贴图时跳过这四张（MODIFIED 表），改完原图要重跑本脚本。
 
 为什么：原作仙人掌侧面平均 L* 17（sRGB 平均色 #2F2B00）、恐惧泥土 L* 10.5（#29190E），海纳尔沙漠里的仙人掌是一个个黑桩，
@@ -33,7 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SOURCE_REPO = os.path.join(os.path.dirname(ROOT), 'EssentialCraft4Unofficial')
 SOURCE_DIR = 'src/main/resources/assets/essentialcraft/textures/blocks/firstworld/'
-OUT_DIR = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'block', 'firstworld')
+OUT_DIR = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'block', 'firstworld')
 
 CACTUS_BLACK_POINT = 18.7
 DIRT_BLACK_POINT = 16.2

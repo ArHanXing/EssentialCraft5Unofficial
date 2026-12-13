@@ -7,10 +7,10 @@
       "essentialcraft5:magic_plate"
     ],
     "essentialcraft5:gold_ingots": [
-      "#forge:ingots/gold"
+      "#c:ingots/gold"
     ],
     "essentialcraft5:ender_pearls": [
-      "#forge:ender_pearls"
+      "#c:ender_pearls"
     ]
   }
 }

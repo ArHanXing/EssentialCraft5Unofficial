@@ -1,0 +1,87 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/vfx/VfxShaders.java",
+    "old": "event.registerShader(new ShaderInstance(event.getResourceProvider(), EssentialCraft5.id(\"vfx\"),\n                    DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP),",
+    "new": "event.registerShader(EssentialCraft5.id(\"vfx\"), DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/vfx/VfxShaders.java",
+    "old": "event.registerShader(new ShaderInstance(event.getResourceProvider(), EssentialCraft5.id(\"vfx_distort\"),\n                    DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP),",
+    "new": "event.registerShader(EssentialCraft5.id(\"vfx_distort\"), DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/camo/CamoClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(model));",
+    "new": "event.register(ModelEvent.standalone(model));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/camo/CamoClient.java",
+    "old": "overlay = models.get(ModelResourceLocation.standalone(overlayId));",
+    "new": "overlay = models.get(ModelEvent.standalone(overlayId));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ComputerClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(ECComputer.BOARD_MODEL));",
+    "new": "event.register(ModelEvent.standalone(ECComputer.BOARD_MODEL));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ComputerClient.java",
+    "old": "BakedModel model = Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(ECComputer.BOARD_MODEL));",
+    "new": "BakedModel model = Minecraft.getInstance().getModelManager().getModel(ModelEvent.standalone(ECComputer.BOARD_MODEL));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CrystalPillarsClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(VOID_CRYSTAL_MODEL));",
+    "new": "event.register(ModelEvent.standalone(VOID_CRYSTAL_MODEL));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CrystalPillarsClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(DEMONIC_CRYSTAL_MODEL));",
+    "new": "event.register(ModelEvent.standalone(DEMONIC_CRYSTAL_MODEL));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CrystalPillarsClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(SHADE_CRYSTAL_MODEL));",
+    "new": "event.register(ModelEvent.standalone(SHADE_CRYSTAL_MODEL));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/MirrorClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(MagicalMirrorRenderer.FRAME));",
+    "new": "event.register(ModelEvent.standalone(MagicalMirrorRenderer.FRAME));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/MirrorClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(MagicalMirrorRenderer.GLASS));",
+    "new": "event.register(ModelEvent.standalone(MagicalMirrorRenderer.GLASS));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/MithrilineClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(MithrilineCrystalPillarRenderer.MODEL));",
+    "new": "event.register(ModelEvent.standalone(MithrilineCrystalPillarRenderer.MODEL));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/PentacleClient.java",
+    "old": "event.register(ModelResourceLocation.standalone(PALE_CRYSTAL_MODEL));",
+    "new": "event.register(ModelEvent.standalone(PALE_CRYSTAL_MODEL));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/MagicalMirrorRenderer.java",
+    "old": "private static final ModelResourceLocation FRAME_MODEL = ModelResourceLocation.standalone(FRAME);",
+    "new": "private static final ModelResourceLocation FRAME_MODEL = com.flameforge.essentialcraft5.shim.client.event.ModelEvent.standalone(FRAME);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/MagicalMirrorRenderer.java",
+    "old": "private static final ModelResourceLocation GLASS_MODEL = ModelResourceLocation.standalone(GLASS);",
+    "new": "private static final ModelResourceLocation GLASS_MODEL = com.flameforge.essentialcraft5.shim.client.event.ModelEvent.standalone(GLASS);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/MithrilineCrystalPillarRenderer.java",
+    "old": "this.model = ModelResourceLocation.standalone(model);",
+    "new": "this.model = com.flameforge.essentialcraft5.shim.client.event.ModelEvent.standalone(model);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/ReactorRenderer.java",
+    "old": "public static final ModelResourceLocation SPHERE = ModelResourceLocation.standalone(EssentialCraft5.id(\"block/reactor_sphere\"));",
+    "new": "public static final ModelResourceLocation SPHERE = com.flameforge.essentialcraft5.shim.client.event.ModelEvent.standalone(EssentialCraft5.id(\"block/reactor_sphere\"));"
+  }
+]

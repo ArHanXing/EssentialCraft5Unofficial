@@ -1,0 +1,28 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "essentialcraft5:wind_gem"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "essentialcraft5:wind_elemental_hoe",
+  "pattern": [
+    "DD",
+    " S",
+    " S"
+  ],
+  "key": {
+    "D": {
+      "item": "essentialcraft5:wind_gem"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "essentialcraft5:wind_elemental_hoe",
+    "count": 1
+  }
+}

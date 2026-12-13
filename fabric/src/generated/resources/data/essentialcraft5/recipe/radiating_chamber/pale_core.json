@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:pale_core"
+      ]
+    }
+  ],
+  "type": "essentialcraft5:radiating_chamber",
+  "ingredients": [
+    {
+      "item": "minecraft:stone"
+    },
+    {
+      "item": "essentialcraft5:elemental_gem"
+    }
+  ],
+  "result": {
+    "id": "essentialcraft5:pale_core"
+  },
+  "mru": 100,
+  "cost_modifier": 10.0
+}

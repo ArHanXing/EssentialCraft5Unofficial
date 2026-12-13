@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/redstone"
+  },
+  "output": {
+    "id": "minecraft:redstone"
+  },
+  "drop_amount": 8,
+  "color": "#8F0303"
+}

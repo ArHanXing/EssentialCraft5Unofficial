@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/earth_elemental"
+  },
+  "output": {
+    "id": "essentialcraft5:earth_drops"
+  },
+  "drop_amount": 3,
+  "color": "#7D5A3A"
+}

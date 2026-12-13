@@ -1,0 +1,38 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:void_plating"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:void_magmatic_furnace"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "essentialcraft5:void_magmatic_furnace",
+  "pattern": [
+    "III",
+    "IEI",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "essentialcraft5:void_plating"
+    },
+    "E": {
+      "item": "essentialcraft5:pale_magmatic_furnace"
+    }
+  },
+  "result": {
+    "id": "essentialcraft5:void_magmatic_furnace",
+    "count": 1
+  }
+}

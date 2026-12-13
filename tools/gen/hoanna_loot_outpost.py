@@ -36,7 +36,7 @@ def umbral_pool(lib):
 
 
 def tables(lib):
-    """返回 {相对 loot_tables 的路径（不带 .json）: 表}"""
+    """返回 {相对 loot_table 的路径（不带 .json）: 表}"""
     return {
         TABLE: {
             'type': 'minecraft:chest',

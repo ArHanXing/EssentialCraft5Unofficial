@@ -5,7 +5,7 @@
     python tools/gen/creative_textures.py          # 写 6 张动画贴图和各自的 .mcmeta
     python tools/gen/creative_textures.py sheet    # 另外把每张的第 0 / 8 / 16 / 24 帧拼成一张放大预览，写到系统临时目录下的 ec5_creative_sheet.png
 
-输出（src/main/resources/assets/essentialcraft5/textures/）：
+输出（common/src/main/resources/assets/essentialcraft5/textures/）：
     block/creative/infinite_mru_source.png         底稿 block/creativemrustorage.png（原作创造 MRU 源）
     block/creative/infinite_espe_source.png        底稿 block/creativeespestorage.png（原作创造 ESPE 源）
     block/creative/infinite_thermal_source_hot.png  框取 creativemrustorage，芯换成 block/chaos.png 的流动纹（混沌 MRU，红）
@@ -33,7 +33,7 @@ from texlib import read_png_file, write_png
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-TEXTURES = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures')
+TEXTURES = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures')
 
 FRAMES = 32
 FRAMETIME = 2

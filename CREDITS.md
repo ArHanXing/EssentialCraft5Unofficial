@@ -13,10 +13,10 @@ all licensed under the Creative Commons Attribution-ShareAlike 4.0 International
   - https://github.com/TheLMiffy1111/DummyCoreUnofficial
   - https://www.curseforge.com/minecraft/mc-mods/essentialcraft-4-unofficial
 
-The 1.20.1 port was made by **Roinflam**. The code was rewritten for Minecraft 1.20.1 Forge
-(DummyCore is no longer used); textures, models, sounds and translations were taken from
-EssentialCraft 4 Unofficial, with file paths renamed for 1.20.1. README.md summarizes the changes; the full list is in
-the appendix of the in-game research guide ("Appendix · Changes from EC4").
+**Roinflam** ported the mod to Minecraft 1.20.1 (Forge and Fabric) and 1.21.1 (NeoForge and Fabric).
+The code was rewritten without DummyCore. Textures, models, sounds and translations from
+EssentialCraft 4 Unofficial were adapted to the new resource paths. README.md summarizes the changes.
+The in-game research guide lists them in “Appendix · Changes from EC4”.
 
 This project is not affiliated with or endorsed by Modbder or TheLMiffy1111.
 

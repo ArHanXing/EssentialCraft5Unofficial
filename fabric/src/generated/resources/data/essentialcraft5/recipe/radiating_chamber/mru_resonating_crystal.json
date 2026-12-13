@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:mru_resonating_crystal"
+      ]
+    }
+  ],
+  "type": "essentialcraft5:radiating_chamber",
+  "ingredients": [
+    {
+      "tag": "essentialcraft5:diamonds"
+    },
+    {
+      "tag": "essentialcraft5:emeralds"
+    }
+  ],
+  "result": {
+    "id": "essentialcraft5:mru_resonating_crystal"
+  },
+  "mru": 100,
+  "cost_modifier": 50.0
+}

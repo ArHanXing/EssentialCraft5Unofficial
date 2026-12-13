@@ -1,0 +1,74 @@
+{
+  "targets": [
+    "blot",
+    "wash"
+  ],
+  "passes": [
+    {
+      "name": "essentialcraft5:blot",
+      "intarget": "minecraft:main",
+      "outtarget": "blot"
+    },
+    {
+      "name": "essentialcraft5:ink_edges",
+      "intarget": "blot",
+      "outtarget": "minecraft:main"
+    },
+    {
+      "name": "box_blur",
+      "intarget": "minecraft:main",
+      "outtarget": "wash",
+      "uniforms": [
+        {
+          "name": "BlurDir",
+          "values": [
+            0.8,
+            0.0
+          ]
+        },
+        {
+          "name": "Radius",
+          "values": [
+            20.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "box_blur",
+      "intarget": "wash",
+      "outtarget": "minecraft:main",
+      "uniforms": [
+        {
+          "name": "BlurDir",
+          "values": [
+            0.0,
+            0.8
+          ]
+        },
+        {
+          "name": "Radius",
+          "values": [
+            20.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "essentialcraft5:wash",
+      "intarget": "blot",
+      "outtarget": "wash",
+      "auxtargets": [
+        {
+          "name": "OutlineSampler",
+          "id": "minecraft:main"
+        }
+      ]
+    },
+    {
+      "name": "blit",
+      "intarget": "wash",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

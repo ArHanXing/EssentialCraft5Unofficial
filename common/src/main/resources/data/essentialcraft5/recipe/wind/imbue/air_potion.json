@@ -1,0 +1,16 @@
+{
+  "type": "essentialcraft5:wind_imbue",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "minecraft:potion",
+    "components": {
+      "minecraft:potion_contents": {
+        "potion": "minecraft:water"
+      }
+    }
+  },
+  "result": {
+    "id": "essentialcraft5:air_potion"
+  },
+  "espe": 250
+}

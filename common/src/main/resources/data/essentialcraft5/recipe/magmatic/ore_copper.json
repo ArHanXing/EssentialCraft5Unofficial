@@ -1,0 +1,14 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/copper"
+  },
+  "raw": {
+    "tag": "c:raw_materials/copper"
+  },
+  "output": {
+    "id": "minecraft:copper_ingot"
+  },
+  "drop_amount": 1,
+  "color": "#BC4800"
+}

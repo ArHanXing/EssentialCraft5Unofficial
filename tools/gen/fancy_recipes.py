@@ -4,7 +4,7 @@
 
     python tools/gen/fancy_recipes.py
 
-输出到 src/main/resources/data/essentialcraft5/recipes/decorations/*.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipe/decorations/*.json，脚本和结果都提交，改表后重跑。
 先删掉目录里旧的 *.json 再写，表里删掉的配方不会留下旧文件。
 
 来源（原作 RecipesCore.registerFancyBlockCrafts L270~373，每种底材一样；魔力凿是原作 assets/essentialcraft/recipes/magical_chisel.json）：
@@ -21,10 +21,13 @@ group = essentialcraft5:fancy_<花纹>：配方书里同一种花纹的不同底
 import glob
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'decorations')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipe', 'decorations')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'port121'))
+import data as port121  # noqa: E402
 
 MOD = 'essentialcraft5:'
 
@@ -71,7 +74,7 @@ def item(name):
 def write(name, recipe):
     path = os.path.join(OUT, name + '.json')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(recipe, f, indent=2, ensure_ascii=False)
+        json.dump(port121.convert_for(f.name, recipe), f, indent=2, ensure_ascii=False)
         f.write('\n')
 
 

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "group": "essentialcraft5:redstone_transmitter",
+  "pattern": [
+    "RTR",
+    "SSS"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "S": {
+      "item": "essentialcraft5:fortified_stone"
+    }
+  },
+  "result": {
+    "id": "essentialcraft5:redstone_transmitter",
+    "count": 2
+  }
+}

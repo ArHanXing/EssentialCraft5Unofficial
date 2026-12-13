@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "essentialcraft5:mru_magnet"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "essentialcraft5:reactor",
+  "pattern": [
+    "JNJ",
+    "GMG",
+    "PPP"
+  ],
+  "key": {
+    "J": {
+      "item": "essentialcraft5:magic_matrix_projection"
+    },
+    "N": {
+      "tag": "c:nether_stars"
+    },
+    "G": {
+      "item": "essentialcraft5:mru_resonating_crystal"
+    },
+    "M": {
+      "item": "essentialcraft5:mru_magnet"
+    },
+    "P": {
+      "tag": "essentialcraft5:plates/magic"
+    }
+  },
+  "result": {
+    "id": "essentialcraft5:reactor",
+    "count": 1
+  }
+}

@@ -1,0 +1,64 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/Roinflam/EssentialCraft5Unofficial/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://github.com/Roinflam/EssentialCraft5Unofficial"
+# 图标是矩阵水晶（item/matrix_crystal.png）整数倍放大到深紫底上；像素图，关掉缩放模糊
+logoFile="essentialcraft5_logo.png"
+logoBlur=false
+authors="${mod_authors}"
+credits="${mod_credits}"
+description='''
+${mod_description}
+'''
+
+# 两份 mixin 配置（饰品封禁场、天灾封印）都要在这里登记，NeoForge 不读清单里的 MixinConfigs
+[[mixins]]
+config="${mod_id}.mixins.json"
+
+[[mixins]]
+config="${mod_id}.seal.mixins.json"
+
+[[mixins]]
+config="${mod_id}.damage.mixins.json"
+
+[[mixins]]
+config="${mod_id}.legacy.mixins.json"
+
+# 只改 GameTest 服的场地和建世界，正常进游戏、开服都碰不到这两个类
+[[mixins]]
+config="${mod_id}.gametest.mixins.json"
+
+# 只在展示厅（-PecShowroom）里不抓鼠标，正常进游戏不改行为
+[[mixins]]
+config="${mod_id}.dev.mixins.json"
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# 原作的 Baubles 饰品（MRU 储存戒指等）全部改走 Curios
+[[dependencies.${mod_id}]]
+    modId="curios"
+    type="required"
+    versionRange="${curios_version_range}"
+    ordering="NONE"
+    side="BOTH"

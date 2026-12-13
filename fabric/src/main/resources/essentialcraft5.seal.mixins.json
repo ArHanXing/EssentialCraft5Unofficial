@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.flameforge.essentialcraft5.mixin.seal",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EnchantmentHelperSealMixin",
+    "ItemStackSealMixin",
+    "AnvilEnchantmentMixin",
+    "CommandEnchantmentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "com.flameforge.essentialcraft5.entity.boss.seal.CalamitySealMixinPlugin",
+  "client": [
+    "ItemStackFoilSealMixin"
+  ]
+}

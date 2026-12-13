@@ -1,0 +1,77 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/block/camo/Camo.java",
+    "old": "BlockEntity be = level.getBlockEntity(pos);\n        return be == null ? null : be.getModelData().get(CAMO_STATE);",
+    "new": "Object attachment = level.getBlockEntityRenderData(pos);\n        return attachment instanceof ModelData data ? data.get(CAMO_STATE) : null;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/block/camo/Camo.java",
+    "old": "        be.requestModelDataUpdate();",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MimicBlockEntity.java",
+    "old": "public class MimicBlockEntity extends BlockEntity {",
+    "new": "public class MimicBlockEntity extends BlockEntity implements com.flameforge.essentialcraft5.shim.core.model.BlockEntityUpdates.WithPacket {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MimicBlockEntity.java",
+    "old": "@Override\n    public @NotNull ModelData getModelData() {",
+    "new": "@Override public Object getRenderData() { return getModelData(); }\n    @Override public @NotNull ModelData getModelData() {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/EnrichmentControllerBlockEntity.java",
+    "old": "public class EnrichmentControllerBlockEntity extends BlockEntity {",
+    "new": "public class EnrichmentControllerBlockEntity extends BlockEntity implements com.flameforge.essentialcraft5.shim.core.model.BlockEntityUpdates {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalChestBlockEntity.java",
+    "old": " {\n\n    public static final int EVENT_OPEN_COUNT =",
+    "new": ", com.flameforge.essentialcraft5.shim.core.model.BlockEntityUpdates {\n\n    public static final int EVENT_OPEN_COUNT ="
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/camo/CamoBakedModel.java",
+    "old": "quad.isShade(), quad.hasAmbientOcclusion()",
+    "new": "quad.isShade()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CalamityHeartClient.java",
+    "old": "blocks.renderSingleBlock(STONE, pose, buffers, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);",
+    "new": "blocks.renderSingleBlock(STONE, pose, buffers, light, OverlayTexture.NO_OVERLAY);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/MagicalCultivatorRenderer.java",
+    "old": "blocks.renderSingleBlock(state, pose, buffers, light, overlay, ModelData.EMPTY, null);",
+    "new": "blocks.renderSingleBlock(state, pose, buffers, light, overlay);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/MagicalCultivatorRenderer.java",
+    "old": "blocks.renderSingleBlock(block.defaultBlockState(), pose, buffers, light, overlay, ModelData.EMPTY, null);",
+    "new": "blocks.renderSingleBlock(block.defaultBlockState(), pose, buffers, light, overlay);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/StructureView3D.java",
+    "old": "dispatcher.renderSingleBlock(state, pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, null);",
+    "new": "dispatcher.renderSingleBlock(state, pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/StructureView3D.java",
+    "old": "state, model, red, green, blue, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, ModelData.EMPTY, type);",
+    "new": "state, model, red, green, blue, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/builder/BuilderFlights.java",
+    "old": "mc.getBlockRenderer().renderSingleBlock(state, pose, target, light, OverlayTexture.NO_OVERLAY, ModelData.EMPTY,",
+    "new": "com.flameforge.essentialcraft5.shim.core.model.ModelDraw.movingBlock(mc.getBlockRenderer(), state, pose, target, light, OverlayTexture.NO_OVERLAY,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/MagicalMirrorRenderer.java",
+    "old": "consumer.putBulkData(pose, quad, 1F, green, 1F, 1F, light, OverlayTexture.NO_OVERLAY, false);",
+    "new": "consumer.putBulkData(pose, quad, 1F, green, 1F, 1F, light, OverlayTexture.NO_OVERLAY);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/MithrilineCrystalPillarRenderer.java",
+    "old": "consumer.putBulkData(pose, quad, 1F, 1F, 1F, ALPHA, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, false);",
+    "new": "consumer.putBulkData(pose, quad, 1F, 1F, 1F, ALPHA, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);"
+  }
+]

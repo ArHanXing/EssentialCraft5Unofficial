@@ -1,0 +1,32 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/item/MagmaticAlloyItem.java",
+    "old": "Level level = context.level();",
+    "new": "Level level = com.flameforge.essentialcraft5.shim.core.item.TooltipLevels.get(context);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/MagicalBuilderItem.java",
+    "old": "Level level = context.level();",
+    "new": "Level level = com.flameforge.essentialcraft5.shim.core.item.TooltipLevels.get(context);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/HomewardCompassItem.java",
+    "old": "Level level = context.level();",
+    "new": "Level level = com.flameforge.essentialcraft5.shim.core.item.TooltipLevels.get(context);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/CraftingFrameItem.java",
+    "old": "Level level = context.level();",
+    "new": "Level level = com.flameforge.essentialcraft5.shim.core.item.TooltipLevels.get(context);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/SoulStoneItem.java",
+    "old": "Level level = context.level();",
+    "new": "Level level = com.flameforge.essentialcraft5.shim.core.item.TooltipLevels.get(context);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/WindTabletItem.java",
+    "old": "Level level = context.level();",
+    "new": "Level level = com.flameforge.essentialcraft5.shim.core.item.TooltipLevels.get(context);"
+  }
+]

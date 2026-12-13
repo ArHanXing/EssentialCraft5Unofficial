@@ -1,0 +1,52 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/AfflictionHud.java",
+    "old": "&& mouseX >= screen.getGuiLeft() && mouseX < screen.getGuiLeft() + screen.getXSize()\n                && mouseY >= screen.getGuiTop() && mouseY < screen.getGuiTop() + screen.getYSize()",
+    "new": "&& com.flameforge.essentialcraft5.shim.client.ClientHooks.contains(screen, mouseX, mouseY)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ArmorChargeHud.java",
+    "old": "&& mouseX >= screen.getGuiLeft() && mouseX < screen.getGuiLeft() + screen.getXSize()\n                && mouseY >= screen.getGuiTop() && mouseY < screen.getGuiTop() + screen.getYSize()",
+    "new": "&& com.flameforge.essentialcraft5.shim.client.ClientHooks.contains(screen, mouseX, mouseY)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideEvents.java",
+    "old": "screen.getSlotUnderMouse()",
+    "new": "com.flameforge.essentialcraft5.shim.client.ClientHooks.container(screen).ec5$hoveredSlot()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "screen.getGuiLeft()",
+    "new": "com.flameforge.essentialcraft5.shim.client.ClientHooks.container(screen).ec5$left()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "screen.getGuiTop()",
+    "new": "com.flameforge.essentialcraft5.shim.client.ClientHooks.container(screen).ec5$top()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "            panel.addProperty(\"x\", container.getGuiLeft());\n            panel.addProperty(\"y\", container.getGuiTop());\n            panel.addProperty(\"w\", container.getXSize());\n            panel.addProperty(\"h\", container.getYSize());\n",
+    "new": "            var bounds = com.flameforge.essentialcraft5.shim.client.ClientHooks.container(container);\n            panel.addProperty(\"x\", bounds.ec5$left());\n            panel.addProperty(\"y\", bounds.ec5$top());\n            panel.addProperty(\"w\", bounds.ec5$width());\n            panel.addProperty(\"h\", bounds.ec5$height());\n"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "container.getGuiLeft() + slot",
+    "new": "bounds.ec5$left() + slot"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "container.getGuiTop() + slot",
+    "new": "bounds.ec5$top() + slot"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "public int drawString(Font font, String text, float x, float y, int color, boolean shadow)",
+    "new": "public int drawString(Font font, String text, int x, int y, int color, boolean shadow)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "public int drawString(Font font, FormattedCharSequence text, float x, float y, int color, boolean shadow)",
+    "new": "public int drawString(Font font, FormattedCharSequence text, int x, int y, int color, boolean shadow)"
+  }
+]

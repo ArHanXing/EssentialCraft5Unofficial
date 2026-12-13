@@ -1,0 +1,8 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "item.essentialcraft5.music_disc_ropocalypse.desc"
+  },
+  "length_in_seconds": 107.04,
+  "sound_event": "essentialcraft5:records.hologram"
+}

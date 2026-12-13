@@ -1,0 +1,7 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/effect/ArmorShredEffect.java",
+    "old": "extends MobEffect {",
+    "new": "extends com.flameforge.essentialcraft5.shim.core.damage.ScalingEffect {"
+  }
+]

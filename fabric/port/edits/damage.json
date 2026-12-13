@@ -1,0 +1,37 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/event/damage/ECDamageHooks.java",
+    "old": "import com.flameforge.essentialcraft5.mixin.damage.LivingEntityDamageAccess;",
+    "new": "import com.flameforge.essentialcraft5.shim.core.damage.DamageContainerHolder;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/event/damage/ECDamageHooks.java",
+    "old": "    // LivingIncomingDamageEvent 被取消时 hurt 直接 return，容器没弹出来；\n    // 留在栈顶的话，外层还没结算完的那一下会接着拿它当自己的容器\n    public static void dropCancelled(LivingEntity entity, DamageContainer container) {\n        Stack<DamageContainer> stack = ((LivingEntityDamageAccess) entity).ec5$damageContainers();\n        if (!stack.isEmpty() && stack.peek() == container) {\n            stack.pop();\n        } else {\n            stack.remove(container);\n        }\n    }\n\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/event/damage/ECDamageHooks.java",
+    "old": "((LivingEntityDamageAccess) entity).ec5$damageContainers();\n        return stack.isEmpty() ? null : stack.peek();",
+    "new": "((DamageContainerHolder) entity).ec5$damageContainers();\n        return stack.isEmpty() ? null : stack.peek();"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gun/RayHitGate.java",
+    "old": "import com.flameforge.essentialcraft5.mixin.damage.LivingEntityDamageAccess;",
+    "new": "import com.flameforge.essentialcraft5.shim.core.damage.DamageContainerHolder;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gun/RayHitGate.java",
+    "old": "(LivingEntityDamageAccess)",
+    "new": "(DamageContainerHolder)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/ECDamageTests.java",
+    "old": "import com.flameforge.essentialcraft5.mixin.damage.LivingEntityDamageAccess;",
+    "new": "import com.flameforge.essentialcraft5.shim.core.damage.DamageContainerHolder;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/ECDamageTests.java",
+    "old": "(LivingEntityDamageAccess)",
+    "new": "(DamageContainerHolder)"
+  }
+]

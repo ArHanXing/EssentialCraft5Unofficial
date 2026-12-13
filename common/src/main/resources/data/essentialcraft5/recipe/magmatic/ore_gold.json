@@ -1,0 +1,14 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/gold"
+  },
+  "raw": {
+    "tag": "c:raw_materials/gold"
+  },
+  "output": {
+    "id": "minecraft:gold_ingot"
+  },
+  "drop_amount": 1,
+  "color": "#F8AF2B"
+}

@@ -4,7 +4,7 @@
 
     python tools/gen/magmatic_ore_recipes.py
 
-输出到 src/main/resources/data/essentialcraft5/recipes/magmatic/ore_<名字>.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipe/magmatic/ore_<名字>.json，脚本和结果都提交，改表后重跑。
 先删掉目录里旧的 ore_*.json 再写，表里删掉的矿不会留下旧文件。
 
 来源：原作 api/OreSmeltingRecipe 的 static 块（写死的矿表，颜色、掉落数照抄）。
@@ -15,10 +15,13 @@
 import glob
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'magmatic')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipe', 'magmatic')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'port121'))
+import data as port121  # noqa: E402
 
 # (文件名, 矿石, 粗矿或 None, 产物, 掉落数, 颜色, 优先级)
 # 矿石 / 粗矿以 # 开头的是物品标签，否则是物品 id
@@ -62,7 +65,7 @@ def main():
             recipe['priority'] = priority
         path = os.path.join(OUT, 'ore_%s.json' % name)
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(recipe, f, indent=2, ensure_ascii=False)
+            json.dump(port121.convert_for(f.name, recipe), f, indent=2, ensure_ascii=False)
             f.write('\n')
     print('写了 %d 条矿石加工配方 → %s' % (len(TABLE), os.path.relpath(OUT, ROOT)))
 

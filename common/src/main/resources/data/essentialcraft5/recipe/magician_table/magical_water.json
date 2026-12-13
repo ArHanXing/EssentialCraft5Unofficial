@@ -1,0 +1,23 @@
+{
+  "type": "essentialcraft5:magician_table",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      },
+      "strict": true
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "result": {
+    "id": "essentialcraft5:magical_water"
+  },
+  "mru": 250
+}

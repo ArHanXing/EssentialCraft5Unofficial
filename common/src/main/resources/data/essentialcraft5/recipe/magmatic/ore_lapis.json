@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:ore_smelting",
+  "ore": {
+    "tag": "c:ores/lapis"
+  },
+  "output": {
+    "id": "minecraft:lapis_lazuli"
+  },
+  "drop_amount": 16,
+  "color": "#1C40A9"
+}

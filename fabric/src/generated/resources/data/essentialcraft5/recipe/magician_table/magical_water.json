@@ -1,0 +1,24 @@
+{
+  "type": "essentialcraft5:magician_table",
+  "ingredients": [
+    {
+      "fabric:type": "fabric:components",
+      "base": {
+        "item": "minecraft:potion"
+      },
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:water"
+        }
+      }
+    },
+    null,
+    null,
+    null,
+    null
+  ],
+  "result": {
+    "id": "essentialcraft5:magical_water"
+  },
+  "mru": 250
+}

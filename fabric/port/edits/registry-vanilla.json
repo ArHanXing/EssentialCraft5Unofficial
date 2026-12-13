@@ -1,0 +1,162 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/api/ItemFilters.java",
+    "old": "    public static final TagKey<Item> FILTERS = ItemTags.create(EssentialCraft5.id(\"filters\"));",
+    "new": "    public static final TagKey<Item> FILTERS = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, EssentialCraft5.id(\"filters\"));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/AdvancedFilterTests.java",
+    "old": "        return ItemTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));",
+    "new": "        return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(namespace, path));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/ElementalTier.java",
+    "old": "    ELEMENTAL(6, 3568, 15F, 5F, 36, BlockTags.create(EssentialCraft5.id(\"needs_elemental_tool\")), BlockTags.INCORRECT_FOR_NETHERITE_TOOL);",
+    "new": "    ELEMENTAL(6, 3568, 15F, 5F, 36, net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, EssentialCraft5.id(\"needs_elemental_tool\")), BlockTags.INCORRECT_FOR_NETHERITE_TOOL);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/WindTier.java",
+    "old": "    public static final TagKey<Block> INCORRECT_FOR_WIND_TOOL = BlockTags.create(EssentialCraft5.id(\"incorrect_for_wind_tool\"));",
+    "new": "    public static final TagKey<Block> INCORRECT_FOR_WIND_TOOL = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, EssentialCraft5.id(\"incorrect_for_wind_tool\"));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTags.java",
+    "old": "        return ItemTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));",
+    "new": "        return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath(namespace, path));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTags.java",
+    "old": "        return ItemTags.create(EssentialCraft5.id(path));",
+    "new": "        return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, EssentialCraft5.id(path));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTags.java",
+    "old": "        return BlockTags.create(ResourceLocation.fromNamespaceAndPath(namespace, path));",
+    "new": "        return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(namespace, path));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTags.java",
+    "old": "        return BlockTags.create(EssentialCraft5.id(path));",
+    "new": "        return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BLOCK, EssentialCraft5.id(path));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECCreativeTabs.java",
+    "old": "            () -> CreativeModeTab.builder()\n                    .title(Component.translatable(\"itemGroup.\" + EssentialCraft5.MODID + \".blocks\"))",
+    "new": "            () -> net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup.builder()\n                    .title(Component.translatable(\"itemGroup.\" + EssentialCraft5.MODID + \".blocks\"))"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECCreativeTabs.java",
+    "old": "            () -> CreativeModeTab.builder()\n                    .title(Component.translatable(\"itemGroup.\" + EssentialCraft5.MODID + \".items\"))",
+    "new": "            () -> net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup.builder()\n                    .title(Component.translatable(\"itemGroup.\" + EssentialCraft5.MODID + \".items\"))"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECCreativeTabs.java",
+    "old": "            () -> CreativeModeTab.builder()\n                    .title(Component.translatable(\"itemGroup.\" + EssentialCraft5.MODID + \".decorations\"))",
+    "new": "            () -> net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup.builder()\n                    .title(Component.translatable(\"itemGroup.\" + EssentialCraft5.MODID + \".decorations\"))"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECCreativeTabs.java",
+    "old": "                    .withTabsBefore(BLOCKS.getKey())\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECCreativeTabs.java",
+    "old": "                    .withTabsBefore(ITEMS.getKey())\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECRecipes.java",
+    "old": "RecipeType.simple(EssentialCraft5.id(name))",
+    "new": "new RecipeType<T>() {\n            @Override\n            public String toString() {\n                return EssentialCraft5.id(name).toString();\n            }\n        }"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/block/DyeableBlock.java",
+    "old": "color.getTag()",
+    "new": "net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(\"c\", \"dyes/\" + color.getName()))"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/HoannaNatureTests.java",
+    "old": "biome.getModifiedClimateSettings()",
+    "new": "((com.flameforge.essentialcraft5.mixin.registry.ClimateAccess) (Object) biome).ec5$climate()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/AlloysTests.java",
+    "old": "state.getLightEmission(helper.getLevel(), helper.absolutePos(a))",
+    "new": "state.getLightEmission()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/HoannaNestTests.java",
+    "old": "getLightEmission(level, pos)",
+    "new": "getLightEmission()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/VoidDemonFrameworkTests.java",
+    "old": "ECDemonic.CAPTURED_SOUL.get().getMaxStackSize(villager)",
+    "new": "villager.getMaxStackSize()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/UtilityModuleTests.java",
+    "old": "            float on = player.getDigSpeed(stone, null);",
+    "new": "            float on = player.getDestroySpeed(stone);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/UtilityModuleTests.java",
+    "old": "            float off = player.getDigSpeed(stone, null);",
+    "new": "            float off = player.getDestroySpeed(stone);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/UtilityModuleTests.java",
+    "old": "            float groundOn = player.getDigSpeed(stone, null);",
+    "new": "            float groundOn = player.getDestroySpeed(stone);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/VoidTests.java",
+    "old": "        int light = ECVoid.SPREADER.get().defaultBlockState().getLightEmission(level, abs);",
+    "new": "        int light = ECVoid.SPREADER.get().defaultBlockState().getLightEmission();"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/VoidTests.java",
+    "old": "        helper.assertTrue(ECVoid.LEVITATOR.get().defaultBlockState().getLightEmission(level, abs) == 0, \"悬浮器不发光\");",
+    "new": "        helper.assertTrue(ECVoid.LEVITATOR.get().defaultBlockState().getLightEmission() == 0, \"悬浮器不发光\");"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/TownGuardians.java",
+    "old": "        TownGuardians data = server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(TownGuardians::new, (tag, registries) -> load(tag)), NAME);",
+    "new": "        TownGuardians data = server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(TownGuardians::new, (tag, registries) -> load(tag), null), NAME);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/CalamityHeartContracts.java",
+    "old": "        CalamityHeartContracts data = server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(CalamityHeartContracts::new, CalamityHeartContracts::load), NAME);",
+    "new": "        CalamityHeartContracts data = server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(CalamityHeartContracts::new, CalamityHeartContracts::load, null), NAME);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/MatrixShadeContracts.java",
+    "old": "        MatrixShadeContracts data = server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(MatrixShadeContracts::new, (tag, registries) -> load(tag)), NAME);",
+    "new": "        MatrixShadeContracts data = server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(MatrixShadeContracts::new, (tag, registries) -> load(tag), null), NAME);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/hoanna/event/HoannaEventData.java",
+    "old": "            new SavedData.Factory<>(HoannaEventData::new, (tag, registries) -> load(tag));",
+    "new": "            new SavedData.Factory<>(HoannaEventData::new, (tag, registries) -> load(tag), null);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/AttunementTests.java",
+    "old": "import net.neoforged.neoforge.common.extensions.IAttributeExtension;",
+    "new": "import net.minecraft.world.item.component.ItemAttributeModifiers;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/AttunementTests.java",
+    "old": "IAttributeExtension.FORMAT.format",
+    "new": "ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/data/StackData.java",
+    "old": "stack.isComponentsPatchEmpty()",
+    "new": "stack.getComponentsPatch().isEmpty()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/bauble/BaubleHarvestEvents.java",
+    "old": "player.hasCorrectToolForDrops(state, level, event.getPos())",
+    "new": "player.hasCorrectToolForDrops(state)"
+  }
+]

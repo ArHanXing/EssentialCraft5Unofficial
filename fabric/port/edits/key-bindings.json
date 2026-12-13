@@ -1,0 +1,107 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/ComputerClient.java",
+    "old": "import net.neoforged.neoforge.client.settings.KeyConflictContext;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ComputerClient.java",
+    "old": "import net.neoforged.neoforge.client.settings.KeyModifier;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ComputerClient.java",
+    "old": "    public static final KeyMapping KEY_BOOST = new KeyMapping(ComputerArmorEvents.KEY_BOOST, KeyConflictContext.IN_GAME,",
+    "new": "    public static final KeyMapping KEY_BOOST = new KeyMapping(ComputerArmorEvents.KEY_BOOST,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ComputerClient.java",
+    "old": "    public static final KeyMapping KEY_NIGHT_VISION = new KeyMapping(ComputerArmorEvents.KEY_NIGHT_VISION, KeyConflictContext.IN_GAME,",
+    "new": "    public static final KeyMapping KEY_NIGHT_VISION = new KeyMapping(ComputerArmorEvents.KEY_NIGHT_VISION,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ComputerClient.java",
+    "old": "    public static final KeyMapping KEY_TERMINAL = new KeyMapping(ComputerTerminalScreen.KEY, KeyConflictContext.IN_GAME, KeyModifier.ALT,",
+    "new": "    public static final KeyMapping KEY_TERMINAL = new KeyMapping(ComputerTerminalScreen.KEY,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ComputerClient.java",
+    "old": "            if (minecraft.screen == null && ComputerArmorEvents.wears(player, ArmorItem.Type.HELMET) && !player.isSpectator()) {",
+    "new": "            if (net.minecraft.client.gui.screens.Screen.hasAltDown() && minecraft.screen == null && ComputerArmorEvents.wears(player, ArmorItem.Type.HELMET) && !player.isSpectator()) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/BuilderInput.java",
+    "old": "import net.neoforged.neoforge.client.settings.KeyConflictContext;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/BuilderInput.java",
+    "old": "    public static final KeyMapping WAND_KEY = new KeyMapping(KEY, KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM,",
+    "new": "    public static final KeyMapping WAND_KEY = new KeyMapping(KEY, InputConstants.Type.KEYSYM,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/BuilderInput.java",
+    "old": "        if (!WAND_KEY.getKey().equals(InputConstants.getKey(event.getKey(), event.getScanCode()))) {",
+    "new": "        if (!net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(WAND_KEY).equals(InputConstants.getKey(event.getKey(), event.getScanCode()))) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/BuilderInput.java",
+    "old": "        if (!WAND_KEY.getKey().equals(InputConstants.Type.MOUSE.getOrCreate(event.getButton()))) {",
+    "new": "        if (!net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(WAND_KEY).equals(InputConstants.Type.MOUSE.getOrCreate(event.getButton()))) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideClient.java",
+    "old": "import net.neoforged.neoforge.client.settings.KeyConflictContext;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideClient.java",
+    "old": "    public static final KeyMapping LOOKUP = new KeyMapping(\"key.essentialcraft5.guide_lookup\", KeyConflictContext.UNIVERSAL,",
+    "new": "    public static final KeyMapping LOOKUP = new KeyMapping(\"key.essentialcraft5.guide_lookup\","
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideEvents.java",
+    "old": "        if (!GuideClient.LOOKUP.isActiveAndMatches(InputConstants.getKey(event.getKeyCode(), event.getScanCode()))) {",
+    "new": "        if (!GuideClient.LOOKUP.matches(event.getKeyCode(), event.getScanCode())) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/ComputerTerminalScreen.java",
+    "old": "import net.neoforged.neoforge.client.settings.KeyConflictContext;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/ComputerTerminalScreen.java",
+    "old": "        Component hint = Component.translatable(GUI + \"hint\", ComputerClient.KEY_TERMINAL.getTranslatedKeyMessage());",
+    "new": "        Component hint = Component.translatable(GUI + \"hint\", Component.literal(\"Alt + \").append(ComputerClient.KEY_TERMINAL.getTranslatedKeyMessage()));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/ComputerTerminalScreen.java",
+    "old": "        if (ComputerClient.KEY_TERMINAL.matches(keyCode, scanCode) && ComputerClient.KEY_TERMINAL.getKeyModifier().isActive(KeyConflictContext.GUI)) {",
+    "new": "        if (ComputerClient.KEY_TERMINAL.matches(keyCode, scanCode) && net.minecraft.client.gui.screens.Screen.hasAltDown()) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/BuilderPanelScreen.java",
+    "old": "        InputConstants.Key key = BuilderInput.WAND_KEY.getKey();",
+    "new": "        InputConstants.Key key = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(BuilderInput.WAND_KEY);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/BuilderPanelScreen.java",
+    "old": "        if (BuilderInput.WAND_KEY.getKey().equals(InputConstants.getKey(keyCode, scanCode))) {\n            if (!keyArmed) {",
+    "new": "        if (net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(BuilderInput.WAND_KEY).equals(InputConstants.getKey(keyCode, scanCode))) {\n            if (!keyArmed) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/BuilderPanelScreen.java",
+    "old": "        if (BuilderInput.WAND_KEY.getKey().equals(InputConstants.getKey(keyCode, scanCode))) {\n            wandKeyReleased();",
+    "new": "        if (net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(BuilderInput.WAND_KEY).equals(InputConstants.getKey(keyCode, scanCode))) {\n            wandKeyReleased();"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/BuilderPanelScreen.java",
+    "old": "        if (BuilderInput.WAND_KEY.getKey().equals(InputConstants.Type.MOUSE.getOrCreate(button))) {\n            wandKeyReleased();",
+    "new": "        if (net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(BuilderInput.WAND_KEY).equals(InputConstants.Type.MOUSE.getOrCreate(button))) {\n            wandKeyReleased();"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/BuilderPanelScreen.java",
+    "old": "        if (BuilderInput.WAND_KEY.getKey().equals(InputConstants.Type.MOUSE.getOrCreate(button))) {\n            if (!keyArmed) {",
+    "new": "        if (net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(BuilderInput.WAND_KEY).equals(InputConstants.Type.MOUSE.getOrCreate(button))) {\n            if (!keyArmed) {"
+  }
+]

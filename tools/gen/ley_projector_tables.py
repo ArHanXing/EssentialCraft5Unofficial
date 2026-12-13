@@ -4,7 +4,7 @@
 
     python tools/gen/ley_projector_tables.py
 
-输出到 src/main/resources/data/essentialcraft5/loot_tables/ley_projector/{ores,rock}/<维度 ns>/<维度 path>.json，
+输出到 common/src/main/resources/data/essentialcraft5/loot_table/ley_projector/{ores,rock}/<维度 ns>/<维度 path>.json，
 脚本和结果都提交，**改数值只改下面的 TABLES / ROCK，再重跑**。先删掉 ley_projector/ 下旧的 *.json 再写，表里删掉的维度不会留下旧文件。
 
 表的格式（batch5.md §3.4、policy §4.8）：
@@ -13,7 +13,7 @@
   - 不写 explosion_decay（没有爆炸）、不引用方块掉落表（minecraft:blocks/*、essentialcraft5:blocks/*），条目自己写；
   - 数量公式照原版 BlockLootSubProvider L161~191：ore_drops（铜、铁、金、青金石、钻石、石英、金粒）、
     uniform_bonus_count bonusMultiplier 1（红石）；EC 自己的矿照生成的方块掉落表用 essentialcraft5:fortune_scaled_count；
-  - **不许出燃料和矿石方块**：投影仪运行时也会丢掉有燃烧时间的、#forge:ores 里的产物（防热力产能器、岩浆冶炼炉循环），
+  - **不许出燃料和矿石方块**：投影仪运行时也会丢掉有燃烧时间的、#c:ores 里的产物（防热力产能器、岩浆冶炼炉循环），
     GameTest LeyProjectorTests.neverOutputsFuel 读这些 JSON 核对。
 
 权重 = 每 10 万格「能投影的方块」里有几格（加起来正好 100000，岩石 = 剩下的）。
@@ -40,10 +40,13 @@
 import glob
 import json
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'loot_tables', 'ley_projector')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'loot_table', 'ley_projector')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'port121'))
+import data as port121  # noqa: E402
 
 TOTAL = 100000
 
@@ -181,7 +184,7 @@ def write(kind, dimension, table):
     target = os.path.join(OUT, kind, namespace, path + '.json')
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(table, f, indent=2, ensure_ascii=False)
+        json.dump(port121.convert_for(target, table), f, indent=2, ensure_ascii=False)
         f.write('\n')
     return os.path.relpath(target, ROOT)
 

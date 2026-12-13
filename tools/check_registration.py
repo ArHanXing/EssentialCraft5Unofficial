@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""注册完整性检查：命名表（tools/id_map_items.json、id_map_blocks.json）对照 runData 生成的 en_us.json。
+"""注册完整性检查：命名表（tools/id_map_items.json、id_map_blocks.json）对照 :neoforge:runData 生成的 en_us.json。
 
 列出三类：
   1. 命名表里没标 removed、却没注册的（按 status 分组）——移植还差什么；
@@ -7,7 +7,7 @@
   3. 命名表标了 removed、却注册了的——报错（删掉的东西又出现了）。
 
 「注册了」= 生成的 en_us.json 里有 block.essentialcraft5.<名> 或 item.essentialcraft5.<名>（datagen 按注册表逐个出名字，
-方块的物品形态用方块的键）。改了注册要先跑 runData 再跑这个脚本。
+方块的物品形态用方块的键）。改了注册要先跑 :neoforge:runData 再跑这个脚本。
 
 用法：
   python tools/check_registration.py                     # 只报告；第 3 类非空时退出码 1
@@ -21,7 +21,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAPS = [os.path.join(ROOT, 'tools', 'id_map_items.json'), os.path.join(ROOT, 'tools', 'id_map_blocks.json')]
-LANG = os.path.join(ROOT, 'src', 'generated', 'resources', 'assets', 'essentialcraft5', 'lang', 'en_us.json')
+LANG = os.path.join(ROOT, 'common', 'src', 'generated', 'resources', 'assets', 'essentialcraft5', 'lang', 'en_us.json')
 MODID = 'essentialcraft5'
 
 
@@ -47,7 +47,7 @@ def main():
         sys.stdout.reconfigure(encoding='utf-8')
 
     if not os.path.exists(LANG):
-        print('找不到生成的 en_us.json，先跑 runData：' + LANG)
+        print('找不到生成的 en_us.json，先跑 :neoforge:runData：' + LANG)
         return 2
     registered = registered_names(load(LANG))
 

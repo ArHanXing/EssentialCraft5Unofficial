@@ -1,0 +1,11 @@
+{
+  "type": "essentialcraft5:mithriline_furnace",
+  "ingredient": {
+    "tag": "c:ingots/iron"
+  },
+  "count": 8,
+  "result": {
+    "id": "minecraft:gold_ingot"
+  },
+  "espe": 64
+}

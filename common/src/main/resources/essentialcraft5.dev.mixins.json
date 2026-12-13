@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.flameforge.essentialcraft5.mixin.dev",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ShowroomMouseHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

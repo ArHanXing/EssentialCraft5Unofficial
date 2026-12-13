@@ -1,6 +1,6 @@
 """宅男套装与反重力板的材料总账（第八批 M2，batch8.md §2.2 / §6.4）。
 
-从配方 JSON 逐级展开：data/essentialcraft5/recipes/computer/*.json（21 条，力场穹顶除外）和恶魔核心（demonic/demonic_core.json），
+从配方 JSON 逐级展开：data/essentialcraft5/recipe/computer/*.json（21 条，力场穹顶除外）和恶魔核心（demonic/demonic_core.json），
 其余（恶魔板、风之水晶、MRU 反应核、永恒物质……）当原料不再展开。
 
 展开规则：几件东西要的中间件先合在一起算总数，每种中间件按「整次合成」向上取整（一次出 4 个、要 5 个就做 2 次），
@@ -21,7 +21,7 @@ import sys
 from collections import defaultdict
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
-RECIPES = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes')
+RECIPES = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipe')
 NS = 'essentialcraft5:'
 
 ARMOR = ['computer_helmet', 'computer_chestplate', 'computer_leggings', 'computer_boots']
@@ -50,7 +50,7 @@ def load_recipe(path):
             name = '#' + ingredient['tag'] if 'tag' in ingredient else short(ingredient['item'])
             counts[name] += 1
     result = data['result']
-    return short(result['item']), int(result.get('count', 1)), dict(counts)
+    return short(result['id']), int(result.get('count', 1)), dict(counts)
 
 
 def load_all():

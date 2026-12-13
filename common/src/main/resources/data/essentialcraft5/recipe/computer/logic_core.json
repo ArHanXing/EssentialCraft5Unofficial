@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "essentialcraft5:logic_core",
+  "pattern": [
+    "#R#",
+    "LQL",
+    "#R#"
+  ],
+  "key": {
+    "#": {
+      "item": "essentialcraft5:demonic_plate"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "L": {
+      "tag": "c:gems/lapis"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    }
+  },
+  "result": {
+    "id": "essentialcraft5:logic_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/corruption/CorruptionBehaviors.java",
+    "old": "import net.neoforged.neoforge.common.NeoForgeMod;",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/corruption/CorruptionBehaviors.java",
+    "old": "            case 23 -> player.isEyeInFluidType(NeoForgeMod.WATER_TYPE.value());",
+    "new": "            case 23 -> player.isEyeInFluid(net.minecraft.tags.FluidTags.WATER);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/mob/hoanna/AbyssalEelEntity.java",
+    "old": "    @Override\n    public boolean canDrownInFluidType(FluidType type) {\n        return type != NeoForgeMod.WATER_TYPE.value() && super.canDrownInFluidType(type);\n    }\n\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/mob/hoanna/AbyssalEelEntity.java",
+    "old": "import net.neoforged.neoforge.common.NeoForgeMod;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/mob/hoanna/AbyssalEelEntity.java",
+    "old": "import net.neoforged.neoforge.fluids.FluidType;\n",
+    "new": ""
+  }
+]

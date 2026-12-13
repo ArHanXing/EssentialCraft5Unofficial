@@ -4,7 +4,7 @@
 
     python tools/gen/cultivator_recipes.py
 
-输出到 src/main/resources/data/essentialcraft5/recipes/cultivator/<样本的注册名>.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipe/cultivator/<样本的注册名>.json，脚本和结果都提交，改表后重跑。
 先删掉目录里旧的栽培配方（只删 type 是 essentialcraft5:cultivator 的，机器本身的工作台配方 magical_cultivator.json 不动），
 表里删掉的条目不会留下旧文件。
 
@@ -24,7 +24,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'cultivator')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipe', 'cultivator')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'port121'))
+import data as port121  # noqa: E402
 
 TYPE = 'essentialcraft5:cultivator'
 MC = 'minecraft:'
@@ -149,7 +151,7 @@ def main():
     for row in TABLE:
         path = os.path.join(OUT, row[0] + '.json')
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(recipe_json(*row), f, ensure_ascii=False, indent=2)
+            json.dump(port121.convert_for(f.name, recipe_json(*row)), f, ensure_ascii=False, indent=2)
             f.write('\n')
     print('删掉旧的 %d 个，写了 %d 个栽培配方到 %s' % (removed, len(TABLE), os.path.relpath(OUT, ROOT)))
     return 0

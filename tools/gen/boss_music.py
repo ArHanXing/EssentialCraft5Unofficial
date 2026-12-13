@@ -2,7 +2,7 @@
 """天灾之心的首领音乐（第十三批 13e，batch13.md §5.3.5）：numpy 现算一段 30 秒的无缝循环，输出双声道 OGG。
 
 用法：python tools/gen/boss_music.py [--check]
-  生成到 src/main/resources/assets/essentialcraft5/sounds/boss/calamity_heart.ogg；声音事件 sound.music.calamity_heart
+  生成到 common/src/main/resources/assets/essentialcraft5/sounds/boss/calamity_heart.ogg；声音事件 sound.music.calamity_heart
   定义在 tools/sounds/eccalamityheart.json（stream: true，客户端循环播放）。
   --check  不写文件，只做数值检查（峰值、时长、首尾接缝）。
 
@@ -27,7 +27,7 @@ N = int(SR * SECONDS)
 BPM = 96
 BEAT = 60.0 / BPM
 BARS = 12
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main", "resources",
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "common", "src", "main", "resources",
                    "assets", "essentialcraft5", "sounds", "boss", "calamity_heart.ogg")
 
 A1 = 55.0

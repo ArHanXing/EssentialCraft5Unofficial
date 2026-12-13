@@ -1,0 +1,7 @@
+// common 的源码和资源直接编进本模块：同一次 javac，产物和拆之前一样
+sourceSets.main {
+    java.srcDir rootProject.file('common/src/main/java')
+    resources.srcDir rootProject.file('common/src/main/resources')
+    // datagen 的产物也是资源
+    resources.srcDir rootProject.file('common/src/generated/resources')
+}

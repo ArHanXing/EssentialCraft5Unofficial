@@ -5,7 +5,7 @@
     python tools/gen/ember_inlay_recipes.py          # 写文件
     python tools/gen/ember_inlay_recipes.py --check  # 只核对现有文件和表一致（不一致退出码 1）
 
-输出到 src/main/resources/data/essentialcraft5/recipes/ember_inlay/<余烬 a>_<余烬 b>.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipe/ember_inlay/<余烬 a>_<余烬 b>.json，脚本和结果都提交，改表后重跑。
 写之前先删掉目录里旧的 *.json，表里删掉的配方不会留下旧文件。
 
 规则：
@@ -25,8 +25,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-JAVA = os.path.join(ROOT, 'src', 'main', 'java', 'com', 'flameforge', 'essentialcraft5', 'item', 'ember', 'EmberEffect.java')
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'ember_inlay')
+JAVA = os.path.join(ROOT, 'common', 'src', 'main', 'java', 'com', 'flameforge', 'essentialcraft5', 'item', 'ember', 'EmberEffect.java')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipe', 'ember_inlay')
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'port121'))
+import data as port121  # noqa: E402
 
 MOD = 'essentialcraft5:'
 EMBERS_TAG = MOD + 'embers'
@@ -79,8 +81,8 @@ def recipes():
     return out
 
 
-def dump(data):
-    return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+def dump(path, data):
+    return json.dumps(port121.convert_for(path, data), ensure_ascii=False, indent=2) + '\n'
 
 
 def main():
@@ -95,7 +97,7 @@ def main():
             path = os.path.join(OUT, name)
             if os.path.exists(path):
                 with open(path, encoding='utf-8') as f:
-                    if f.read() != dump(data):
+                    if f.read() != dump(path, data):
                         bad.append(name)
         if bad:
             print('和表不一致：' + ', '.join(sorted(set(bad))))
@@ -107,7 +109,7 @@ def main():
         os.remove(old)
     for name, data in sorted(wanted.items()):
         with open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(dump(data))
+            f.write(dump(f.name, data))
     print('写了 %d 条配方到 %s' % (len(wanted), os.path.relpath(OUT, ROOT)))
 
 

@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/item/MagicalChiselItem.java",
+    "old": "public ItemStack getCraftingRemainingItem(ItemStack stack) {",
+    "new": "public ItemStack getRecipeRemainder(ItemStack stack) {\n        return getCraftingRemainingItem(stack);\n    }\n\n    @Override\n    public ItemStack getCraftingRemainingItem(ItemStack stack) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/SoulScriberItem.java",
+    "old": "import net.neoforged.neoforge.common.SimpleTier;",
+    "new": "import com.flameforge.essentialcraft5.shim.core.item.SimpleTier;"
+  }
+]

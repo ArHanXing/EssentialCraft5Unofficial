@@ -1,4 +1,4 @@
-"""界面版式检查：读 runClient -PecShowroom -PecGuiAudit 录下的 run/guiaudit/<语言>/*.json，查文字和元素的摆放问题。
+"""界面版式检查：读 :neoforge:runClient -PecShowroom -PecGuiAudit 录下的 run/guiaudit/<语言>/*.json，查文字和元素的摆放问题。
 
 用法：python tools/guiaudit/analyze.py [run/guiaudit] [--lang zh_cn] [--all]
     默认只列有问题的截图；--all 连没问题的也列出来（看覆盖了哪些界面）。
@@ -184,7 +184,9 @@ def analyze(doc):
                 issues.append(('CROSS', t.get('at', ''), '%s 骑在元素边上 %s %s @%s' % (label, e.get('tex') or e['type'], fmt(r), e['at'])))
         # 带数字的文字离装它的框右边不到 12 像素（两位数字）：数值一大就会出框
         if any(ch.isdigit() for ch in t['text']):
-            holders = [e['r'] for e in elements if e['type'] in ('blit', 'sprite') and contains(e['r'], box)]
+            # 按钮的字是居中摆的，按钮宽度跟着字走，不算「装数字的框」
+            holders = [e['r'] for e in elements if e['type'] in ('blit', 'sprite') and contains(e['r'], box)
+                       and not (e['type'] == 'sprite' and 'button' in e.get('tex', ''))]
             if holders:
                 holder, pad = min(holders, key=area), 1
             else:
@@ -239,8 +241,8 @@ def analyze(doc):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEXTURE_ROOTS = {
-    'essentialcraft5': [os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'assets', 'essentialcraft5'),
-                        os.path.join(HERE, '..', '..', 'src', 'generated', 'resources', 'assets', 'essentialcraft5')],
+    'essentialcraft5': [os.path.join(HERE, '..', '..', 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5'),
+                        os.path.join(HERE, '..', '..', 'common', 'src', 'generated', 'resources', 'assets', 'essentialcraft5')],
     # 原版贴图：从 client-extra.jar 解出 assets/minecraft/textures/gui，路径用环境变量 EC5_VANILLA_ASSETS 指过去
     'minecraft': [os.environ.get('EC5_VANILLA_ASSETS', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'build', 'vanilla', 'assets', 'minecraft'))],
 }
@@ -261,6 +263,43 @@ def texture(name):
                 break
         _textures[name] = img
     return _textures[name]
+
+
+def sprite_texture(name):
+    """精灵图（1.20.2 起的界面贴图）：先找 textures/gui/sprites/<名字>.png，再找 textures/<名字>.png；返回 (图, 缩放方式)"""
+    ns, path = name.split(':', 1) if ':' in name else ('minecraft', name)
+    for rel in ('textures/gui/sprites/' + path + '.png', 'textures/' + path + '.png'):
+        img = texture(ns + ':' + rel)
+        if img is not None:
+            scaling = None
+            for root in TEXTURE_ROOTS.get(ns, []):
+                meta = os.path.join(root, *rel.split('/')) + '.mcmeta'
+                if os.path.exists(meta):
+                    with open(meta, encoding='utf-8') as f:
+                        scaling = json.load(f).get('gui', {}).get('scaling')
+                    break
+            return img, scaling
+    return None, None
+
+
+def draw_sprite(img, scaling, w, h):
+    """按 mcmeta 的缩放方式铺到 w×h：九宫格（边角不拉、中间拉伸，平铺也按拉伸近似）或整张拉伸"""
+    if scaling and scaling.get('type') == 'nine_slice':
+        sw, sh = scaling['width'], scaling['height']
+        img = img.resize((sw, sh), Image.NEAREST) if img.size != (sw, sh) else img
+        b = scaling['border']
+        l, t, r, bt = (b, b, b, b) if isinstance(b, int) else (b.get('left', 0), b.get('top', 0), b.get('right', 0), b.get('bottom', 0))
+        l, r = min(l, w // 2), min(r, w - w // 2)
+        t, bt = min(t, h // 2), min(bt, h - h // 2)
+        out = Image.new('RGBA', (w, h))
+        xs = [(0, l, 0, l), (l, w - r, l, sw - r), (w - r, w, sw - r, sw)]
+        ys = [(0, t, 0, t), (t, h - bt, t, sh - bt), (h - bt, h, sh - bt, sh)]
+        for dx0, dx1, sx0, sx1 in xs:
+            for dy0, dy1, sy0, sy1 in ys:
+                if dx1 > dx0 and dy1 > dy0 and sx1 > sx0 and sy1 > sy0:
+                    out.paste(img.crop((sx0, sy0, sx1, sy1)).resize((dx1 - dx0, dy1 - dy0), Image.NEAREST), (dx0, dy0))
+        return out
+    return img.resize((w, h), Image.NEAREST)
 
 
 def argb(s):
@@ -300,6 +339,12 @@ def pixel_check(doc):
                 continue
             part = tex.crop(box).resize((x1 - x0, y1 - y0), Image.NEAREST)
             canvas.alpha_composite(part, (max(0, x0), max(0, y0)),
+                                   (max(0, -x0), max(0, -y0)))
+        elif o['type'] == 'sprite':
+            img, scaling = sprite_texture(o.get('tex', ''))
+            if img is None:
+                continue
+            canvas.alpha_composite(draw_sprite(img, scaling, x1 - x0, y1 - y0), (max(0, x0), max(0, y0)),
                                    (max(0, -x0), max(0, -y0)))
         elif o['type'] in ('fill', 'gradient'):
             if x0 <= 0 and y0 <= 0 and x1 >= sw and y1 >= sh:
