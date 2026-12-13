@@ -1,6 +1,6 @@
 # 模拟原作 MapGenTown / StructureTownPieces 的布局（只算包围盒，不放方块），统计小镇大小
 # 用法：python town_sim.py <座数> <修分叉 0|1> <离起点的格数上限，原作 600>，例：python town_sim.py 2000 0 600
-# 第六批 6a 规划时写的（batch6a §4.1、D15）；移植后的 Java 布局 worldgen/hoanna/town/HoannaTownPieces.layout 照同一算法，
+# 规划海纳尔结构时写的；移植后的 Java 布局 worldgen/hoanna/town/HoannaTownPieces.layout 照同一算法，
 # 2026-09-29 用 2 万个区块核过：件数 23.3 / 23.4、塔 3.24 / 3.25、道路 6.83 / 6.88、最远 55 / 54 格（Java / 本脚本），GameTest townLayoutMatchesOriginal 守着。
 import random, statistics, sys
 N,S,W,E='N','S','W','E'

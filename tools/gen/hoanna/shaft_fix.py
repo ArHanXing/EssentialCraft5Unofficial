@@ -1,5 +1,5 @@
 # 用法：python shaft_fix.py
-# M6（2026-09-29）在 shaft_sim.py 基础上修了大厅东边支路（原作 L570 从 minX − 1 出、朝西 → 从 maxX + 1 出、朝东，同原版），
+# 2026-09-29 在 shaft_sim.py 基础上修了大厅东边支路（原作 L570 从 minX − 1 出、朝西 → 从 maxX + 1 出、朝东，同原版），
 # 用来给 Java 布局和 GameTest 阈值定参考值。
 # 模拟原作 StructureModernShaftPieces（近似原版 1.12 废弃矿井），统计大小、走廊段数、箱子矿车、刷怪笼、虚空石/栅栏数
 import random, statistics

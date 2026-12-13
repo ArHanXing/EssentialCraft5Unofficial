@@ -51,7 +51,7 @@
       "data/essentialcraft5/recipes/crystal_pillars/void_crystal_pillar.json — IGI / ICI / IPI：虚空板 ×6、虚空核心、淡青水晶柱、MRU 反应核",
       "block/MithrilineCrystalPillarBlock.java Tier.VOID — 档位 2、附魔加成 30（只在底座）；产能、上限共用 machines.mithriline_crystal_pillar",
       "blockentity/MagicalEnchanterBlockEntity.java scanPower — 周围 5×3×5 附魔加成之和，上限 max_enchant_level（默认 60）",
-      "tools/plan/batch7.md §2.2 — 召唤恶魔：虚空板 28、虚空核心 5、MRU 反应核 4（五芒星 + 4 根虚空柱）"
+      "召唤恶魔：虚空板 28、虚空核心 5、MRU 反应核 4（五芒星 + 4 根虚空柱）"
     ]
   },
   {

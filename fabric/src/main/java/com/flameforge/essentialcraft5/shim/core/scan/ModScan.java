@@ -43,7 +43,6 @@ public final class ModScan {
         this.extraAnnotations = extraAnnotations;
     }
 
-    // extra 是另外要找的类注解，比如测试登记要的 @GameTestHolder，一趟扫完
     public static ModScan run(String modId, Class<?>... extra) {
         Set<String> descriptors = new LinkedHashSet<>();
         for (Class<?> c : extra) {

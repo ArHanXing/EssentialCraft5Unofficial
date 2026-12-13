@@ -34,6 +34,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.io.IOException;
@@ -818,6 +819,32 @@ public final class GuideDataTests {
                 e -> e.getItem().is(ECGuide.RESEARCH_BOOK.get()));
         helper.assertTrue(drops.size() == 1, "脚下应该掉了 1 本研究手册，实际 " + drops.size());
         drops.forEach(ItemEntity::discard);
+        helper.succeed();
+    }
+
+    // 创造模式的 Inventory.add 会吞掉放不下的物品
+    @GameTest(template = EMPTY)
+    public static void researchBookDropsWhenCreativeInventoryFull(GameTestHelper helper) {
+        ServerPlayer player = giftPlayer(helper);
+        player.getAbilities().instabuild = true;
+        for (int i = 0; i < player.getInventory().items.size(); i++) {
+            player.getInventory().items.set(i, new ItemStack(Items.STONE, 64));
+        }
+        player.getInventory().items.set(5, new ItemStack(Items.DIRT, 60));
+        helper.assertTrue(ResearchBookGift.giveIfFirstTime(player), "创造模式背包满时也算送了");
+        helper.assertTrue(marked(player), "书掉在脚下后才算送过");
+        List<ItemEntity> drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(player.blockPosition()).inflate(3D),
+                e -> e.getItem().is(ECGuide.RESEARCH_BOOK.get()));
+        helper.assertTrue(drops.size() == 1, "创造模式背包满时脚下应有 1 本研究手册，实际 " + drops.size());
+        drops.forEach(ItemEntity::discard);
+
+        ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(Items.DIRT, 10));
+        helper.assertTrue(player.getInventory().items.get(5).getCount() == 64, "先补满同种的那一格");
+        List<ItemEntity> rest = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(player.blockPosition()).inflate(3D),
+                e -> e.getItem().is(Items.DIRT));
+        helper.assertTrue(rest.size() == 1 && rest.get(0).getItem().getCount() == 6,
+                "放不下的 6 个泥土应掉在脚下，实际 " + rest.stream().mapToInt(e -> e.getItem().getCount()).sum());
+        rest.forEach(ItemEntity::discard);
         helper.succeed();
     }
 

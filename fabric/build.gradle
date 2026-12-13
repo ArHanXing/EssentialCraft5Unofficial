@@ -284,7 +284,7 @@ tasks.named('compileJava') {
     dependsOn ':common:checkSurface'
 }
 
-// errs.py 直接拿 javac 试编，类路径从这里取
+// 把编译类路径写进文件，供构建外单独调用 javac 时使用
 tasks.register('writeCompileClasspath') {
     def cp = sourceSets.main.compileClasspath
     def out = layout.buildDirectory.file('compile-classpath.txt')

@@ -389,7 +389,7 @@
   "en": "D6",
   "zh_legacy": "D6",
   "zh": "D6",
-  "notes": "染血的六面骰，描述文本 essentialcraft.text.desc.secret_1_*。彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。第八批 D7 = A 改 removed（batch8.md §10.1）；以后要做把 status 改回 port，另画贴图"
+  "notes": "染血的六面骰，描述文本 essentialcraft.text.desc.secret_1_*。彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。移植时定为 removed；以后要做把 status 改回 port，另画贴图"
  },
  {
   "old_id": "secret",
@@ -403,7 +403,7 @@
   "en": "Ironwood Branch",
   "zh_legacy": "铁树枝干",
   "zh": "铁木树枝",
-  "notes": "彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。第八批 D7 = A 改 removed（batch8.md §10.1）；以后要做把 status 改回 port，另画贴图"
+  "notes": "彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。移植时定为 removed；以后要做把 status 改回 port，另画贴图"
  },
  {
   "old_id": "secret",
@@ -417,7 +417,7 @@
   "en": "Mysterious Stick",
   "zh_legacy": "秘法棍",
   "zh": "神秘木棍",
-  "notes": "彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。第八批 D7 = A 改 removed（batch8.md §10.1）；以后要做把 status 改回 port，另画贴图"
+  "notes": "彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。移植时定为 removed；以后要做把 status 改回 port，另画贴图"
  },
  {
   "old_id": "secret",
@@ -431,7 +431,7 @@
   "en": "Smooth&Silky Stone",
   "zh_legacy": "光滑石头",
   "zh": "丝滑石头",
-  "notes": "smoothandsilkystone 拆词为 smooth_and_silky_stone。彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。第八批 D7 = A 改 removed（batch8.md §10.1）；以后要做把 status 改回 port，另画贴图"
+  "notes": "smoothandsilkystone 拆词为 smooth_and_silky_stone。彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。移植时定为 removed；以后要做把 status 改回 port，另画贴图"
  },
  {
   "old_id": "secret",
@@ -445,7 +445,7 @@
   "en": "Strange Figure",
   "zh_legacy": "神秘图像",
   "zh": "奇异人偶",
-  "notes": "figure 按描述（来自未来、有点损坏）理解为人偶而非图像。彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。第八批 D7 = A 改 removed（batch8.md §10.1）；以后要做把 status 改回 port，另画贴图"
+  "notes": "figure 按描述（来自未来、有点损坏）理解为人偶而非图像。彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。移植时定为 removed；以后要做把 status 改回 port，另画贴图"
  },
  {
   "old_id": "secret",
@@ -459,7 +459,7 @@
   "en": "Strange Symbol",
   "zh_legacy": "神秘徽记",
   "zh": "奇异徽记",
-  "notes": "底部字母 EZIC 是《Papers, Please》梗，名字本身无版权问题。彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。第八批 D7 = A 改 removed（batch8.md §10.1）；以后要做把 status 改回 port，另画贴图"
+  "notes": "底部字母 EZIC 是《Papers, Please》梗，名字本身无版权问题。彩蛋物品，只有提示文本，无功能；原作生存模式无获取途径（仅创造栏，JEI 还拉黑了）。移植时定为 removed；以后要做把 status 改回 port，另画贴图"
  },
  {
   "old_id": "magicalslag",
@@ -721,7 +721,7 @@
   "class": "ItemGenericEC",
   "tile": null,
   "status": "removed",
-  "reason": "2026-09-28 起机器不自动挖方块、放方块（policy §3.1）",
+  "reason": "2026-09-28 起机器不自动挖方块、放方块",
   "en": "Inventory Upgrade",
   "zh_legacy": "存储升级",
   "zh": "存储升级",
@@ -735,7 +735,7 @@
   "class": "ItemGenericEC",
   "tile": null,
   "status": "removed",
-  "reason": "2026-09-28 起机器不自动挖方块、放方块（policy §3.1）",
+  "reason": "2026-09-28 起机器不自动挖方块、放方块",
   "en": "Efficiency Upgrade",
   "zh_legacy": "效率升级",
   "zh": "效率升级",
@@ -749,7 +749,7 @@
   "class": "ItemGenericEC",
   "tile": null,
   "status": "removed",
-  "reason": "2026-09-28 起机器不自动挖方块、放方块（policy §3.1）",
+  "reason": "2026-09-28 起机器不自动挖方块、放方块",
   "en": "Mining Range Upgrade",
   "zh_legacy": "范围升级",
   "zh": "挖掘范围升级",
@@ -1117,7 +1117,7 @@
   "en": "Lapis Core",
   "zh_legacy": "青金石核心",
   "zh": "青金石核心",
-  "notes": "原作没有配方、也没有用途（只登记了矿辞 coreLapis），是死物品。只放创造栏（batch6b.md D4 = A；第六批 6b 注册在 ECMaterials，不给配方、不进战利品）。第十批 10c（batch10.md §5.10.1）起改为可得：全息投影被玩家打倒时必掉 1 个，带随机的目标平衡值（NBT TargetBalance），放进辐射仓解码出审判庭坐标"
+  "notes": "原作没有配方、也没有用途（只登记了矿辞 coreLapis），是死物品。只放创造栏（注册在 ECMaterials）。后来改为可得：全息投影被玩家打倒时必掉 1 个，带随机的目标平衡值（NBT TargetBalance），放进辐射仓解码出审判庭坐标"
  },
  {
   "old_id": "genitem",
@@ -1215,7 +1215,7 @@
   "en": "Ackronite Ingot",
   "zh_legacy": "阿克罗尼特锭",
   "zh": "阿克罗尼特锭",
-  "notes": "矿辞 ingotDemonic；也是 demonic 枪身材料 第七批框架 7-F 注册（registry/ECDemonic）；配方与标签由 M3 写。"
+  "notes": "矿辞 ingotDemonic；也是 demonic 枪身材料。注册在 registry/ECDemonic。"
  },
  {
   "old_id": "genitem",
@@ -1229,7 +1229,7 @@
   "en": "Demonic Core",
   "zh_legacy": "恶魔核心",
   "zh": "恶魔核心",
-  "notes": "魔术师桌升级（×16） 第七批框架 7-F 注册（registry/ECDemonic）；配方与标签由 M3 写。"
+  "notes": "魔术师桌升级（×16）。注册在 registry/ECDemonic。"
  },
  {
   "old_id": "genitem",
@@ -1243,7 +1243,7 @@
   "en": "Demonic Plate",
   "zh_legacy": "恶魔板",
   "zh": "恶魔板",
-  "notes": "第七批框架 7-F 注册（registry/ECDemonic）；配方与标签由 M3 写。"
+  "notes": "注册在 registry/ECDemonic。"
  },
  {
   "old_id": "genitem",
@@ -1551,7 +1551,7 @@
   "en": "Glitchy Core",
   "zh_legacy": null,
   "zh": "故障核心",
-  "notes": "en 为推断（legacy 无此键）。只作研究书「全息投影」条目的图标（动画贴图 glitchycore.png.mcmeta），原作无获取途径、无用途。只放创造栏（batch6b.md D4 = A；第六批 6b 注册在 ECMaterials，不给配方、不进战利品）。第十批 10c（batch10.md §5.10.1）改为可得：全息投影被打倒时必掉 1 个，带随机的目标平衡值；放进辐射仓按目标平衡值解码出审判庭坐标，审判庭哨兵也掉"
+  "notes": "en 为推断（legacy 无此键）。只作研究书「全息投影」条目的图标（动画贴图 glitchycore.png.mcmeta），原作无获取途径、无用途。只放创造栏（注册在 ECMaterials）。后来改为可得：全息投影被打倒时必掉 1 个，带随机的目标平衡值；放进辐射仓按目标平衡值解码出审判庭坐标，审判庭哨兵也掉"
  },
  {
   "old_id": "genitem",
@@ -1561,7 +1561,7 @@
   "class": "ItemGenericEC",
   "tile": null,
   "status": "removed",
-  "reason": "2026-09-28 起机器不自动挖方块、放方块（policy §3.1）",
+  "reason": "2026-09-28 起机器不自动挖方块、放方块",
   "en": "Smelting Upgrade",
   "zh_legacy": "冶炼升级",
   "zh": "冶炼升级",
@@ -1575,7 +1575,7 @@
   "class": "ItemGenericEC",
   "tile": null,
   "status": "removed",
-  "reason": "2026-09-28 起机器不自动挖方块、放方块（policy §3.1）",
+  "reason": "2026-09-28 起机器不自动挖方块、放方块",
   "en": "Fortune Upgrade",
   "zh_legacy": "时运升级",
   "zh": "时运升级",
@@ -1603,7 +1603,7 @@
   "class": "ItemGenericEC",
   "tile": null,
   "status": "removed",
-  "reason": "2026-09-28 起机器不自动挖方块、放方块（policy §3.1）",
+  "reason": "2026-09-28 起机器不自动挖方块、放方块",
   "en": "Silk Touch Upgrade",
   "zh_legacy": "精准升级",
   "zh": "精准采集升级",
@@ -1617,7 +1617,7 @@
   "class": "ItemGenericEC",
   "tile": null,
   "status": "removed",
-  "reason": "2026-09-28 起机器不自动挖方块、放方块（policy §3.1）",
+  "reason": "2026-09-28 起机器不自动挖方块、放方块",
   "en": "Void Upgrade",
   "zh_legacy": "虚空升级",
   "zh": "虚空升级",
@@ -1981,7 +1981,7 @@
   "class": "ItemBiomeWand",
   "tile": null,
   "status": "removed",
-  "reason": "P1（改群系）：没有领地事件能代表「改群系」，1.20 群系是 4×4×4 的立体格、横向会跨领地边界，还能把下界 / 末地群系搬进主世界改刷怪表；没有配方依赖它（限制版方案留在 batch3 审计 §4.5）。policy §3.1、§7 裁定 1",
+  "reason": "改群系：没有领地事件能代表「改群系」，1.20 群系是 4×4×4 的立体格、横向会跨领地边界，还能把下界 / 末地群系搬进主世界改刷怪表；没有配方依赖它",
   "en": "Biome Wand",
   "zh_legacy": "生态魔杖",
   "zh": "群系魔杖",
@@ -2447,7 +2447,7 @@
   "en": "Ember Elemental Sword",
   "zh_legacy": "元素之剑",
   "zh": "余烬元素剑",
-  "notes": "改名：原名 elementalSword 转换后与元素工具剑 elemental_sword 重名，两者英文也都叫 Elemental Sword。余烬锻炉产出；靠 MRU 驱动（ItemMRUGeneric 系，创造栏放空/满两份）。NBT 存主/副元素属性，模型按 bottom=元素,top=元素 组合（fire/water/earth/air/normal，5×5 种），1.20.1 用 ItemOverrides 或自定义 BakedModel 叠两层贴图 英文第七批改成 Ember Elemental Sword（原来和 elemental_sword 都叫 Elemental Sword，生成的 en_us.json 里两条同名；batch7.md §3.0）。"
+  "notes": "改名：原名 elementalSword 转换后与元素工具剑 elemental_sword 重名，两者英文也都叫 Elemental Sword。余烬锻炉产出；靠 MRU 驱动（ItemMRUGeneric 系，创造栏放空/满两份）。NBT 存主/副元素属性，模型按 bottom=元素,top=元素 组合（fire/water/earth/air/normal，5×5 种），1.20.1 用 ItemOverrides 或自定义 BakedModel 叠两层贴图。英文改成 Ember Elemental Sword（原来和 elemental_sword 都叫 Elemental Sword，生成的 en_us.json 里两条同名）。"
  },
  {
   "old_id": "ember",
@@ -2629,7 +2629,7 @@
   "en": "Void Helm",
   "zh_legacy": "虚空头盔",
   "zh": "虚空头盔",
-  "notes": "套装效果：吸收击杀敌人的生命力补充饥饿。盔甲材料 VoidFortified（耐久系数 52，护甲值数组 {3,8,6,3}，附魔 40）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 2048；自带 MRU 存储（创造栏空/满两份）；MRU 抗性 1/0.5/0.75。自定义盔甲模型（armorEC3Void）；头盔可看见 MRU 第七批 D1 定案（batch7.md §9.1）：有电就挡物理伤害（util/ECDamageKinds，照 KuvaLich 的判法），每件自己的 MRU > 0 才挡它那一份（3/8/6/3 之二十），花费照原作 max(1, ⌊D×份额⌋)×800，扣不起这件就不挡；护甲属性默认下界合金套的两倍（6/16/12/6、每件韧性 6、击退抗性 0.2）、每件 +20 生命，做成服务端配置 general.void_armor；玩家穿着不掉耐久。"
+  "notes": "套装效果：吸收击杀敌人的生命力补充饥饿。盔甲材料 VoidFortified（耐久系数 52，护甲值数组 {3,8,6,3}，附魔 40）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 2048；自带 MRU 存储（创造栏空/满两份）；MRU 抗性 1/0.5/0.75。自定义盔甲模型（armorEC3Void）；头盔可看见 MRU。有电就挡物理伤害（util/ECDamageKinds，照 KuvaLich 的判法），每件自己的 MRU > 0 才挡它那一份（3/8/6/3 之二十），花费照原作 max(1, ⌊D×份额⌋)×800，扣不起这件就不挡；护甲属性默认下界合金套的两倍（6/16/12/6、每件韧性 6、击退抗性 0.2）、每件 +20 生命，做成服务端配置 general.void_armor；玩家穿着不掉耐久。"
  },
  {
   "old_id": "chest_void",
@@ -2643,7 +2643,7 @@
   "en": "Void Chestplate",
   "zh_legacy": "虚空胸甲",
   "zh": "虚空胸甲",
-  "notes": "套装效果：20% 闪避。盔甲材料 VoidFortified（耐久系数 52，护甲值数组 {3,8,6,3}，附魔 40）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 6144；自带 MRU 存储（创造栏空/满两份）；MRU 抗性 1/0.5/0.75。自定义盔甲模型（armorEC3Void） 第七批 D1 定案（batch7.md §9.1）：有电就挡物理伤害（util/ECDamageKinds，照 KuvaLich 的判法），每件自己的 MRU > 0 才挡它那一份（3/8/6/3 之二十），花费照原作 max(1, ⌊D×份额⌋)×800，扣不起这件就不挡；护甲属性默认下界合金套的两倍（6/16/12/6、每件韧性 6、击退抗性 0.2）、每件 +20 生命，做成服务端配置 general.void_armor；玩家穿着不掉耐久。"
+  "notes": "套装效果：20% 闪避。盔甲材料 VoidFortified（耐久系数 52，护甲值数组 {3,8,6,3}，附魔 40）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 6144；自带 MRU 存储（创造栏空/满两份）；MRU 抗性 1/0.5/0.75。自定义盔甲模型（armorEC3Void）。有电就挡物理伤害（util/ECDamageKinds，照 KuvaLich 的判法），每件自己的 MRU > 0 才挡它那一份（3/8/6/3 之二十），花费照原作 max(1, ⌊D×份额⌋)×800，扣不起这件就不挡；护甲属性默认下界合金套的两倍（6/16/12/6、每件韧性 6、击退抗性 0.2）、每件 +20 生命，做成服务端配置 general.void_armor；玩家穿着不掉耐久。"
  },
  {
   "old_id": "legs_void",
@@ -2657,7 +2657,7 @@
   "en": "Void Leggings",
   "zh_legacy": "虚空护腿",
   "zh": "虚空护腿",
-  "notes": "套装效果：可穿过怪物（相位移动）。盔甲材料 VoidFortified（耐久系数 52，护甲值数组 {3,8,6,3}，附魔 40）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 4096；自带 MRU 存储（创造栏空/满两份）；MRU 抗性 1/0.5/0.75。自定义盔甲模型（armorEC3Void） 第七批 D1 定案（batch7.md §9.1）：有电就挡物理伤害（util/ECDamageKinds，照 KuvaLich 的判法），每件自己的 MRU > 0 才挡它那一份（3/8/6/3 之二十），花费照原作 max(1, ⌊D×份额⌋)×800，扣不起这件就不挡；护甲属性默认下界合金套的两倍（6/16/12/6、每件韧性 6、击退抗性 0.2）、每件 +20 生命，做成服务端配置 general.void_armor；玩家穿着不掉耐久。 「穿过怪物」原作只有提示、没有实现，不做、删提示行（batch7.md §9 末）。"
+  "notes": "套装效果：可穿过怪物（相位移动）。盔甲材料 VoidFortified（耐久系数 52，护甲值数组 {3,8,6,3}，附魔 40）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 4096；自带 MRU 存储（创造栏空/满两份）；MRU 抗性 1/0.5/0.75。自定义盔甲模型（armorEC3Void）。有电就挡物理伤害（util/ECDamageKinds，照 KuvaLich 的判法），每件自己的 MRU > 0 才挡它那一份（3/8/6/3 之二十），花费照原作 max(1, ⌊D×份额⌋)×800，扣不起这件就不挡；护甲属性默认下界合金套的两倍（6/16/12/6、每件韧性 6、击退抗性 0.2）、每件 +20 生命，做成服务端配置 general.void_armor；玩家穿着不掉耐久。 「穿过怪物」原作只有提示、没有实现，不做、删提示行。"
  },
  {
   "old_id": "boots_void",
@@ -2671,7 +2671,7 @@
   "en": "Void Boots",
   "zh_legacy": "虚空之靴",
   "zh": "虚空靴子",
-  "notes": "套装效果：减免 90% 摔落伤害。盔甲材料 VoidFortified（耐久系数 52，护甲值数组 {3,8,6,3}，附魔 40）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 2048；自带 MRU 存储（创造栏空/满两份）；MRU 抗性 1/0.5/0.75。自定义盔甲模型（armorEC3Void） 第七批 D1 定案（batch7.md §9.1）：有电就挡物理伤害（util/ECDamageKinds，照 KuvaLich 的判法），每件自己的 MRU > 0 才挡它那一份（3/8/6/3 之二十），花费照原作 max(1, ⌊D×份额⌋)×800，扣不起这件就不挡；护甲属性默认下界合金套的两倍（6/16/12/6、每件韧性 6、击退抗性 0.2）、每件 +20 生命，做成服务端配置 general.void_armor；玩家穿着不掉耐久。"
+  "notes": "套装效果：减免 90% 摔落伤害。盔甲材料 VoidFortified（耐久系数 52，护甲值数组 {3,8,6,3}，附魔 40）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 2048；自带 MRU 存储（创造栏空/满两份）；MRU 抗性 1/0.5/0.75。自定义盔甲模型（armorEC3Void）。有电就挡物理伤害（util/ECDamageKinds，照 KuvaLich 的判法），每件自己的 MRU > 0 才挡它那一份（3/8/6/3 之二十），花费照原作 max(1, ⌊D×份额⌋)×800，扣不起这件就不挡；护甲属性默认下界合金套的两倍（6/16/12/6、每件韧性 6、击退抗性 0.2）、每件 +20 生命，做成服务端配置 general.void_armor；玩家穿着不掉耐久。"
  },
  {
   "old_id": "helm_inq",
@@ -2685,7 +2685,7 @@
   "en": "Inquisitorium Helm",
   "zh_legacy": "Inquisitorium头盔",
   "zh": "审判庭头盔",
-  "notes": "描述文本「用月光金属做的镜片，看穿不洁」（原作写死在代码里，移植改成翻译键）。盔甲材料 Inquisitorium（耐久系数 64，护甲值数组 {10,10,10,10}，附魔 60）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 5120；MRU 抗性全 1。原作没有配方也不在战利品里，生存拿不到。Inquisitorium 意为「宗教裁判所/审判庭」，legacy 中文直接留了英文。D4 = A（batch6b.md §9）：只放创造栏，随第八批做（护甲框架现成）。第八批（batch8.md §6.6）：改用原版护甲属性（每件护甲 10、韧性 5、击退抗性 0.2，general.inquisitorium_armor），不再按原作 ISpecialArmor 全吸收；胸甲 +30 生命、靴子移速 +0.1、耐久照原作；仍只放创造栏。第十批 D22 A（batch10.md §9.1）：生存可得，每件的配方要 1 个审判庭芯片（recipes/inquisitorium/）"
+  "notes": "描述文本「用月光金属做的镜片，看穿不洁」（原作写死在代码里，移植改成翻译键）。盔甲材料 Inquisitorium（耐久系数 64，护甲值数组 {10,10,10,10}，附魔 60）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 5120；MRU 抗性全 1。原作没有配方也不在战利品里，生存拿不到。Inquisitorium 意为「宗教裁判所/审判庭」，legacy 中文直接留了英文。移植时改用原版护甲属性（每件护甲 10、韧性 5、击退抗性 0.2，general.inquisitorium_armor），不再按原作 ISpecialArmor 全吸收；胸甲 +30 生命、靴子移速 +0.1、耐久照原作。生存可得，每件的配方要 1 个审判庭芯片（recipes/inquisitorium/）"
  },
  {
   "old_id": "chest_inq",
@@ -2699,7 +2699,7 @@
   "en": "Inquisitorium Chestplate",
   "zh_legacy": "Inquisitorium胸甲",
   "zh": "审判庭胸甲",
-  "notes": "描述文本「安静点，多米尼克！」（原作写死在代码里，移植改成翻译键）。盔甲材料 Inquisitorium（耐久系数 64，护甲值数组 {10,10,10,10}，附魔 60）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 15360；MRU 抗性全 1。原作没有配方也不在战利品里，生存拿不到。Inquisitorium 意为「宗教裁判所/审判庭」，legacy 中文直接留了英文。D4 = A（batch6b.md §9）：只放创造栏，随第八批做（护甲框架现成）。第八批（batch8.md §6.6）：改用原版护甲属性（每件护甲 10、韧性 5、击退抗性 0.2，general.inquisitorium_armor），不再按原作 ISpecialArmor 全吸收；胸甲 +30 生命、靴子移速 +0.1、耐久照原作；仍只放创造栏。第十批 D22 A（batch10.md §9.1）：生存可得，每件的配方要 1 个审判庭芯片（recipes/inquisitorium/）"
+  "notes": "描述文本「安静点，多米尼克！」（原作写死在代码里，移植改成翻译键）。盔甲材料 Inquisitorium（耐久系数 64，护甲值数组 {10,10,10,10}，附魔 60）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 15360；MRU 抗性全 1。原作没有配方也不在战利品里，生存拿不到。Inquisitorium 意为「宗教裁判所/审判庭」，legacy 中文直接留了英文。移植时改用原版护甲属性（每件护甲 10、韧性 5、击退抗性 0.2，general.inquisitorium_armor），不再按原作 ISpecialArmor 全吸收；胸甲 +30 生命、靴子移速 +0.1、耐久照原作。生存可得，每件的配方要 1 个审判庭芯片（recipes/inquisitorium/）"
  },
  {
   "old_id": "legs_inq",
@@ -2713,7 +2713,7 @@
   "en": "Inquisitorium Leggings",
   "zh_legacy": "Inquisitorium护腿",
   "zh": "审判庭护腿",
-  "notes": "描述文本「魔法是寄生虫，必须根除！」（原作写死在代码里，移植改成翻译键）。盔甲材料 Inquisitorium（耐久系数 64，护甲值数组 {10,10,10,10}，附魔 60）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 10240；MRU 抗性全 1。原作没有配方也不在战利品里，生存拿不到。Inquisitorium 意为「宗教裁判所/审判庭」，legacy 中文直接留了英文。D4 = A（batch6b.md §9）：只放创造栏，随第八批做（护甲框架现成）。第八批（batch8.md §6.6）：改用原版护甲属性（每件护甲 10、韧性 5、击退抗性 0.2，general.inquisitorium_armor），不再按原作 ISpecialArmor 全吸收；胸甲 +30 生命、靴子移速 +0.1、耐久照原作；仍只放创造栏。第十批 D22 A（batch10.md §9.1）：生存可得，每件的配方要 1 个审判庭芯片（recipes/inquisitorium/）"
+  "notes": "描述文本「魔法是寄生虫，必须根除！」（原作写死在代码里，移植改成翻译键）。盔甲材料 Inquisitorium（耐久系数 64，护甲值数组 {10,10,10,10}，附魔 60）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 10240；MRU 抗性全 1。原作没有配方也不在战利品里，生存拿不到。Inquisitorium 意为「宗教裁判所/审判庭」，legacy 中文直接留了英文。移植时改用原版护甲属性（每件护甲 10、韧性 5、击退抗性 0.2，general.inquisitorium_armor），不再按原作 ISpecialArmor 全吸收；胸甲 +30 生命、靴子移速 +0.1、耐久照原作。生存可得，每件的配方要 1 个审判庭芯片（recipes/inquisitorium/）"
  },
  {
   "old_id": "boots_inq",
@@ -2727,7 +2727,7 @@
   "en": "Inquisitorium Boots",
   "zh_legacy": "Inquisitorium之靴",
   "zh": "审判庭靴子",
-  "notes": "描述文本「魔法不会得逞！」（原作写死在代码里，移植改成翻译键）。盔甲材料 Inquisitorium（耐久系数 64，护甲值数组 {10,10,10,10}，附魔 60）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 5120；MRU 抗性全 1。原作没有配方也不在战利品里，生存拿不到。Inquisitorium 意为「宗教裁判所/审判庭」，legacy 中文直接留了英文。D4 = A（batch6b.md §9）：只放创造栏，随第八批做（护甲框架现成）。第八批（batch8.md §6.6）：改用原版护甲属性（每件护甲 10、韧性 5、击退抗性 0.2，general.inquisitorium_armor），不再按原作 ISpecialArmor 全吸收；胸甲 +30 生命、靴子移速 +0.1、耐久照原作；仍只放创造栏。第十批 D22 A（batch10.md §9.1）：生存可得，每件的配方要 1 个审判庭芯片（recipes/inquisitorium/）"
+  "notes": "描述文本「魔法不会得逞！」（原作写死在代码里，移植改成翻译键）。盔甲材料 Inquisitorium（耐久系数 64，护甲值数组 {10,10,10,10}，附魔 60）；原作按 1.12 顺序是 靴/护腿/胸甲/头盔，护腿比胸甲高，疑似写反（原版钻石是 {3,6,8,3}）；耐久 5120；MRU 抗性全 1。原作没有配方也不在战利品里，生存拿不到。Inquisitorium 意为「宗教裁判所/审判庭」，legacy 中文直接留了英文。移植时改用原版护甲属性（每件护甲 10、韧性 5、击退抗性 0.2，general.inquisitorium_armor），不再按原作 ISpecialArmor 全吸收；胸甲 +30 生命、靴子移速 +0.1、耐久照原作。生存可得，每件的配方要 1 个审判庭芯片（recipes/inquisitorium/）"
  },
  {
   "old_id": "helm_wind",
@@ -2909,7 +2909,7 @@
   "en": "Player Whitelist",
   "zh_legacy": "玩家白名单",
   "zh": "玩家白名单",
-  "notes": "2026-09-25 保留：MRU 特斯拉线圈（第四批）用它登记不打的玩家，线圈打白名单以外的玩家（后来改了主意，policy §4.3）。"
+  "notes": "2026-09-25 保留：MRU 特斯拉线圈用它登记不打的玩家，线圈打白名单以外的玩家（后来改了主意）。"
  },
  {
   "old_id": "magicalchisel",
@@ -2937,7 +2937,7 @@
   "en": "Item Filter (Whitelist)",
   "zh_legacy": "魔力仓库节点过滤器",
   "zh": "物品过滤器（白名单）",
-  "notes": "原作 4 个 meta 共用一个名字，靠提示行「高级/黑名单/白名单」区分（meta1/3 高级，meta≥2 黑名单），拆开后名字里带上类型。右键打开过滤界面（ContainerFilter，存 NBT）。各有一条合成（filter_*.json）。原名 Magical Inventory Node Filter，MIM = 魔力仓库；MIM 已去掉，2026-09-28 改名「物品过滤器 / Item Filter」（batch4 §3.6）"
+  "notes": "原作 4 个 meta 共用一个名字，靠提示行「高级/黑名单/白名单」区分（meta1/3 高级，meta≥2 黑名单），拆开后名字里带上类型。右键打开过滤界面（ContainerFilter，存 NBT）。各有一条合成（filter_*.json）。原名 Magical Inventory Node Filter，MIM = 魔力仓库；MIM 已去掉，2026-09-28 改名「物品过滤器 / Item Filter」"
  },
  {
   "old_id": "itemfilter",
@@ -2951,7 +2951,7 @@
   "en": "Item Filter (Whitelist, Advanced)",
   "zh_legacy": "魔力仓库节点过滤器",
   "zh": "物品过滤器（高级白名单）",
-  "notes": "原作 4 个 meta 共用一个名字，靠提示行「高级/黑名单/白名单」区分（meta1/3 高级，meta≥2 黑名单），拆开后名字里带上类型。右键打开过滤界面（ContainerFilter，存 NBT）。各有一条合成（filter_*.json）。原名 Magical Inventory Node Filter，MIM = 魔力仓库；MIM 已去掉，2026-09-28 改名「物品过滤器 / Item Filter」（batch4 §3.6）"
+  "notes": "原作 4 个 meta 共用一个名字，靠提示行「高级/黑名单/白名单」区分（meta1/3 高级，meta≥2 黑名单），拆开后名字里带上类型。右键打开过滤界面（ContainerFilter，存 NBT）。各有一条合成（filter_*.json）。原名 Magical Inventory Node Filter，MIM = 魔力仓库；MIM 已去掉，2026-09-28 改名「物品过滤器 / Item Filter」"
  },
  {
   "old_id": "itemfilter",
@@ -2965,7 +2965,7 @@
   "en": "Item Filter (Blacklist)",
   "zh_legacy": "魔力仓库节点过滤器",
   "zh": "物品过滤器（黑名单）",
-  "notes": "原作 4 个 meta 共用一个名字，靠提示行「高级/黑名单/白名单」区分（meta1/3 高级，meta≥2 黑名单），拆开后名字里带上类型。右键打开过滤界面（ContainerFilter，存 NBT）。各有一条合成（filter_*.json）。原名 Magical Inventory Node Filter，MIM = 魔力仓库；MIM 已去掉，2026-09-28 改名「物品过滤器 / Item Filter」（batch4 §3.6）"
+  "notes": "原作 4 个 meta 共用一个名字，靠提示行「高级/黑名单/白名单」区分（meta1/3 高级，meta≥2 黑名单），拆开后名字里带上类型。右键打开过滤界面（ContainerFilter，存 NBT）。各有一条合成（filter_*.json）。原名 Magical Inventory Node Filter，MIM = 魔力仓库；MIM 已去掉，2026-09-28 改名「物品过滤器 / Item Filter」"
  },
  {
   "old_id": "itemfilter",
@@ -2979,7 +2979,7 @@
   "en": "Item Filter (Blacklist, Advanced)",
   "zh_legacy": "魔力仓库节点过滤器",
   "zh": "物品过滤器（高级黑名单）",
-  "notes": "原作 4 个 meta 共用一个名字，靠提示行「高级/黑名单/白名单」区分（meta1/3 高级，meta≥2 黑名单），拆开后名字里带上类型。右键打开过滤界面（ContainerFilter，存 NBT）。各有一条合成（filter_*.json）。原名 Magical Inventory Node Filter，MIM = 魔力仓库；MIM 已去掉，2026-09-28 改名「物品过滤器 / Item Filter」（batch4 §3.6）"
+  "notes": "原作 4 个 meta 共用一个名字，靠提示行「高级/黑名单/白名单」区分（meta1/3 高级，meta≥2 黑名单），拆开后名字里带上类型。右键打开过滤界面（ContainerFilter，存 NBT）。各有一条合成（filter_*.json）。原名 Magical Inventory Node Filter，MIM = 魔力仓库；MIM 已去掉，2026-09-28 改名「物品过滤器 / Item Filter」"
  },
  {
   "old_id": "controlrod",
@@ -3451,7 +3451,7 @@
   "class": "ItemShadeSword",
   "tile": null,
   "status": "removed",
-  "reason": "P1：暗渎匕首命中把目标随机传送 ±32 格（别人的宠物、村民、玩家都能被扔出领地），暗渎剑 10% 附带绕过伤害事件的 16 点伤害；原作没有配方、不在任何战利品表，生存里拿不到。policy §3.1",
+  "reason": "暗渎匕首命中把目标随机传送 ±32 格（别人的宠物、村民、玩家都能被扔出领地），暗渎剑 10% 附带绕过伤害事件的 16 点伤害；原作没有配方、不在任何战利品表，生存里拿不到",
   "en": "SHADE Corrupted Sword",
   "zh_legacy": "暗渎剑",
   "zh": "暗渎剑",
@@ -3465,7 +3465,7 @@
   "class": "ItemShadeSlasher",
   "tile": null,
   "status": "removed",
-  "reason": "P1：暗渎匕首命中把目标随机传送 ±32 格（别人的宠物、村民、玩家都能被扔出领地），暗渎剑 10% 附带绕过伤害事件的 16 点伤害；原作没有配方、不在任何战利品表，生存里拿不到。policy §3.1",
+  "reason": "暗渎匕首命中把目标随机传送 ±32 格（别人的宠物、村民、玩家都能被扔出领地），暗渎剑 10% 附带绕过伤害事件的 16 点伤害；原作没有配方、不在任何战利品表，生存里拿不到",
   "en": "SHADE Corrupted Cleaver",
   "zh_legacy": "暗渎劈刀",
   "zh": "暗渎劈刀",
@@ -3479,7 +3479,7 @@
   "class": "ItemShadowKnife",
   "tile": null,
   "status": "removed",
-  "reason": "P1：暗渎匕首命中把目标随机传送 ±32 格（别人的宠物、村民、玩家都能被扔出领地），暗渎剑 10% 附带绕过伤害事件的 16 点伤害；原作没有配方、不在任何战利品表，生存里拿不到。policy §3.1",
+  "reason": "暗渎匕首命中把目标随机传送 ±32 格（别人的宠物、村民、玩家都能被扔出领地），暗渎剑 10% 附带绕过伤害事件的 16 点伤害；原作没有配方、不在任何战利品表，生存里拿不到",
   "en": "SHADE Corrupted Daggers",
   "zh_legacy": "暗渎匕首",
   "zh": "暗渎匕首",
@@ -3595,7 +3595,7 @@
   "en": "Demon Spawn Egg",
   "zh_legacy": "刷怪蛋: 恶魔",
   "zh": "恶魔刷怪蛋",
-  "notes": "原 ItemSpawnEggEC（原作注释 TODO remove）不移植，改为每个活体实体一个原版式刷怪蛋；本条对应原 entityegg:7（EntityDemon）。实体 id 以实体表为准，蛋名随之改。 第七批 D2 = A：蛋出来的恶魔没有召唤者，谁都能交易（召出来的只有召唤者和创造模式玩家能交易）。"
+  "notes": "原 ItemSpawnEggEC（原作注释 TODO remove）不移植，改为每个活体实体一个原版式刷怪蛋；本条对应原 entityegg:7（EntityDemon）。实体 id 以实体表为准，蛋名随之改。 蛋出来的恶魔没有召唤者，谁都能交易（召出来的只有召唤者和创造模式玩家能交易）。"
  },
  {
   "old_id": "entityegg",
@@ -3945,7 +3945,7 @@
   "en": "Captured Soul",
   "zh_legacy": null,
   "zh": "被俘灵魂",
-  "notes": "改名：原名 soul 太泛，按显示名 Captured Soul。保留（恶魔交易货币）。单物品 + NBT entity（实体 id），创造栏按 DemonTrade.ALL_MOBS 展开；灵魂刻刀产出（第七批 M3）。legacy 中文缺失 第七批框架 7-F 注册（registry/ECDemonic + item/CapturedSoulItem：显示「被俘灵魂（村民）」，交易只比 entity）。"
+  "notes": "改名：原名 soul 太泛，按显示名 Captured Soul。保留（恶魔交易货币）。单物品 + NBT entity（实体 id），创造栏按 DemonTrade.ALL_MOBS 展开；灵魂刻刀产出。legacy 中文缺失。注册在 registry/ECDemonic，item/CapturedSoulItem 显示「被俘灵魂（村民）」，交易只比 entity。"
  },
  {
   "old_id": "soulscriber",
@@ -3959,7 +3959,7 @@
   "en": "Soul Scriber",
   "zh_legacy": "灵魂划刀",
   "zh": "灵魂刻刀",
-  "notes": "保留（规划里叫「灵魂刻录器」，本地化文件定为「灵魂刻刀」，scriber 本义是刻刀）。剑类，耐久 32；击杀或打到剩 ≤ 2 血时产出被俘灵魂（第七批 M3，batch7.md §4.3）"
+  "notes": "保留（规划里叫「灵魂刻录器」，本地化文件定为「灵魂刻刀」，scriber 本义是刻刀）。剑类，耐久 32；击杀或打到剩 ≤ 2 血时产出被俘灵魂"
  },
  {
   "old_id": "magicalbuilder",
@@ -3973,7 +3973,7 @@
   "en": "Magical Building Wand (Fill)",
   "zh_legacy": "魔力建筑之杖",
   "zh": "创世神之杖（填充）",
-  "notes": "原作 meta 0（提示行 essentialcraft.txt.fillMode.normal）：只往选区里的空气格放选定方块。5 种模式拆成 5 个物品（item/BuilderMode），工作台单放一根换下一个模式（保留 NBT 的无序配方，MRU、两个点、选定方块都留着）。MRUStaffItem（自带 5000 MRU，创造栏放空 / 满两份）；物品格右下角画选定方块（原作 ItemOverlayMagicalBuilder）。英文旧名 Replace Air、中文旧名「填充空气」改成 Fill /「填充」，和手册、另外四种模式的叫法对齐（第六批 6b）"
+  "notes": "原作 meta 0（提示行 essentialcraft.txt.fillMode.normal）：只往选区里的空气格放选定方块。5 种模式拆成 5 个物品（item/BuilderMode），工作台单放一根换下一个模式（保留 NBT 的无序配方，MRU、两个点、选定方块都留着）。MRUStaffItem（自带 5000 MRU，创造栏放空 / 满两份）；物品格右下角画选定方块（原作 ItemOverlayMagicalBuilder）。英文旧名 Replace Air、中文旧名「填充空气」改成 Fill /「填充」，和手册、另外四种模式的叫法对齐"
  },
  {
   "old_id": "magicalbuilder",
@@ -3987,7 +3987,7 @@
   "en": "Magical Building Wand (Remove All)",
   "zh_legacy": "魔力建筑之杖",
   "zh": "创世神之杖（清除）",
-  "notes": "原作 meta 1（提示行 essentialcraft.txt.fillMode.air）：把选区里的方块全清成空气，唯一不用选定方块的模式（原作 L162、L284~291）。名字从 Set to Air /「清除为空气」改成 Remove All /「清除」，和清除选定方块 / 清除选定以外对齐（第六批 6b）"
+  "notes": "原作 meta 1（提示行 essentialcraft.txt.fillMode.air）：把选区里的方块全清成空气，唯一不用选定方块的模式（原作 L162、L284~291）。名字从 Set to Air /「清除为空气」改成 Remove All /「清除」，和清除选定方块 / 清除选定以外对齐"
  },
  {
   "old_id": "magicalbuilder",
@@ -4001,7 +4001,7 @@
   "en": "Magical Building Wand (Remove Selected)",
   "zh_legacy": "魔力建筑之杖",
   "zh": "创世神之杖（清除选定方块）",
-  "notes": "原作 meta 2（提示行 essentialcraft.txt.fillMode.replaceSelected，叫「只替换选定方块」），代码里只把选区内和记下的方块同种的格子清成空气、不放任何东西（ItemMagicalBuilder L376~433），所以显示名和注册名一起改成「清除选定方块」，原注册名 magical_builder_replace（第六批 6b，batch6b.md §9「按原则定了」；还没上线，不用迁移，以后再改就要接旧名）。合成台放一根换下一个模式（原作 magical_builder_0~4.json 循环；移植后用保留 NBT 的无序配方，MRU、两个点、记下的方块都留着）。靠 MRU 驱动（MRUStaffItem，创造栏放空 / 满两份）；GUI 叠加层显示记下的方块（ItemOverlayMagicalBuilder）"
+  "notes": "原作 meta 2（提示行 essentialcraft.txt.fillMode.replaceSelected，叫「只替换选定方块」），代码里只把选区内和记下的方块同种的格子清成空气、不放任何东西（ItemMagicalBuilder L376~433），所以显示名和注册名一起改成「清除选定方块」，原注册名 magical_builder_replace（还没上线，不用迁移，以后再改就要接旧名）。合成台放一根换下一个模式（原作 magical_builder_0~4.json 循环；移植后用保留 NBT 的无序配方，MRU、两个点、记下的方块都留着）。靠 MRU 驱动（MRUStaffItem，创造栏放空 / 满两份）；GUI 叠加层显示记下的方块（ItemOverlayMagicalBuilder）"
  },
  {
   "old_id": "magicalbuilder",
@@ -4015,7 +4015,7 @@
   "en": "Magical Building Wand (Remove All But Selected)",
   "zh_legacy": "魔力建筑之杖",
   "zh": "创世神之杖（清除选定以外）",
-  "notes": "原作 meta 3（提示行 essentialcraft.txt.fillMode.replaceButSelected，叫「替换选定以外」），代码里只把选区内和记下的方块不同种的格子清成空气、不放任何东西（ItemMagicalBuilder L376~433），所以显示名和注册名一起改成「清除选定以外」，原注册名 magical_builder_replace_others（第六批 6b，batch6b.md §9「按原则定了」；还没上线，不用迁移，以后再改就要接旧名）。合成台放一根换下一个模式（原作 magical_builder_0~4.json 循环；移植后用保留 NBT 的无序配方，MRU、两个点、记下的方块都留着）。靠 MRU 驱动（MRUStaffItem，创造栏放空 / 满两份）；GUI 叠加层显示记下的方块（ItemOverlayMagicalBuilder）"
+  "notes": "原作 meta 3（提示行 essentialcraft.txt.fillMode.replaceButSelected，叫「替换选定以外」），代码里只把选区内和记下的方块不同种的格子清成空气、不放任何东西（ItemMagicalBuilder L376~433），所以显示名和注册名一起改成「清除选定以外」，原注册名 magical_builder_replace_others（还没上线，不用迁移，以后再改就要接旧名）。合成台放一根换下一个模式（原作 magical_builder_0~4.json 循环；移植后用保留 NBT 的无序配方，MRU、两个点、记下的方块都留着）。靠 MRU 驱动（MRUStaffItem，创造栏放空 / 满两份）；GUI 叠加层显示记下的方块（ItemOverlayMagicalBuilder）"
  },
  {
   "old_id": "magicalbuilder",
@@ -4029,7 +4029,7 @@
   "en": "Magical Building Wand (Replace All)",
   "zh_legacy": "魔力建筑之杖",
   "zh": "创世神之杖（全部替换）",
-  "notes": "原作 meta 4（提示行 essentialcraft.txt.fillMode.replaceAll）：空气和液体格放选定方块，别的方块换成它。原作先吃方块再扣 MRU、直接 setBlockState 不发事件（L455~486）；移植后先确认材料和 MRU，破坏放行后再 placeGuarded，放置被拒的格子留空气、只扣 250（第六批 6b）。MRUStaffItem（创造栏放空 / 满两份）；物品格右下角画选定方块"
+  "notes": "原作 meta 4（提示行 essentialcraft.txt.fillMode.replaceAll）：空气和液体格放选定方块，别的方块换成它。原作先吃方块再扣 MRU、直接 setBlockState 不发事件（L455~486）；移植后先确认材料和 MRU，破坏放行后再 placeGuarded，放置被拒的格子留空气、只扣 250。MRUStaffItem（创造栏放空 / 满两份）；物品格右下角画选定方块"
  },
  {
   "old_id": "computer_helmet",
@@ -4043,7 +4043,7 @@
   "en": "Computer Guy's Helmet",
   "zh_legacy": "宅男头盔",
   "zh": "宅男头盔",
-  "notes": "宅男套装（Computer Guy's Suit，研究书 redSuit）：夜视（默认 X 键开关）、看见 MRU。盔甲材料 Computeric（耐久系数 256，{10,30,20,10}，附魔 127），耐久 16384；自带 MRU 存储；MRU 抗性全 1。贴图 textures/special/armor/computer_layer_1/2。原作实现了神秘时代 IRevealer/IGoggles 等接口，不移植。legacy「宅男」是意译，保留。第八批（batch8.md §4.2、§6.5）：改用原版护甲属性（护甲 6 / 16 / 12 / 6、每件韧性 6、击退抗性 0.2，general.computer_armor），每件 +20 生命、胸甲 +40；有电时每件只挡自己那一份（3 / 8 / 6 / 3 之二十），只挡物理和元素伤害，每点 250 MRU，扣不起这件就不挡；头盔：氧气补满、只保持饥饿值满（不加饱和度）、夜视走服务端；配方照 1.10.2 代码配方"
+  "notes": "宅男套装（Computer Guy's Suit，研究书 redSuit）：夜视（默认 X 键开关）、看见 MRU。盔甲材料 Computeric（耐久系数 256，{10,30,20,10}，附魔 127），耐久 16384；自带 MRU 存储；MRU 抗性全 1。贴图 textures/special/armor/computer_layer_1/2。原作实现了神秘时代 IRevealer/IGoggles 等接口，不移植。legacy「宅男」是意译，保留。移植后改用原版护甲属性（护甲 6 / 16 / 12 / 6、每件韧性 6、击退抗性 0.2，general.computer_armor），每件 +20 生命、胸甲 +40；有电时每件只挡自己那一份（3 / 8 / 6 / 3 之二十），只挡物理和元素伤害，每点 250 MRU，扣不起这件就不挡；头盔：氧气补满、只保持饥饿值满（不加饱和度）、夜视走服务端；配方照 1.10.2 代码配方"
  },
  {
   "old_id": "computer_chestplate",
@@ -4057,7 +4057,7 @@
   "en": "Computer Guy's Chestplate",
   "zh_legacy": "宅男胸甲",
   "zh": "宅男胸甲",
-  "notes": "宅男套装（Computer Guy's Suit，研究书 redSuit）：最大生命提高到 60。盔甲材料 Computeric（耐久系数 256，{10,30,20,10}，附魔 127），耐久 16384；自带 MRU 存储；MRU 抗性全 1。贴图 textures/special/armor/computer_layer_1/2。原作实现了神秘时代 IRevealer/IGoggles 等接口，不移植。legacy「宅男」是意译，保留；最大生命类机制用属性修饰符，不用 setHealth 硬改。第八批（batch8.md §4.2、§6.5）：改用原版护甲属性（护甲 6 / 16 / 12 / 6、每件韧性 6、击退抗性 0.2，general.computer_armor），每件 +20 生命、胸甲 +40；有电时每件只挡自己那一份（3 / 8 / 6 / 3 之二十），只挡物理和元素伤害，每点 250 MRU，扣不起这件就不挡；胸甲：免疫 magic / wither / starve；全套反伤 50%，攻击放行后才反；配方照 1.10.2 代码配方"
+  "notes": "宅男套装（Computer Guy's Suit，研究书 redSuit）：最大生命提高到 60。盔甲材料 Computeric（耐久系数 256，{10,30,20,10}，附魔 127），耐久 16384；自带 MRU 存储；MRU 抗性全 1。贴图 textures/special/armor/computer_layer_1/2。原作实现了神秘时代 IRevealer/IGoggles 等接口，不移植。legacy「宅男」是意译，保留；最大生命类机制用属性修饰符，不用 setHealth 硬改。移植后改用原版护甲属性（护甲 6 / 16 / 12 / 6、每件韧性 6、击退抗性 0.2，general.computer_armor），每件 +20 生命、胸甲 +40；有电时每件只挡自己那一份（3 / 8 / 6 / 3 之二十），只挡物理和元素伤害，每点 250 MRU，扣不起这件就不挡；胸甲：免疫 magic / wither / starve；全套反伤 50%，攻击放行后才反；配方照 1.10.2 代码配方"
  },
  {
   "old_id": "computer_leggings",
@@ -4071,7 +4071,7 @@
   "en": "Computer Guy's Leggings",
   "zh_legacy": "宅男护腿",
   "zh": "宅男护腿",
-  "notes": "宅男套装（Computer Guy's Suit，研究书 redSuit）：推进器疾跑、跳 3 格。盔甲材料 Computeric（耐久系数 256，{10,30,20,10}，附魔 127），耐久 16384；自带 MRU 存储；MRU 抗性全 1。贴图 textures/special/armor/computer_layer_1/2。原作实现了神秘时代 IRevealer/IGoggles 等接口，不移植。legacy「宅男」是意译，保留。第八批（batch8.md §4.2、§6.5）：改用原版护甲属性（护甲 6 / 16 / 12 / 6、每件韧性 6、击退抗性 0.2，general.computer_armor），每件 +20 生命、胸甲 +40；有电时每件只挡自己那一份（3 / 8 / 6 / 3 之二十），只挡物理和元素伤害，每点 250 MRU，扣不起这件就不挡；护腿：移速 +0.075、起跳 +0.3、着火给抗火；配方照 1.10.2 代码配方"
+  "notes": "宅男套装（Computer Guy's Suit，研究书 redSuit）：推进器疾跑、跳 3 格。盔甲材料 Computeric（耐久系数 256，{10,30,20,10}，附魔 127），耐久 16384；自带 MRU 存储；MRU 抗性全 1。贴图 textures/special/armor/computer_layer_1/2。原作实现了神秘时代 IRevealer/IGoggles 等接口，不移植。legacy「宅男」是意译，保留。移植后改用原版护甲属性（护甲 6 / 16 / 12 / 6、每件韧性 6、击退抗性 0.2，general.computer_armor），每件 +20 生命、胸甲 +40；有电时每件只挡自己那一份（3 / 8 / 6 / 3 之二十），只挡物理和元素伤害，每点 250 MRU，扣不起这件就不挡；护腿：移速 +0.075、起跳 +0.3、着火给抗火；配方照 1.10.2 代码配方"
  },
  {
   "old_id": "computer_boots",
@@ -4085,7 +4085,7 @@
   "en": "Computer Guy's Boots",
   "zh_legacy": "宅男之靴",
   "zh": "宅男靴子",
-  "notes": "宅男套装（Computer Guy's Suit，研究书 redSuit）：自动上台阶、免摔落。盔甲材料 Computeric（耐久系数 256，{10,30,20,10}，附魔 127），耐久 16384；自带 MRU 存储；MRU 抗性全 1。贴图 textures/special/armor/computer_layer_1/2。原作实现了神秘时代 IRevealer/IGoggles 等接口，不移植。legacy「宅男」是意译，保留。第八批（batch8.md §4.2、§6.5）：改用原版护甲属性（护甲 6 / 16 / 12 / 6、每件韧性 6、击退抗性 0.2，general.computer_armor），每件 +20 生命、胸甲 +40；有电时每件只挡自己那一份（3 / 8 / 6 / 3 之二十），只挡物理和元素伤害，每点 250 MRU，扣不起这件就不挡；靴子：免摔、登高 +0.6；配方照 1.10.2 代码配方"
+  "notes": "宅男套装（Computer Guy's Suit，研究书 redSuit）：自动上台阶、免摔落。盔甲材料 Computeric（耐久系数 256，{10,30,20,10}，附魔 127），耐久 16384；自带 MRU 存储；MRU 抗性全 1。贴图 textures/special/armor/computer_layer_1/2。原作实现了神秘时代 IRevealer/IGoggles 等接口，不移植。legacy「宅男」是意译，保留。移植后改用原版护甲属性（护甲 6 / 16 / 12 / 6、每件韧性 6、击退抗性 0.2，general.computer_armor），每件 +20 生命、胸甲 +40；有电时每件只挡自己那一份（3 / 8 / 6 / 3 之二十），只挡物理和元素伤害，每点 250 MRU，扣不起这件就不挡；靴子：免摔、登高 +0.6；配方照 1.10.2 代码配方"
  },
  {
   "old_id": "computerboard",
@@ -4113,7 +4113,7 @@
   "en": "Remote Orbital Strike",
   "zh_legacy": "远程轨道打击",
   "zh": "轨道打击遥控器",
-  "notes": "靠 MRU 驱动（ItemMRUGeneric 系，创造栏放空/满两份）；召唤 EntityOrbitalStrike。全息 Boss 10% 掉落。legacy「远程轨道打击」是动作不是物品名。第八批（batch8.md §4.3、§6.3）：伤害类型 essentialcraft5:orbital_strike 带攻击者（使用者），不改方块、不掉熔炼产物；跳过使用者、盟友、旁观者、盔甲架、村民和起了名字的；新加冷却 100 刻（general.orbital_remote.cooldown_ticks），伤害 128、每发 10 000 MRU、射程 32、延迟 60 刻照原作；Boss 掉率改 25%"
+  "notes": "靠 MRU 驱动（ItemMRUGeneric 系，创造栏放空/满两份）；召唤 EntityOrbitalStrike。全息 Boss 10% 掉落。legacy「远程轨道打击」是动作不是物品名。伤害类型 essentialcraft5:orbital_strike 带攻击者（使用者），不改方块、不掉熔炼产物；跳过使用者、盟友、旁观者、盔甲架、村民和起了名字的；新加冷却 100 刻（general.orbital_remote.cooldown_ticks），伤害 128、每发 10 000 MRU、射程 32、延迟 60 刻照原作；Boss 掉率改 25%"
  },
  {
   "old_id": "robocalypse",
@@ -4141,7 +4141,7 @@
   "en": "Divider's Gun",
   "zh_legacy": "分频枪",
   "zh": "二分枪",
-  "notes": "靠 MRU 驱动（ItemMRUGeneric 系，创造栏放空/满两份）（每发 5000 MRU）；射出 EntityDividerProjectile，命中目标生命减半（setHealth 类机制照原作不改）。全息 Boss 10% 掉落，进度「宇宙的数学」。legacy「分频枪」误译：Divider 指「除以二」（命中生命减半），和加减乘除四个全息核心同一梗。第八批（batch8.md §4.3、§6.3）：玩家射出的二分场只作用于敌对生物，不含射手、玩家、非敌对生物、起了名字的，默认不打 Boss（general.divider_gun.affect_bosses）；每个目标先过一次 0 伤害探测，领地放行才减半；弹丸打中生物就地展开；Boss 掉率改 25%"
+  "notes": "靠 MRU 驱动（ItemMRUGeneric 系，创造栏放空/满两份）（每发 5000 MRU）；射出 EntityDividerProjectile，命中目标生命减半（setHealth 类机制照原作不改）。全息 Boss 10% 掉落，进度「宇宙的数学」。legacy「分频枪」误译：Divider 指「除以二」（命中生命减半），和加减乘除四个全息核心同一梗。玩家射出的二分场只作用于敌对生物，不含射手、玩家、非敌对生物、起了名字的，默认不打 Boss（general.divider_gun.affect_bosses）；每个目标先过一次 0 伤害探测，领地放行才减半；弹丸打中生物就地展开；Boss 掉率改 25%"
  },
  {
   "old_id": "inventorygem",
@@ -4151,7 +4151,7 @@
   "class": "ItemInventoryGem",
   "tile": null,
   "status": "removed",
-  "reason": "P2 + P1：魔力仓库（MIM）的容器宝石（绑定无距离上限），随魔力仓库去掉。改变 D18，policy §3.1",
+  "reason": "魔力仓库（MIM）的容器宝石（绑定无距离上限），随魔力仓库去掉",
   "en": "Inventory Gem",
   "zh_legacy": "容器宝石",
   "zh": "容器宝石",
@@ -4207,7 +4207,7 @@
   "class": "ItemEC",
   "tile": null,
   "status": "removed",
-  "reason": "P1（改天气）：天气控制器的耗材，随天气控制器去掉；原作没有配方。policy §3.1",
+  "reason": "改天气：天气控制器的耗材，随天气控制器去掉；原作没有配方",
   "en": "Clearing Catalyst",
   "zh_legacy": null,
   "zh": "放晴催化剂",
@@ -4221,7 +4221,7 @@
   "class": "ItemEC",
   "tile": null,
   "status": "removed",
-  "reason": "P1（改天气）：天气控制器的耗材，随天气控制器去掉；原作没有配方。policy §3.1",
+  "reason": "改天气：天气控制器的耗材，随天气控制器去掉；原作没有配方",
   "en": "Raining Catalyst",
   "zh_legacy": null,
   "zh": "降雨催化剂",
@@ -4235,7 +4235,7 @@
   "class": "ItemEC",
   "tile": null,
   "status": "removed",
-  "reason": "P1（改天气）：天气控制器的耗材，随天气控制器去掉；原作没有配方。policy §3.1",
+  "reason": "改天气：天气控制器的耗材，随天气控制器去掉；原作没有配方",
   "en": "Thundering Catalyst",
   "zh_legacy": null,
   "zh": "雷暴催化剂",
@@ -4253,7 +4253,7 @@
   "en": "Infinite MRU Crystal",
   "zh_legacy": null,
   "zh": "无尽 MRU 晶体",
-  "notes": "EC5 新增：无尽道具（第六批 6b M5，registry/ECCreative；没有配方、只放创造栏，生存里照常能用）。无底的 MRU 储存物品（isStorage、isInfinite），MRUDrain 见到它就由它全付；饰品栏指环位（curios:ring）。贴图从 item/misc/mrucrystal 派生"
+  "notes": "EC5 新增：无尽道具（registry/ECCreative；没有配方、只放创造栏，生存里照常能用）。无底的 MRU 储存物品（isStorage、isInfinite），MRUDrain 见到它就由它全付；饰品栏指环位（curios:ring）。贴图从 item/misc/mrucrystal 派生"
  },
  {
   "old_id": null,
@@ -4267,7 +4267,7 @@
   "en": "Infinite Ward",
   "zh_legacy": null,
   "zh": "无尽护佑护符",
-  "notes": "EC5 新增：无尽道具（第六批 6b M5，registry/ECCreative；没有配方、只放创造栏，生存里照常能用）。带着时 UBMRU 补到 10 亿、矩阵损伤和海纳尔辐射保持 0，被击杀时 UBMRU 不被夺走；饰品栏项链位（curios:necklace）。贴图从 item/tools/charmlife 派生"
+  "notes": "EC5 新增：无尽道具（registry/ECCreative；没有配方、只放创造栏，生存里照常能用）。带着时 UBMRU 补到 10 亿、矩阵损伤和海纳尔辐射保持 0，被击杀时 UBMRU 不被夺走；饰品栏项链位（curios:necklace）。贴图从 item/tools/charmlife 派生"
  },
  {
   "old_id": null,
@@ -4281,7 +4281,7 @@
   "en": "Wind Horn",
   "zh_legacy": null,
   "zh": "风之号角",
-  "notes": "EC5 新增（第十批 batch10.md §5.5.2）：原版山羊角在风之符文上注风得到（要已受风之眷顾，默认 20 000 ESPE）；夜里在主世界或海纳尔露天吹响，召来一只大法师和几只随从，只盯吹号角的人，每次用掉一支"
+  "notes": "EC5 新增：原版山羊角在风之符文上注风得到（要已受风之眷顾，默认 20 000 ESPE）；夜里在主世界或海纳尔露天吹响，召来一只大法师和几只随从，只盯吹号角的人，每次用掉一支"
  },
  {
   "old_id": null,
@@ -4295,7 +4295,7 @@
   "en": "Ember Inlay",
   "zh_legacy": null,
   "zh": "余烬嵌片",
-  "notes": "EC5 新增（第十批 batch10.md §5.7.2）：两个不同的余烬 + 淡青宝石 + 注魔合金在工作台合成，NBT 记着这一对余烬；在铁砧上嵌进武器（别的模组的武器也行），打实以后触发这一对余烬的效果，只给效果、不加伤害。贴图是底图 + 两层按余烬染色"
+  "notes": "EC5 新增：两个不同的余烬 + 淡青宝石 + 注魔合金在工作台合成，NBT 记着这一对余烬；在铁砧上嵌进武器（别的模组的武器也行），打实以后触发这一对余烬的效果，只给效果、不加伤害。贴图是底图 + 两层按余烬染色"
  },
  {
   "old_id": null,
@@ -4309,7 +4309,7 @@
   "en": "Holographic Decoy Projector",
   "zh_legacy": null,
   "zh": "全息诱饵投影仪",
-  "notes": "EC5 新增（第十批 batch10.md §5.8.2）：MRU 物品（容量 20 000），右键在准星处投出使用者的全息分身，附近盯着使用者的敌对生物改去打它；分身（实体 holo_decoy）不存盘、每人同时一个"
+  "notes": "EC5 新增：MRU 物品（容量 20 000），右键在准星处投出使用者的全息分身，附近盯着使用者的敌对生物改去打它；分身（实体 holo_decoy）不存盘、每人同时一个"
  },
  {
   "old_id": null,
@@ -4323,7 +4323,7 @@
   "en": "Inquisitorium Coordinates",
   "zh_legacy": null,
   "zh": "审判庭坐标",
-  "notes": "EC5 新增（第十批 batch10.md §5.10.3）：故障核心在辐射仓里按核心上的目标平衡值解码得到，NBT 记着海纳尔里一处暗影腐化之地的坐标；在海纳尔里拿着时动作栏显示方向和距离，走到 32 格内打勾；是审判庭信标的原料"
+  "notes": "EC5 新增：故障核心在辐射仓里按核心上的目标平衡值解码得到，NBT 记着海纳尔里一处暗影腐化之地的坐标；在海纳尔里拿着时动作栏显示方向和距离，走到 32 格内打勾；是审判庭信标的原料"
  },
  {
   "old_id": null,
@@ -4337,7 +4337,7 @@
   "en": "Inquisitorium Chip",
   "zh_legacy": null,
   "zh": "审判庭芯片",
-  "notes": "EC5 新增（第十批 batch10.md §5.10.5）：审判庭哨兵必掉 1 个；空白模块的原料（D8 A），审判庭套装每件也要 1 个（D22 A）"
+  "notes": "EC5 新增：审判庭哨兵必掉 1 个；空白模块的原料，审判庭套装每件也要 1 个"
  },
  {
   "old_id": null,
@@ -4351,7 +4351,7 @@
   "en": "Blank Module",
   "zh_legacy": null,
   "zh": "空白模块",
-  "notes": "EC5 新增（第十批 batch10.md §4.3）：审判庭芯片 + 富神经元护板 ×2 + 逻辑核心 + 恶魔核心 ×2 + 虚空板 ×2 → 2 个；六块宅男套装模块的底料，本身没有效果"
+  "notes": "EC5 新增：审判庭芯片 + 富神经元护板 ×2 + 逻辑核心 + 恶魔核心 ×2 + 虚空板 ×2 → 2 个；六块宅男套装模块的底料，本身没有效果"
  },
  {
   "old_id": null,
@@ -4365,7 +4365,7 @@
   "en": "Rewind Module",
   "zh_legacy": null,
   "zh": "回溯模块",
-  "notes": "EC5 新增（第十批 batch10.md §5.11.1）：宅男套装头盔模块；受到致命一击时退回约 5 秒前站过的地方，生命回到当时的数，冷却 5 分钟，每次 5 万 MRU 另加矩阵损伤"
+  "notes": "EC5 新增：宅男套装头盔模块；受到致命一击时退回约 5 秒前站过的地方，生命回到当时的数，冷却 5 分钟，每次 5 万 MRU 另加矩阵损伤"
  },
  {
   "old_id": null,
@@ -4379,7 +4379,7 @@
   "en": "Matrix Filter Module",
   "zh_legacy": null,
   "zh": "矩阵过滤模块",
-  "notes": "EC5 新增（第十批 batch10.md §5.11.2）：宅男套装头盔模块；有害的状态效果加不到身上，改记矩阵损伤，每拦一个另扣 MRU"
+  "notes": "EC5 新增：宅男套装头盔模块；有害的状态效果加不到身上，改记矩阵损伤，每拦一个另扣 MRU"
  },
  {
   "old_id": null,
@@ -4393,7 +4393,7 @@
   "en": "Matrix Shunt Module",
   "zh_legacy": null,
   "zh": "矩阵分流模块",
-  "notes": "EC5 新增（第十批 batch10.md §5.11.3）：宅男套装胸甲模块；魔法伤害的一半不扣血，改记矩阵损伤"
+  "notes": "EC5 新增：宅男套装胸甲模块；魔法伤害的一半不扣血，改记矩阵损伤"
  },
  {
   "old_id": null,
@@ -4407,7 +4407,7 @@
   "en": "Accumulator Module",
   "zh_legacy": null,
   "zh": "累加器模块",
-  "notes": "EC5 新增（第十批 batch10.md §5.12.1）：宅男套装胸甲模块；打进对方无敌帧、被整下吞掉的伤害记账，下一下真打实时一起结算，最多翻一倍"
+  "notes": "EC5 新增：宅男套装胸甲模块；打进对方无敌帧、被整下吞掉的伤害记账，下一下真打实时一起结算，最多翻一倍"
  },
  {
   "old_id": null,
@@ -4421,7 +4421,7 @@
   "en": "Shred Module",
   "zh_legacy": null,
   "zh": "削减模块",
-  "notes": "EC5 新增（第十批 batch10.md §5.12.2）：宅男套装胸甲模块；打实的每一下给目标叠一层破甲，最多 5 层"
+  "notes": "EC5 新增：宅男套装胸甲模块；打实的每一下给目标叠一层破甲，最多 5 层"
  },
  {
   "old_id": null,
@@ -4435,7 +4435,7 @@
   "en": "Phase Anchor Module",
   "zh_legacy": null,
   "zh": "相位锚模块",
-  "notes": "EC5 新增（第十批 batch10.md §5.12.3）：宅男套装护腿或靴子模块；每秒耗电，周围的敌对生物不能瞬移，最近互相打实过的玩家扔不了末影珍珠、吃不了紫颂果逃走"
+  "notes": "EC5 新增：宅男套装护腿或靴子模块；每秒耗电，周围的敌对生物不能瞬移，最近互相打实过的玩家扔不了末影珍珠、吃不了紫颂果逃走"
  },
  {
   "old_id": null,
@@ -4449,7 +4449,7 @@
   "en": "Attraction Module",
   "zh_legacy": null,
   "zh": "吸附模块",
-  "notes": "EC5 新增（第十二批 batch12.md §4.7）：宅男套装护腿模块；每秒耗电，把身边没人扔的掉落物和经验球往身上推，保护照磁化法杖"
+  "notes": "EC5 新增：宅男套装护腿模块；每秒耗电，把身边没人扔的掉落物和经验球往身上推，保护照磁化法杖"
  },
  {
   "old_id": null,
@@ -4463,7 +4463,7 @@
   "en": "Stride Module",
   "zh_legacy": null,
   "zh": "攀行模块",
-  "notes": "EC5 新增（第十二批 batch12.md §4.7）：宅男套装靴子模块；每秒耗电，步高加到 1.6 格"
+  "notes": "EC5 新增：宅男套装靴子模块；每秒耗电，步高加到 1.6 格"
  },
  {
   "old_id": null,
@@ -4477,7 +4477,7 @@
   "en": "Steady Hand Module",
   "zh_legacy": null,
   "zh": "稳手模块",
-  "notes": "EC5 新增（第十二批 batch12.md §4.7）：宅男套装护腿或靴子模块；不耗电，悬空、头在水里时挖掘不减慢"
+  "notes": "EC5 新增：宅男套装护腿或靴子模块；不耗电，悬空、头在水里时挖掘不减慢"
  },
  {
   "old_id": null,
@@ -4491,7 +4491,7 @@
   "en": "Veil Module",
   "zh_legacy": null,
   "zh": "隐匿模块",
-  "notes": "EC5 新增（第十二批 batch12.md §4.7）：宅男套装头盔模块；每秒耗电，怪物发现你的距离缩短，对玩家无效"
+  "notes": "EC5 新增：宅男套装头盔模块；每秒耗电，怪物发现你的距离缩短，对玩家无效"
  },
  {
   "old_id": null,
@@ -4505,7 +4505,7 @@
   "en": "Inquisitorium Sentinel Spawn Egg",
   "zh_legacy": null,
   "zh": "审判庭哨兵刷怪蛋",
-  "notes": "EC5 新增（第十批 batch10.md §5.10.5）：审判庭哨兵的刷怪蛋，只放创造栏（哨兵正常由审判庭信标召出）"
+  "notes": "EC5 新增：审判庭哨兵的刷怪蛋，只放创造栏（哨兵正常由审判庭信标召出）"
  },
  {
   "old_id": null,
@@ -4519,7 +4519,7 @@
   "en": "Fragments of Essence",
   "zh_legacy": null,
   "zh": "源质残卷",
-  "notes": "EC5 新增（第十二批 batch12.md §4.1）：先辈留下的书，NBT Volume 0～6 = 序、卷一～卷六；上古遗迹、海纳尔城塔与墓穴的箱子和审判庭哨兵掉落，读过解锁手册「古卷」的一篇，集齐永久加 MRU 腐化 / 海纳尔辐射抗性"
+  "notes": "EC5 新增：先辈留下的书，NBT Volume 0～6 = 序、卷一～卷六；上古遗迹、海纳尔城塔与墓穴的箱子和审判庭哨兵掉落，读过解锁手册「古卷」的一篇，集齐永久加 MRU 腐化 / 海纳尔辐射抗性"
  },
  {
   "old_id": null,
@@ -4533,7 +4533,7 @@
   "en": "Ley Detector",
   "zh_legacy": null,
   "zh": "地脉探测仪",
-  "notes": "EC5 新增（第十二批 batch12.md §4.3）：第十一章以后的找矿工具，自带 MRU；右键花 MRU 扫一次周围的矿，轮廓只画在使用者自己的屏幕上（扫描在客户端，服务端只扣费、冷却、给本人发一个包），潜行右键切换「全部矿石 / 只看贵重」"
+  "notes": "EC5 新增：第十一章以后的找矿工具，自带 MRU；右键花 MRU 扫一次周围的矿，轮廓只画在使用者自己的屏幕上（扫描在客户端，服务端只扣费、冷却、给本人发一个包），潜行右键切换「全部矿石 / 只看贵重」"
  },
  {
   "old_id": null,
@@ -4547,7 +4547,7 @@
   "en": "Homeward Compass",
   "zh_legacy": null,
   "zh": "归途罗盘",
-  "notes": "EC5 新增（第十二批 batch12.md §4.5）：第十三章以后的回家工具；潜行右键方块记一个归途点，按住右键引导 5 秒传回去，MRU 全从身上的储存物品扣；有战斗锁、走开 / 受伤打断、冷却，不能从别的维度传进海纳尔"
+  "notes": "EC5 新增：第十三章以后的回家工具；潜行右键方块记一个归途点，按住右键引导 5 秒传回去，MRU 全从身上的储存物品扣；有战斗锁、走开 / 受伤打断、冷却，不能从别的维度传进海纳尔"
  },
  {
   "old_id": null,
@@ -4561,7 +4561,7 @@
   "en": "Essential Pickaxe",
   "zh_legacy": null,
   "zh": "源质镐",
-  "notes": "EC5 新增（第十二批 batch12.md §4.4）：第十三章以后的主力镐，自带 MRU、不会损坏；按挖的那一面连带挖 3×3，每格是玩家本人的一次真拆方块，推迟到 tick 末尾、成功才扣费，潜行只挖一格"
+  "notes": "EC5 新增：第十三章以后的主力镐，自带 MRU、不会损坏；按挖的那一面连带挖 3×3，每格是玩家本人的一次真拆方块，推迟到 tick 末尾、成功才扣费，潜行只挖一格"
  },
  {
   "old_id": null,
@@ -4575,7 +4575,7 @@
   "en": "Essential Axe",
   "zh_legacy": null,
   "zh": "源质斧",
-  "notes": "EC5 新增（第十二批 batch12.md §4.4）：第十三章以后的主力斧，自带 MRU、不会损坏；砍一根原木把整棵天然树（周围有天然树叶，最多 128 根）分几刻砍倒，每根是玩家本人的一次真拆方块，成功才扣费，潜行只砍一根"
+  "notes": "EC5 新增：第十三章以后的主力斧，自带 MRU、不会损坏；砍一根原木把整棵天然树（周围有天然树叶，最多 128 根）分几刻砍倒，每根是玩家本人的一次真拆方块，成功才扣费，潜行只砍一根"
  },
  {
   "old_id": null,
@@ -4589,7 +4589,7 @@
   "en": "Condensed Matrix",
   "zh_legacy": null,
   "zh": "凝结矩阵",
-  "notes": "EC5 新增（第十三批 batch13.md §3.5）：富集仓的凝结分支——平衡值在 0.8~1.2、外壳里魔力 / 淡青护板合计 ≥ 8 块、有生效的稳定器、关着存量 ≥ 1.5 万的聚集体、仓里存着 5 万 MRU 时，900 秒把聚集体和 5 万 MRU 凝成一个，出在仓内正中；四阶起的矩阵阶祭品"
+  "notes": "EC5 新增：富集仓的凝结分支——平衡值在 0.8~1.2、外壳里魔力 / 淡青护板合计 ≥ 8 块、有生效的稳定器、关着存量 ≥ 1.5 万的聚集体、仓里存着 5 万 MRU 时，900 秒把聚集体和 5 万 MRU 凝成一个，出在仓内正中；四阶起的矩阵阶祭品"
  },
  {
   "old_id": null,
@@ -4603,7 +4603,7 @@
   "en": "Verdict Blade",
   "zh_legacy": null,
   "zh": "裁决之刃",
-  "notes": "EC5 新增（第十三批 batch13.md §4.4，D11 A）：近战毕业武器，同调 2 阶的余烬元素剑在魔力工作台升格而来，保留元素、余烬、附魔，带一半同调度；攻击 = 余烬剑原值 + 6、自带 5 万 MRU、不掉耐久；「裁断」打实后按目标最大生命补一下（首领并进同一下），2 阶解锁「断罪」（按住右键 1 秒松开打周围敌对生物），同调最高 5 阶"
+  "notes": "EC5 新增：近战毕业武器，同调 2 阶的余烬元素剑在魔力工作台升格而来，保留元素、余烬、附魔，带一半同调度；攻击 = 余烬剑原值 + 6、自带 5 万 MRU、不掉耐久；「裁断」打实后按目标最大生命补一下（首领并进同一下），2 阶解锁「断罪」（按住右键 1 秒松开打周围敌对生物），同调最高 5 阶"
  },
  {
   "old_id": null,
@@ -4617,7 +4617,7 @@
   "en": "Ancient Core",
   "zh_legacy": null,
   "zh": "上古晶核",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3.1、§5.4）：聚能魔像必掉 1 个（13e 的废城守望者、渊潮领主也掉），没有补充来源；装备同调升阶的材料（魔力防护 2 阶、虚空 4 阶、裁决之刃 4 阶、宅男 4 阶）。13c 预备注册，贴图暂用元素核心换色"
+  "notes": "EC5 新增：聚能魔像必掉 1 个（废城守望者、渊潮领主也掉），没有补充来源；装备同调升阶的材料（魔力防护 2 阶、虚空 4 阶、裁决之刃 4 阶、宅男 4 阶）。注册，贴图暂用元素核心换色"
  },
  {
   "old_id": null,
@@ -4631,7 +4631,7 @@
   "en": "Matrix Crystal",
   "zh_legacy": null,
   "zh": "矩阵结晶",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3.2、§5.4）：矩阵之影掉，召唤者拿 1 + ⌊转进去的矩阵损伤 / 24 000⌋ 个、别的参战者各 1 个，没有补充来源；升阶材料（风之 2 阶、审判庭 4 阶、裁决之刃升格）。13c 预备注册，贴图暂用 MRU 水晶换色"
+  "notes": "EC5 新增：矩阵之影掉，召唤者拿 1 + ⌊转进去的矩阵损伤 / 24 000⌋ 个、别的参战者各 1 个，没有补充来源；升阶材料（风之 2 阶、审判庭 4 阶、裁决之刃升格）。注册，贴图暂用 MRU 水晶换色"
  },
  {
   "old_id": null,
@@ -4645,7 +4645,7 @@
   "en": "Matrix Conduit",
   "zh_legacy": null,
   "zh": "矩阵导流符",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3.2）：召唤矩阵之影的道具（13c-M4）：手持右键自己能动的、≥ 1 档的灵魂五芒星中心块，召唤者矩阵损伤 ≥ 18 000；魔力工作台合成（中心 MRU 共鸣水晶，四角暗黑灵魂物质、任意矩阵投影、淡青宝石、米斯莱板，2 万 MRU）；失败时掉回"
+  "notes": "EC5 新增：召唤矩阵之影的道具：手持右键自己能动的、≥ 1 档的灵魂五芒星中心块，召唤者矩阵损伤 ≥ 18 000；魔力工作台合成（中心 MRU 共鸣水晶，四角暗黑灵魂物质、任意矩阵投影、淡青宝石、米斯莱板，2 万 MRU）；失败时掉回"
  },
  {
   "old_id": null,
@@ -4659,7 +4659,7 @@
   "en": "Elemental Wisp Spawn Egg",
   "zh_legacy": null,
   "zh": "元素游灵刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：元素游灵 的刷怪蛋（13c-M1），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：元素游灵 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4673,7 +4673,7 @@
   "en": "Matrix Wraith Spawn Egg",
   "zh_legacy": null,
   "zh": "矩阵游魂刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：矩阵游魂 的刷怪蛋（13c-M1），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：矩阵游魂 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4687,7 +4687,7 @@
   "en": "MRU Golem Spawn Egg",
   "zh_legacy": null,
   "zh": "聚能魔像刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3.1）：聚能魔像 的刷怪蛋（13c-M2），只放创造栏（policy §4.7），点刷怪笼不改类型（同全息投影）"
+  "notes": "EC5 新增：聚能魔像 的刷怪蛋，只放创造栏，点刷怪笼不改类型（同全息投影）"
  },
  {
   "old_id": null,
@@ -4701,7 +4701,7 @@
   "en": "Nether Imp Spawn Egg",
   "zh_legacy": null,
   "zh": "炼狱小鬼刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：炼狱小鬼 的刷怪蛋（13c-M3），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：炼狱小鬼 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4715,7 +4715,7 @@
   "en": "Void Stalker Spawn Egg",
   "zh_legacy": null,
   "zh": "虚空潜行者刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：虚空潜行者 的刷怪蛋（13c-M3），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：虚空潜行者 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4729,7 +4729,7 @@
   "en": "Matrix Specter Spawn Egg",
   "zh_legacy": null,
   "zh": "矩阵之影刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3.2）：矩阵之影 的刷怪蛋（13c-M4），只放创造栏（policy §4.7），点刷怪笼不改类型（同全息投影）"
+  "notes": "EC5 新增：矩阵之影 的刷怪蛋，只放创造栏，点刷怪笼不改类型（同全息投影）"
  },
  {
   "old_id": null,
@@ -4743,7 +4743,7 @@
   "en": "Ley Crystal",
   "zh_legacy": null,
   "zh": "地脉结晶",
-  "notes": "EC5 新增（第十三批 batch13.md §6.1、§6.6）：全海纳尔通用的特产，地脉喷口空手右键收、地脉风暴的落晶；风之护甲 3 阶、勘测图、宝库锁孔、特产标签。13d 预备注册（ECHoannaMaterials），贴图暂用 MRU 水晶换色"
+  "notes": "EC5 新增：全海纳尔通用的特产，地脉喷口空手右键收、地脉风暴的落晶；风之护甲 3 阶、勘测图、宝库锁孔、特产标签。注册（ECHoannaMaterials），贴图暂用 MRU 水晶换色"
  },
  {
   "old_id": null,
@@ -4757,7 +4757,7 @@
   "en": "Radiant Crystal",
   "zh_legacy": null,
   "zh": "辐晶",
-  "notes": "EC5 新增（第十三批 batch13.md §6.1）：恐惧之地辐射热点里的辐晶簇挖出来的，挖一块剂量 +1 500 × max(易伤, 0.5)；虚空 2 阶、特产标签。13d 预备注册（ECHoannaMaterials）"
+  "notes": "EC5 新增：恐惧之地辐射热点里的辐晶簇挖出来的，挖一块剂量 +1 500 × max(易伤, 0.5)；虚空 2 阶、特产标签。注册（ECHoannaMaterials）"
  },
  {
   "old_id": null,
@@ -4771,7 +4771,7 @@
   "en": "Tide Crystal",
   "zh_legacy": null,
   "zh": "潮晶",
-  "notes": "EC5 新增（第十三批 batch13.md §6.1）：魔力腐化之地的潮晶芽长满（只在大潮夜长）右键收；宅男 2 阶（主线）、渊潮领主召唤、特产标签。13d 预备注册（ECHoannaMaterials）"
+  "notes": "EC5 新增：魔力腐化之地的潮晶芽长满（只在大潮夜长）右键收；宅男 2 阶（主线）、渊潮领主召唤、特产标签。注册（ECHoannaMaterials）"
  },
  {
   "old_id": null,
@@ -4785,7 +4785,7 @@
   "en": "Umbral Crystal",
   "zh_legacy": null,
   "zh": "影晶",
-  "notes": "EC5 新增（第十三批 batch13.md §6.1）：暗影腐化之地的影晶簇成熟时右键收（夜里或黑暗天灾中 1~2），残簇会长回；第二十二章主线、宅男 5 阶、裁决之刃 5 阶、特产标签。13d 预备注册（ECHoannaMaterials）"
+  "notes": "EC5 新增：暗影腐化之地的影晶簇成熟时右键收（夜里或黑暗天灾中 1~2），残簇会长回；第二十二章主线、宅男 5 阶、裁决之刃 5 阶、特产标签。注册（ECHoannaMaterials）"
  },
  {
   "old_id": null,
@@ -4799,7 +4799,7 @@
   "en": "Aberrant Residue",
   "zh_legacy": null,
   "zh": "异变残质",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2、§6.6）：海纳尔八种本地怪的常见掉落（fair_kill + hoanna_common），巢穴奖励 2~4；虚空 / 审判庭 3 阶、裁决之刃 2 阶。13d 预备注册（ECMobDrops）"
+  "notes": "EC5 新增：海纳尔八种本地怪的常见掉落（fair_kill + hoanna_common），巢穴奖励 2~4；虚空 / 审判庭 3 阶、裁决之刃 2 阶。注册（ECMobDrops）"
  },
  {
   "old_id": null,
@@ -4813,7 +4813,7 @@
   "en": "Aberrant Heart",
   "zh_legacy": null,
   "zh": "异变之心",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2、§6.6）：海纳尔本地怪的精英约 50% 掉、巢穴奖励每人 1；虚空 / 审判庭 / 宅男 3 阶、裁决之刃 3 阶、渊潮领主召唤（13e）。13d 预备注册（ECMobDrops）"
+  "notes": "EC5 新增：海纳尔本地怪的精英约 50% 掉、巢穴奖励每人 1；虚空 / 审判庭 / 宅男 3 阶、裁决之刃 3 阶、渊潮领主召唤。注册（ECMobDrops）"
  },
  {
   "old_id": null,
@@ -4827,7 +4827,7 @@
   "en": "Abyssal Salt",
   "zh_legacy": null,
   "zh": "渊盐",
-  "notes": "EC5 新增（第十三批 batch13.md §6.3）：铲子挖海纳尔之海的渊盐结壳得到，吃下清剂量 20%（3 000~12 000），冷却 12 000 刻、饥饿 I 30 秒；特产标签。13d 预备注册空壳（ECHoannaSurvey），13d-H3 做了吃的效果（item/AbyssalSaltItem）"
+  "notes": "EC5 新增：铲子挖海纳尔之海的渊盐结壳得到，吃下清剂量 20%（3 000~12 000），冷却 12 000 刻、饥饿 I 30 秒；特产标签。注册（ECHoannaSurvey），吃的效果在 item/AbyssalSaltItem"
  },
  {
   "old_id": null,
@@ -4841,7 +4841,7 @@
   "en": "Torn Survey Map",
   "zh_legacy": null,
   "zh": "残破勘测图",
-  "notes": "EC5 新增（第十三批 batch13.md §6.3）：海纳尔城塔 / 墓穴箱子另一池（random_chance 0.12）、13e 宝库奖励 30%；3 张 + 1 地脉结晶合成海纳尔勘测图。13d-H3 已注册（registry/ECHoannaSurvey，item/TornSurveyMapItem）"
+  "notes": "EC5 新增：海纳尔城塔 / 墓穴箱子另一池（random_chance 0.12）、宝库奖励 30%；3 张 + 1 地脉结晶合成海纳尔勘测图。已注册（registry/ECHoannaSurvey，item/TornSurveyMapItem）"
  },
  {
   "old_id": null,
@@ -4855,7 +4855,7 @@
   "en": "Hoanna Survey Map",
   "zh_legacy": null,
   "zh": "海纳尔勘测图",
-  "notes": "EC5 新增（第十三批 batch13.md §6.3）：海纳尔里右键找最近一处结构并绑定（宝库 → 沉城 → 前哨 → 城镇，没注册的种类跳过），动作栏写方向距离，夜里有光柱；到 24 格内记进跳过表。13d-H3 已注册（registry/ECHoannaSurvey，item/HoannaSurveyMapItem）"
+  "notes": "EC5 新增：海纳尔里右键找最近一处结构并绑定（宝库 → 沉城 → 前哨 → 城镇，没注册的种类跳过），动作栏写方向距离，夜里有光柱；到 24 格内记进跳过表。已注册（registry/ECHoannaSurvey，item/HoannaSurveyMapItem）"
  },
  {
   "old_id": null,
@@ -4869,7 +4869,7 @@
   "en": "Frostbitten Spawn Egg",
   "zh_legacy": null,
   "zh": "霜蚀者刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：霜蚀者 的刷怪蛋（13d-N1 注册），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：霜蚀者 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4883,7 +4883,7 @@
   "en": "Mana Prism Spawn Egg",
   "zh_legacy": null,
   "zh": "浮游棱晶刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：浮游棱晶 的刷怪蛋（13d-N1 注册），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：浮游棱晶 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4897,7 +4897,7 @@
   "en": "Remnant Scavenger Spawn Egg",
   "zh_legacy": null,
   "zh": "遗民拾荒者刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：遗民拾荒者 的刷怪蛋（13d-N1 注册），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：遗民拾荒者 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4911,7 +4911,7 @@
   "en": "Chaos Aberration Spawn Egg",
   "zh_legacy": null,
   "zh": "混沌畸变体刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：混沌畸变体 的刷怪蛋（13d-N2 注册），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：混沌畸变体 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4925,7 +4925,7 @@
   "en": "Ember Spirit Spawn Egg",
   "zh_legacy": null,
   "zh": "余烬灵刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：余烬灵 的刷怪蛋（13d-N2 注册），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：余烬灵 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4939,7 +4939,7 @@
   "en": "Abyssal Eel Spawn Egg",
   "zh_legacy": null,
   "zh": "渊鳗刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：渊鳗 的刷怪蛋（13d-N2 注册），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：渊鳗 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4953,7 +4953,7 @@
   "en": "Inquisitorium Patroller Spawn Egg",
   "zh_legacy": null,
   "zh": "审判庭巡卫刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：审判庭巡卫 的刷怪蛋（13d-N3 注册），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：审判庭巡卫 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4967,7 +4967,7 @@
   "en": "Catacomb Revenant Spawn Egg",
   "zh_legacy": null,
   "zh": "墓穴守灵刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.2）：墓穴守灵 的刷怪蛋（13d-N3 注册），只放创造栏（policy §4.7），可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
+  "notes": "EC5 新增：墓穴守灵 的刷怪蛋，只放创造栏，可以改刷怪笼（来源算刷怪笼，关键掉落全拿不到）"
  },
  {
   "old_id": null,
@@ -4981,7 +4981,7 @@
   "en": "Elder Remnant",
   "zh_legacy": null,
   "zh": "先辈残核",
-  "notes": "EC5 新增（第十三批 batch13.md §4.5、§6.4）：封印宝库核心每人每座必给 1 个（解开名单上的人）；宅男 3 阶、裁决之刃 3 阶的料（取代兜底的虚空核心）。13e 预备注册（registry/ECSealedVault，MobMaterialItem），奖励 13e-S1"
+  "notes": "EC5 新增：封印宝库核心每人每座必给 1 个（解开名单上的人）；宅男 3 阶、裁决之刃 3 阶的料（取代兜底的虚空核心）。注册（registry/ECSealedVault，MobMaterialItem）"
  },
  {
   "old_id": null,
@@ -4995,7 +4995,7 @@
   "en": "Shade Core",
   "zh_legacy": null,
   "zh": "暗影核心",
-  "notes": "EC5 新增（第十三批 batch13.md §3.5）：富集仓坍缩第三分支（暗影地点 + 外壳里 ≥ 4 个影晶、10 万 MRU、1 800 秒）产出；暗渎水晶柱、天灾信标、八 / 九阶祭品。13e 预备注册（registry/ECShade），产出 13e-C5"
+  "notes": "EC5 新增：富集仓坍缩第三分支（暗影地点 + 外壳里 ≥ 4 个影晶、10 万 MRU、1 800 秒）产出；暗渎水晶柱、天灾信标、八 / 九阶祭品。注册（registry/ECShade）"
  },
  {
   "old_id": null,
@@ -5009,7 +5009,7 @@
   "en": "Demon's Oath",
   "zh_legacy": null,
   "zh": "恶魔之誓",
-  "notes": "EC5 新增（第十三批 batch13.md §3.4）：契约之誉 70「挚契」时潜行拿 16 个影晶右键恶魔立誓得 1 个；天灾信标要它。13e 预备注册（registry/ECShade），立誓 13e-C5"
+  "notes": "EC5 新增：契约之誉 70「挚契」时潜行拿 16 个影晶右键恶魔立誓得 1 个；天灾信标要它。注册（registry/ECShade）"
  },
  {
   "old_id": null,
@@ -5023,7 +5023,7 @@
   "en": "Calamity Beacon",
   "zh_legacy": null,
   "zh": "天灾信标",
-  "notes": "EC5 新增（第十三批 batch13.md §2.5、§5.3.5）：右键海纳尔地面召唤天灾之心（八阶门、天灾窗口）；打倒后变空回到手里，再召吃 2 个暗影核心。13e 预备注册（registry/ECCalamityHeart，item/CalamityBeaconItem），召唤 13e-B、配方 13e-C5"
+  "notes": "EC5 新增：右键海纳尔地面召唤天灾之心（八阶门、天灾窗口）；打倒后变空回到手里，再召吃 2 个暗影核心。注册（registry/ECCalamityHeart，item/CalamityBeaconItem）"
  },
  {
   "old_id": null,
@@ -5037,7 +5037,7 @@
   "en": "Calamity Remnant",
   "zh_legacy": null,
   "zh": "天灾残核",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3.5、§5.4）：天灾之心每名参战者（≥ 10%）1 个、每人第一次打倒 +1；九阶祭品、宅男 / 裁决之刃 5 阶。主线唯一的怪物材料。13e 预备注册（registry/ECCalamityHeart），掉落 13e-B"
+  "notes": "EC5 新增：天灾之心每名参战者（≥ 10%）1 个、每人第一次打倒 +1；九阶祭品、宅男 / 裁决之刃 5 阶。主线唯一的怪物材料。注册（registry/ECCalamityHeart）"
  },
  {
   "old_id": null,
@@ -5051,7 +5051,7 @@
   "en": "Ruin Watcher Spawn Egg",
   "zh_legacy": null,
   "zh": "废城守望者刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3）：废城守望者 的刷怪蛋（13e 预备注册，registry/ECTownSentry），只放创造栏（policy §4.7），点刷怪笼不改类型（同全息投影）"
+  "notes": "EC5 新增：废城守望者 的刷怪蛋（registry/ECTownSentry），只放创造栏，点刷怪笼不改类型（同全息投影）"
  },
  {
   "old_id": null,
@@ -5065,7 +5065,7 @@
   "en": "Abyssal Tidelord Spawn Egg",
   "zh_legacy": null,
   "zh": "渊潮领主刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3）：渊潮领主 的刷怪蛋（13e 预备注册，registry/ECSunkenDistrict），只放创造栏（policy §4.7），点刷怪笼不改类型（同全息投影）"
+  "notes": "EC5 新增：渊潮领主 的刷怪蛋（registry/ECSunkenDistrict），只放创造栏，点刷怪笼不改类型（同全息投影）"
  },
  {
   "old_id": null,
@@ -5079,7 +5079,7 @@
   "en": "Heart of Calamity Spawn Egg",
   "zh_legacy": null,
   "zh": "天灾之心刷怪蛋",
-  "notes": "EC5 新增（第十三批 batch13.md §5.3）：天灾之心 的刷怪蛋（13e 预备注册，registry/ECCalamityHeart），只放创造栏（policy §4.7），点刷怪笼不改类型（同全息投影）"
+  "notes": "EC5 新增：天灾之心 的刷怪蛋（registry/ECCalamityHeart），只放创造栏，点刷怪笼不改类型（同全息投影）"
  },
  {
   "old_id": null,
@@ -5093,7 +5093,7 @@
   "en": "Paving Wand",
   "zh_legacy": null,
   "zh": "铺设魔杖",
-  "notes": "EC5 新增（建筑魔杖升级第 2 批，tools/plan/builder_upgrade.md §2.1）：建筑魔杖的一阶，只有填充模式，形状两点 / 铺面 / 直线（默认铺面），一次至多 256 格（配置 general.builder.paver.*）；放进建筑魔杖的配方顶替一个白名单过滤器升成二阶，NBT 和 MRU 整份带过去。三阶不是新物品：5 个模式物品在魔力工作台升格后 NBT 写 builder_tier = 3，名字叫「建筑魔杖·升格（模式）」（语言键 item.essentialcraft5.magical_builder_<模式>.ascended）"
+  "notes": "EC5 新增：建筑魔杖的一阶，只有填充模式，形状两点 / 铺面 / 直线（默认铺面），一次至多 256 格（配置 general.builder.paver.*）；放进建筑魔杖的配方顶替一个白名单过滤器升成二阶，NBT 和 MRU 整份带过去。三阶不是新物品：5 个模式物品在魔力工作台升格后 NBT 写 builder_tier = 3，名字叫「建筑魔杖·升格（模式）」（语言键 item.essentialcraft5.magical_builder_<模式>.ascended）"
  },
  {
   "old_id": null,
@@ -5107,7 +5107,7 @@
   "en": "Range Module",
   "zh_legacy": null,
   "zh": "扩域模块",
-  "notes": "EC5 新增（建筑魔杖升级第 2 批，tools/plan/builder_upgrade.md §2.2）：建筑魔杖模块，一次的格数 ×2、铺面 / 直线边长 ×1.4（向下取整），仍不超过 hard_max_volume；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
+  "notes": "EC5 新增：建筑魔杖模块，一次的格数 ×2、铺面 / 直线边长 ×1.4（向下取整），仍不超过 hard_max_volume；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
  },
  {
   "old_id": null,
@@ -5121,7 +5121,7 @@
   "en": "Haste Module",
   "zh_legacy": null,
   "zh": "疾工模块",
-  "notes": "EC5 新增（建筑魔杖升级第 2 批，tools/plan/builder_upgrade.md §2.2）：建筑魔杖模块，每刻格数上限 ×2（仍受全服每刻格数和耗时预算限制）；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
+  "notes": "EC5 新增：建筑魔杖模块，每刻格数上限 ×2（仍受全服每刻格数和耗时预算限制）；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
  },
  {
   "old_id": null,
@@ -5135,7 +5135,7 @@
   "en": "Efficiency Module",
   "zh_legacy": null,
   "zh": "节能模块",
-  "notes": "EC5 新增（建筑魔杖升级第 2 批，tools/plan/builder_upgrade.md §2.2）：建筑魔杖模块，每格 MRU ×0.6（向下取整，三阶先 ×0.8 再 ×0.6）；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
+  "notes": "EC5 新增：建筑魔杖模块，每格 MRU ×0.6（向下取整，三阶先 ×0.8 再 ×0.6）；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
  },
  {
   "old_id": null,
@@ -5149,7 +5149,7 @@
   "en": "Reach Module",
   "zh_legacy": null,
   "zh": "远域模块",
-  "notes": "EC5 新增（建筑魔杖升级第 2 批，tools/plan/builder_upgrade.md §2.2）：建筑魔杖模块，施工距离 +32；铺面、沿面的远距离瞄准（48 格）在后面的小批做；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
+  "notes": "EC5 新增：建筑魔杖模块，施工距离 +32；铺面、沿面的远距离瞄准（48 格）在后面的小批做；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
  },
  {
   "old_id": null,
@@ -5163,7 +5163,7 @@
   "en": "Mixing Module",
   "zh_legacy": null,
   "zh": "混铺模块",
-  "notes": "EC5 新增（建筑魔杖升级第 2 批，tools/plan/builder_upgrade.md §2.2）：建筑魔杖模块，最多 4 种方块按比例铺（效果在后面的小批做，现在只占槽）；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
+  "notes": "EC5 新增：建筑魔杖模块，最多 4 种方块按比例铺（效果在后面的小批做，现在只占槽）；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
  },
  {
   "old_id": null,
@@ -5177,6 +5177,6 @@
   "en": "Salvage Module",
   "zh_legacy": null,
   "zh": "回收模块",
-  "notes": "EC5 新增（建筑魔杖升级第 2 批，tools/plan/builder_upgrade.md §2.2）：建筑魔杖模块，拆下的先塞进背包类随身容器，可设丢弃清单；一阶装不上（效果在后面的小批做，现在只占槽）；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
+  "notes": "EC5 新增：建筑魔杖模块，拆下的先塞进背包类随身容器，可设丢弃清单；一阶装不上（效果在后面的小批做，现在只占槽）；在工作台里和建筑魔杖或铺设魔杖合在一起装上（特殊配方 builder_module_install），拆走魔杖的操作包，装上的存在 NBT builder_modules；倍率在配置 general.builder.modules.*"
  }
 ]

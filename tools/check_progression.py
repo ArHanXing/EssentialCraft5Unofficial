@@ -11,7 +11,7 @@
     - 世界生成：NeoForge 群系修改器（矿、聚集体遗迹、刷怪）、海纳尔的群系（地物、刷怪）、地表规则、结构集
     - 标签：本模组 main + generated，原版和 NeoForge 的标签从工程的 neoforge/build/moddev/artifacts 或 Gradle 缓存里的 jar 读（找不到 jar 时原版 / NeoForge 标签按「有东西」算并给出警告）
     - 恶魔交易池 data/*/demon_trades
-    - 矩阵阶 data/*/matrix_ranks/rank_<n>.json（第十三批 13a，batch13.md §2.7、§3.1.3）：每阶一条规则，
+    - 矩阵阶 data/*/matrix_ranks/rank_<n>.json：每阶一条规则，
       要上一阶 + 淬炼台 + 灵魂石 + 祭品 + 能量（UBMRU / MRU / 五芒星的 ESPE）+ 站点（几档五芒星）+ 图谱条件，给 cap:matrix_rank_<n>；
       图谱条件按「凑够几种」算（下面的 CODEX_* 和标签），能杀到的种类不够数就推不出来
     - 同调升阶配方（essentialcraft5:attunement_ascension）：给 cap:attunement/<物品>@<阶>，要同调度、上一阶、矩阵阶戳；
@@ -122,12 +122,12 @@ VANILLA_GATES = collections.OrderedDict([
     ('远古残骸', {'ancient_debris', 'netherite_scrap', 'netherite_ingot', 'netherite_block'}),
 ])
 
-# 第十三批 13d 的八种海纳尔本地怪（batch13.md §6.5；顺序同实体标签 hoanna_natives）
+# 八种海纳尔本地怪（顺序同实体标签 hoanna_natives）
 HOANNA_NATIVES_13D = ('frostbitten', 'mana_prism', 'chaos_aberrant', 'ember_spirit', 'hoanna_scavenger', 'abyssal_eel',
                       'inquisitorium_patroller', 'catacomb_revenant')
 
-# 只放创造栏、或者原作本来就拿不到的东西（policy.md §4.7）：拿不到是预期，不算断链
-# 暗渎水晶柱第十三批 13e 起有生存配方（第二十二章，魔力工作台），不再在这里
+# 只放创造栏、或者原作本来就拿不到的东西：拿不到是预期，不算断链
+# 暗渎水晶柱有生存配方（第二十二章，魔力工作台），不再在这里
 CREATIVE_ONLY = {
     ec('dimensional_transceiver'), ec('balance_setter'), ec('creative_mru_storage'),
     ec('creative_espe_storage'), ec('lapis_core'),
@@ -135,18 +135,18 @@ CREATIVE_ONLY = {
     ec('creative_ward'), ec('infinite_mru_converter'),
     ec('demon_spawn_egg'), ec('hologram_spawn_egg'), ec('mru_presence_spawn_egg'), ec('player_clone_spawn_egg'),
     ec('poison_fume_spawn_egg'), ec('wind_mage_spawn_egg'), ec('inquisitorium_sentinel_spawn_egg'),
-    # 第十三批 13c 的刷怪蛋
+    # 新怪物的刷怪蛋
     *[ec(x + '_spawn_egg') for x in ('elemental_wisp', 'matrix_wraith', 'nether_imp', 'void_stalker', 'mru_golem', 'matrix_shade')],
-    # 第十三批 13d 的海纳尔本地怪刷怪蛋（幼体没有蛋）
+    # 海纳尔本地怪的刷怪蛋（幼体没有蛋）
     *[ec(x + '_spawn_egg') for x in HOANNA_NATIVES_13D],
-    # 第十三批 13e 的三只首领刷怪蛋
+    # 三只首领的刷怪蛋
     *[ec(x + '_spawn_egg') for x in ('town_sentry', 'abyss_tyrant', 'calamity_heart')],
 }
 # 只在世界里出现的方块：仪式直接生成在地上、敲碎掉魔晶，物品形态只在创造栏（原作 BlockDrops 也是这样）
 WORLD_ONLY = {ec('fire_drops_cluster'), ec('water_drops_cluster'), ec('earth_drops_cluster'), ec('air_drops_cluster'),
-              # 第十三批 13d：只由海纳尔的世界生成摆放、挖掉不掉自己的方块（喷口什么都不掉，里程碑掉强化石，巢穴核心什么都不掉）
+              # 只由海纳尔的世界生成摆放、挖掉不掉自己的方块（喷口什么都不掉，里程碑掉强化石，巢穴核心什么都不掉）
               ec('ley_vent'), ec('ruin_milestone'), ec('nest_core'),
-              # 第十三批 13e：封印宝库的五种谜题方块、沉城祭坛（挖不动、只由结构摆放）
+              # 封印宝库的五种谜题方块、沉城祭坛（挖不动、只由结构摆放）
               ec('elder_stele'), ec('vault_pedestal'), ec('vault_keyhole'), ec('vault_seal'), ec('vault_core'), ec('sunken_altar')}
 # 不是「物品」（没有物品形态，或者只是机器放出来的功能方块），不进物品清单
 NOT_ITEMS = {ec('hoanna_portal'), ec('magic_light')}
@@ -172,8 +172,8 @@ GUN_SCOPE = GUN_BODY
 GUN_LENS = '|'.join('item:' + ec(x) for x in ('chaos_matrix_projection', 'frozen_matrix_projection', 'magic_matrix_projection', 'shade_matrix_projection'))
 ESSENCES = ['item:%s:%s_%s_essence' % (MODID, r, e) for r in ('common', 'uncommon', 'rare', 'exceptional')
             for e in ('fire', 'water', 'earth', 'air')]
-# 第十批 10c 宅男套装模块：头盔上的、其余的分成两组（胸甲两格，护腿 / 靴子各一格），给「装上两块模块」那步用；
-# 第十二批的四块：隐匿在头盔，吸附、攀行、稳手在护腿 / 靴子
+# 宅男套装模块：头盔上的、其余的分成两组（胸甲两格，护腿 / 靴子各一格），给「装上两块模块」那步用；
+# 另外四块：隐匿在头盔，吸附、攀行、稳手在护腿 / 靴子
 SUIT4 = ['item:' + ec(x) for x in ('computer_helmet', 'computer_chestplate', 'computer_leggings', 'computer_boots')]
 HELMET_MODULES = '|'.join('item:' + ec(m) for m in ('rewind_module', 'matrix_filter_module', 'veil_module'))
 BODY_MODULES_A = '|'.join('item:' + ec(m) for m in ('matrix_shunt_module', 'accumulator_module'))
@@ -190,21 +190,21 @@ def R(label, src, needs, gives, cfg=None, luck=False):
     return {'label': label, 'src': src, 'needs': needs, 'gives': gives, 'cfg': cfg, 'luck': luck}
 
 
-# 第十三批 13d：地脉风暴的条件（风暴只在大潮夜掷，潮汐关掉就没有大潮，batch13.md §6.2）
+# 地脉风暴的条件（风暴只在大潮夜掷，潮汐关掉就没有大潮）
 LEY_STORM_CFG = ['cfg:general.hoanna_events.ley_storm_enabled', 'cfg:general.hoanna_events.ley_storm_chance>0',
                  'cfg:general.hoanna_tide.enabled']
-# 第十三批 13d 的五种巢穴 → 一波召出的怪（batch13.md §6.4「巢穴核心」）；前三种在中景观里（13d），后两种归 13e 的结构
+# 五种巢穴 → 一波召出的怪；前三种在中景观里，后两种在海纳尔结构里
 HOANNA_NESTS_13D = (('frozen_camp', 'frostbitten'), ('chaos_fissure', 'chaos_aberrant'), ('fallout_crater', 'hoanna_scavenger'))
-# 第十三批 13e：结构里放的两种巢穴 → (结构, 一波召出的怪)；类型 JSON 在 data/essentialcraft5/hoanna_nests（13d 已有）
+# 结构里放的两种巢穴 → (结构, 一波召出的怪)；类型 JSON 在 data/essentialcraft5/hoanna_nests
 HOANNA_NESTS_13E = (('outpost_camp', 'inquisitorium_outpost', 'inquisitorium_patroller'),
                     ('sunken_guard', 'sunken_district', 'catacomb_revenant'))
-# 第十三批 13e 的三座海纳尔结构（勘测图 HoannaSurveyMapItem.KINDS 的顺序：宝库 → 沉城 → 前哨 → 城镇）
+# 三座海纳尔结构（勘测图 HoannaSurveyMapItem.KINDS 的顺序：宝库 → 沉城 → 前哨 → 城镇）
 HOANNA_STRUCTURES_13E = ('sealed_vault', 'sunken_district', 'inquisitorium_outpost')
-# 封印宝库一次尝试要放的东西（batch13.md §6.4）：锁孔里 1 个地脉结晶，四座祭座各放对应元素的晶石（第一章四种魔晶）
+# 封印宝库一次尝试要放的东西：锁孔里 1 个地脉结晶，四座祭座各放对应元素的晶石（第一章四种魔晶）
 VAULT_ATTEMPT = ['item:' + ec('ley_crystal')] + ['item:' + ec(e + '_drops') for e in ('fire', 'water', 'earth', 'air')]
 
-# 别的路还在写、合进来以前不存在的出处文件：不存在时记提示（不算数据问题），合进来以后这里删掉对应一行
-# （文件已经在了、还列在这里会提示删）。新批次开工时 P 路先照细则写出处，集成核对
+# 还没合进来的出处文件：不存在时记提示（不算数据问题），合进来以后这里删掉对应一行
+# （文件已经在了、还列在这里会提示删）
 PENDING_SOURCES = set()
 
 
@@ -230,7 +230,7 @@ CODE_RULES = [
     R('仪式：钻石丢在绿宝石块上、四面灵魂沙 → MRU 聚集体', JAVA_PKG + 'ritual/GroundRituals.java',
       ['item:minecraft:diamond', 'block:minecraft:emerald_block', 'block:minecraft:soul_sand'], ['entity:' + ec('mru_presence')]),
 
-    # ---------------- MRU（产能器 + 绑定宝石；平衡值见 tools/plan/batch1.md §1.2） ----------------
+    # ---------------- MRU（产能器 + 绑定宝石） ----------------
     R('矩阵换能器：灵魂石 + 主人的 UBMRU（平衡值固定，默认 1.0）', JAVA_PKG + 'blockentity/MatrixAbsorberBlockEntity.java',
       ['block:' + ec('matrix_absorber'), 'item:' + ec('soul_stone'), 'cap:ubmru', 'item:' + ec('bound_gem')], ['cap:mru@fixed:matrix_absorber']),
     R('热力产能器：原版燃料，四面下界岩 / 岩浆（平衡值放下时随机；每个燃料出 1 个魔力炉渣）', JAVA_PKG + 'blockentity/HeatGeneratorBlockEntity.java',
@@ -340,7 +340,7 @@ CODE_RULES = [
        % (MODID, MODID, MODID, MODID, MODID)], ['cap:wind_affinity']),
     R('捕风挂坠：每次加好感 15% 给一个受困之风', JAVA_PKG + 'player/WindRelations.java',
       ['#' + ec('wind_catcher'), 'cap:wind_affinity'], ['item:' + ec('wind_keeper')]),
-    # 第十批 10b 风之试炼（batch10 §5.5）：心愿、号角召来的大法师、风之真名；吹号角也要已受眷顾
+    # 风之试炼：心愿、号角召来的大法师、风之真名；吹号角也要已受眷顾
     R('风之心愿（受眷顾后在完整的风之符文上问风）', JAVA_PKG + 'player/WindWishes.java',
       ['adv:%s:guide/wind/windbound' % MODID, 'struct:' + ec('wind_rune')], ['cap:wind_wish', 'adv:%s:guide/wind/wish' % MODID],
       cfg='cfg:general.wind_wish.enabled'),
@@ -358,7 +358,7 @@ CODE_RULES = [
       ['item:' + ec('wind_tablet'), 'cap:wind_affinity', 'cap:wind_wish', 'block:' + ec('charging_chamber'), 'MRU',
        'item:minecraft:obsidian', 'item:minecraft:flint_and_steel'], ['block:' + ec('hoanna_portal')],
       cfg='cfg:general.hoanna.portal_enabled'),
-    # 「穿过海纳尔之门」第十三批起要看矩阵阶的门（general.matrix_rank.gates.hoanna_portal），挪到 batch13_rules 按配置生成
+    # 「穿过海纳尔之门」要看矩阵阶的门（general.matrix_rank.gates.hoanna_portal），挪到 config_rules 按配置生成
     # 辐射不再挂药水效果：剂量 > 0 且辐射开着时 Radiation.refresh 直接发手册步骤 guide/hoanna/radiation（进度是 impossible）
     R('海纳尔里慢慢积累辐射', JAVA_PKG + 'hoanna/Radiation.java', ['dim:' + ec('hoanna')],
       ['effect:' + ec('radiation'), 'adv:%s:guide/hoanna/radiation' % MODID], cfg='cfg:general.radiation.enabled'),
@@ -376,12 +376,12 @@ CODE_RULES = [
     # ---------------- 召唤、交易、Boss ----------------
     R('恶魔五芒星花 ESPE 召唤恶魔', JAVA_PKG + 'blockentity/DemonicPentacleBlockEntity.java',
       ['struct:' + ec('demonic_pentacle')], ['summon:' + ec('demon'), 'entity:' + ec('demon')]),
-    # 「全息投影台召唤」第十三批起要矩阵阶（general.matrix_rank.gates.holopad），挪到 batch13_rules
+    # 「全息投影台召唤」要矩阵阶（general.matrix_rank.gates.holopad），挪到 config_rules
     R('全息投影按最后放完的那一招掉四张表之一', JAVA_PKG + 'entity/HologramEntity.java',
       ['entity:' + ec('hologram')], ['loot:%s:entities/hologram_%s' % (MODID, x) for x in ('addition', 'subtraction', 'multiplication', 'division')]),
     R('风法师按类型掉表：学徒 / 法师', JAVA_PKG + 'entity/WindMageEntity.java',
       ['entity:' + ec('wind_mage')], ['loot:%s:entities/wind_mage%s' % (MODID, x) for x in ('', '_apprentice')]),
-    # 自然刷出的大法师：三种类型等概率，约占敌对生物的 0.12%，没办法找（batch10.md §2.1），算运气
+    # 自然刷出的大法师：三种类型等概率，约占敌对生物的 0.12%，没办法找，算运气
     R('风法师按类型掉表：自然刷出的大法师', JAVA_PKG + 'entity/WindMageEntity.java',
       ['entity:' + ec('wind_mage')], ['loot:%s:entities/wind_mage_archmage' % MODID], luck=True),
     R('灵魂刻刀收村民的灵魂', JAVA_PKG + 'item/SoulScriberItem.java',
@@ -426,7 +426,7 @@ CODE_RULES = [
       cfg=['cfg:general.corruption.effects_enabled', 'cfg:general.corruption.matrix_effects_enabled', 'cfg:general.hoanna.portal_enabled']),
     R('海纳尔天灾发生时人在海纳尔', JAVA_PKG + 'hoanna/event/HoannaEvents.java',
       ['dim:' + ec('hoanna')], ['adv:%s:guide/hoanna/event' % MODID]),
-    # 第十批 10b 中期机制：定向培育、产线、聚集体坍缩（坍缩按仓里的平衡值分两种产物；存 10 万要带存储方块的仓）
+    # 中期机制：定向培育、产线、聚集体坍缩（坍缩按仓里的平衡值分两种产物；存 10 万要带存储方块的仓）
     R('水晶控制器把生长中的水晶某元素喂到门槛以上（定向培育）', JAVA_PKG + 'blockentity/CrystalControllerBlockEntity.java',
       ['block:' + ec('crystal_controller'), 'block:' + ec('elemental_crystal'), 'MRU', '|'.join(ESSENCES)],
       ['adv:%s:guide/essence/bred_crystal' % MODID]),
@@ -443,7 +443,7 @@ CODE_RULES = [
       ['item:' + ec('void_mru_reactor'), 'adv:%s:guide/hoanna/collapse' % MODID], cfg='cfg:machines.enrichment_chamber.collapse.enabled'),
     R('打败全息投影（参战者；四个盔甲槽全空另发一个）', JAVA_PKG + 'entity/HologramEntity.java',
       ['entity:' + ec('hologram')], ['adv:%s:main/hologram' % MODID, 'adv:%s:main/hologram_big' % MODID]),
-    # ---------------- 第十批 10c：审判庭（batch10 §5.10；故障核心走四张全息表的数据，脚本自动读） ----------------
+    # ---------------- 审判庭（故障核心走四张全息表的数据，脚本自动读） ----------------
     R('辐射仓按核心上的目标平衡值解码故障核心', JAVA_PKG + 'blockentity/GlitchyCoreDecoder.java',
       ['block:' + ec('radiating_chamber'), 'item:' + ec('glitchy_core'), 'MRU'],
       ['item:' + ec('inquisitorium_coordinates'), 'adv:%s:guide/inquisitorium/decoded' % MODID]),
@@ -460,10 +460,10 @@ CODE_RULES = [
     R('宅男终端里第一次打开饰品封禁场（要穿齐四件）', JAVA_PKG + 'item/ComputerSealField.java',
       ['item:' + ec('computer_helmet'), 'item:' + ec('computer_chestplate'), 'item:' + ec('computer_leggings'), 'item:' + ec('computer_boots')],
       ['adv:%s:guide/computer/seal_field' % MODID], cfg='cfg:general.computer_seal.enabled'),
-    # 第十批 10c 力场穹顶（batch10 §5.13）：放下、接上 MRU，第一次开始工作（有主人、范围里有主人能动的区块、付得起这一秒）时代码发给主人
+    # 力场穹顶：放下、接上 MRU，第一次开始工作（有主人、范围里有主人能动的区块、付得起这一秒）时代码发给主人
     R('力场穹顶第一次开始工作', JAVA_PKG + 'blockentity/ForceDomeBlockEntity.java',
       ['block:' + ec('force_dome'), 'MRU'], ['adv:%s:guide/computer/force_dome' % MODID], cfg='cfg:machines.force_dome.enabled'),
-    # ---------------- 第十批 10c：终端与模块（batch10 §4.3、§5.11、§5.12） ----------------
+    # ---------------- 终端与模块 ----------------
     # 「装上两块模块」：ModuleTicker 每秒看到同时生效的模块 ≥ 2 块就发 guide/terminal/modules。R() 会合并重复的 needs 组，
     # 「任意两块不同的模块」写不出来，用两条充分条件（任一条通就算做得到）；六块模块走同一条材料链，不会因此漏报断链。
     # 模块被 general.computer_modules.disabled 停用的情形没算进来（物品照样做得出来，只是装不上、已经装着的不生效）。
@@ -471,7 +471,7 @@ CODE_RULES = [
       SUIT4 + [HELMET_MODULES, BODY_MODULES_A + '|' + BODY_MODULES_B], ['adv:%s:guide/terminal/modules' % MODID]),
     R('穿齐宅男套装、两种模块同时生效（两块非头盔模块）', JAVA_PKG + 'item/module/ModuleTicker.java',
       SUIT4 + [BODY_MODULES_A, BODY_MODULES_B], ['adv:%s:guide/terminal/modules' % MODID]),
-    # ---------------- 第十批 10b：风之契约、全息诱饵（batch10 §5.8） ----------------
+    # ---------------- 风之契约、全息诱饵 ----------------
     R('风之契约：风之真名显全以后好感到门槛（不动如山）', JAVA_PKG + 'player/WindPact.java',
       ['adv:%s:guide/hoanna/true_name' % MODID, 'cap:wind_affinity'], ['adv:%s:guide/wind_mage/steadfast' % MODID],
       cfg='cfg:general.wind.steadfast_points'),
@@ -480,11 +480,11 @@ CODE_RULES = [
       cfg='cfg:general.wind.deflect_points'),
     R('第一次投出全息诱饵', JAVA_PKG + 'item/HoloDecoyProjectorItem.java',
       ['item:' + ec('holo_decoy_projector'), 'MRU'], ['adv:%s:guide/hologram/decoy' % MODID]),
-    # ---------------- 第十批 10b：余烬嵌刻（batch10 §5.7.2） ----------------
+    # ---------------- 余烬嵌刻 ----------------
     R('第一次从铁砧取出嵌好余烬嵌片的武器', JAVA_PKG + 'item/ember/InlayEvents.java',
       ['item:' + ec('ember_inlay'), 'item:minecraft:anvil', 'item:minecraft:iron_sword|item:minecraft:bow'],
       ['adv:%s:guide/void_machines/ember_inlay' % MODID], cfg='cfg:general.ember_inlay.enabled'),
-    # ---------------- 第十二批：源质残卷（batch12.md §3.2、§4.1；卷数照定稿的「序 + 卷一～卷六」） ----------------
+    # ---------------- 源质残卷（卷数照定稿的「序 + 卷一～卷六」） ----------------
     # 图里只有 item:ancient_scroll（卷号是开箱时写的 NBT），按出处拆：序、卷一～卷四主世界的遗迹箱子就有；卷五只在海纳尔的城塔、墓穴；
     # 卷六只在审判庭哨兵身上。多开几个箱子总能凑齐，是「磨」不是运气，不标 luck
     *[R('读源质残卷（%s）' % v, JAVA_PKG + 'item/AncientScrollItem.java', ['item:' + ec('ancient_scroll')],
@@ -497,25 +497,25 @@ CODE_RULES = [
     R('集齐源质残卷（门关着时 5 卷）', JAVA_PKG + 'lore/ScrollVolumes.java',
       ['adv:%s:guide/scrolls/%s' % (MODID, v) for v in ('preface', 'book_1', 'book_2', 'book_3', 'book_4')],
       ['adv:%s:guide/scrolls/complete' % MODID]),
-    # ---------------- 第十二批：元素分解器（batch12.md §3.2、§4.8）：标签里的杂物按元素攒点数，出普通 / 罕见精华 ----------------
+    # ---------------- 元素分解器：标签里的杂物按元素攒点数，出普通 / 罕见精华 ----------------
     *[R('元素分解器：%s' % e, JAVA_PKG + 'blockentity/ElementalDecomposerBlockEntity.java',
         ['block:' + ec('elemental_decomposer'), '#%s:decomposer/%s' % (MODID, e)],
         ['item:' + ec('common_%s_essence' % e), 'item:' + ec('uncommon_%s_essence' % e)]) for e in ('fire', 'water', 'earth', 'air')],
 
-    # ---------------- 第十三批 13a：矩阵阶、同调、契约之誉（batch13.md §2.7；阶本身由 matrix_ranks 数据生成，门在 batch13_rules） ----------------
+    # ---------------- 矩阵阶、同调、契约之誉（阶本身由 matrix_ranks 数据生成，门在 config_rules） ----------------
     # 三阶要「属性不是中性」：举着任一种矩阵投影 10 秒换属性（原作代价照旧）
     R('举着矩阵投影换矩阵属性（不再是中性）', JAVA_PKG + 'item/MatrixProjectionItem.java', [GUN_LENS], ['cap:matrix_type']),
     # 试炼成功记 1 000 × 新阶的矩阵损伤（走有上限的 addMatrixDamage）
     R('矩阵阶试炼成功记矩阵损伤', JAVA_PKG + 'matrix/MatrixTrials.java', ['cap:matrix_rank_1'], ['cap:matrix_damage'],
       cfg='cfg:general.matrix_rank.enabled'),
-    # 同调度：穿着盔甲挨敌对生物打（要先打实它）、拿着武器打实 / 击杀敌对生物；任何能打的 Enemy 都给，确定来源（§3.3.2）
+    # 同调度：穿着盔甲挨敌对生物打（要先打实它）、拿着武器打实 / 击杀敌对生物；任何能打的 Enemy 都给，确定来源
     R('同调度：和敌对生物交手（穿着的盔甲、手里的武器）', JAVA_PKG + 'item/attunement/AttunementGains.java',
       ['entity:minecraft:zombie'], ['cap:attunement_points'], cfg='cfg:general.attunement.enabled'),
     # 第二十一章「宅男四件都到同调 2 阶」：四件都穿着、最低一件到 2 阶时，写盘那一刻代码发（AttunementGains.checkTerminalStep）
     R('宅男套装四件都到同调 2 阶', JAVA_PKG + 'item/attunement/AttunementGains.java',
       ['cap:attunement/%s@2' % x[len('item:'):] for x in SUIT4], ['adv:%s:guide/terminal/attuned' % MODID]),
 
-    # ---------------- 第十三批 13c：新怪物与首领（batch13.md §5；手册支线 bestiary） ----------------
+    # ---------------- 新怪物与首领（手册支线 bestiary） ----------------
     # 元素游灵、炼狱小鬼走生物群系修改器（neoforge:add_spawns / essentialcraft5:add_spawn_costs，load_worldgen 读）；野外怪的掉落表
     # entities/<名>.json 照默认规则挂，池子带公平击杀 / 按人递减（fair_kill / kill_fatigue）的自动当运气（LUCK_LOOT_CONDITIONS）；
     # 首领（#c:bosses）的表不算运气。这里只写代码里定的刷法、掉法和首领。
@@ -529,10 +529,10 @@ CODE_RULES = [
       ['dim:minecraft:the_end'], ['entity:' + ec('void_stalker')], luck=True),
     R('灵魂刻刀收炼狱小鬼的灵魂（精英收不了）', JAVA_PKG + 'item/SoulScriberItem.java',
       ['item:' + ec('soul_scriber'), 'entity:' + ec('nether_imp')], ['soul:' + ec('nether_imp'), 'item:' + ec('captured_soul')]),
-    # 第十三批 13d：遗民拾荒者（残血补刀必中，不靠运气；遗民队长和它叫来的收不了）
+    # 遗民拾荒者（残血补刀必中，不靠运气；遗民队长和它叫来的收不了）
     R('灵魂刻刀收遗民拾荒者的灵魂（遗民队长、队长叫来的收不了）', JAVA_PKG + 'item/SoulScriberItem.java',
       ['item:' + ec('soul_scriber'), 'entity:' + ec('hoanna_scavenger')], ['soul:' + ec('hoanna_scavenger'), 'item:' + ec('captured_soul')]),
-    # 聚能魔像只守 13c 起新生成的上古遗迹（site 节点由 FEATURE_TYPE_OUTPUTS 的 elder_mrucu 给；老存档的遗迹不触发；
+    # 聚能魔像只守加入它以后新生成的上古遗迹（site 节点由 FEATURE_TYPE_OUTPUTS 的 elder_mrucu 给；老存档的遗迹不触发；
     # 主世界每座都有，海纳尔约五分之一），生存 / 冒险玩家走近 8 格、能动那一格时在遗迹正上方的地面上醒来。
     # 前提是配置 general.mobs.mru_golem.trigger_radius > 0（填 0 不再出来）；海纳尔那部分还要 hoanna_chance > 0。
     # 这里按默认配置求；改了这两项、或者主世界和海纳尔都已预生成完的世界，上古晶核就没有来源（只影响四条可选的同调升阶）
@@ -550,7 +550,7 @@ CODE_RULES = [
     R('打倒矩阵之影：分得到掉落的人发异兽录进度', JAVA_PKG + 'entity/boss/BossLoot.java',
       ['entity:' + ec('matrix_shade')], ['adv:%s:guide/bestiary/matrix_shade' % MODID]),
 
-    # ---------------- 第十三批 13d：海纳尔探索（batch13.md §6；手册支线 hoanna_explore） ----------------
+    # ---------------- 海纳尔探索（手册支线 hoanna_explore） ----------------
     # 数据里看得出来的不在这里重写：潮晶芽、辐晶簇、影晶簇、渊盐结壳的地物是 random_patch / disk（JSON 里写着方块）；
     # 榍石矿、辐晶簇、霜髓、渊盐结壳、潮晶芽（长熟的不带精准挖掉 1 颗）的掉落、本地怪的掉落（含精英的异变之心）、
     # 勘测图配方都走数据文件。海纳尔的四个战利品条件按「有条件、不算运气」照常收（CONDITIONAL_LOOT_CONDITIONS），
@@ -584,21 +584,21 @@ CODE_RULES = [
     # 残破勘测图：城塔、墓穴箱子表里单开一池（tools/gen/hoanna_loot.py 生成）；按定稿当运气
     R('城塔 / 墓穴箱子里的残破勘测图', JAVA_PKG + 'loot/HoannaLoot.java + tools/gen/hoanna_loot.py',
       ['loot:%s|loot:%s' % (ec('chests/town_tower'), ec('chests/catacombs'))], ['item:' + ec('torn_survey_map')], luck=True),
-    # 勘测图：在海纳尔里右键绑定最近的一处（13e 起四种目标：宝库 → 沉城 → 前哨 → 城镇，潜行右键换），走到 24 格内发进度并解绑；
+    # 勘测图：在海纳尔里右键绑定最近的一处（四种目标：宝库 → 沉城 → 前哨 → 城镇，潜行右键换），走到 24 格内发进度并解绑；
     # 到哪一种都发同一个 survey_arrive
-    R('勘测图：照着图走到要找的那一处（城镇废墟或 13e 的三座结构）', JAVA_PKG + 'item/HoannaSurveyMapItem.java',
+    R('勘测图：照着图走到要找的那一处（城镇废墟或三座海纳尔结构）', JAVA_PKG + 'item/HoannaSurveyMapItem.java',
       ['item:' + ec('hoanna_survey_map'), 'dim:' + ec('hoanna'),
        '|'.join('structure:' + ec(x) for x in ('hoanna_town',) + HOANNA_STRUCTURES_13E)],
       ['adv:%s:guide/hoanna_explore/survey_arrive' % MODID]),
     # 巢穴核心：有人走近召出一波（领头的是精英），整波打完给 16 格内出过力的真玩家各一份奖励表、发进度；
-    # 奖励表不带公平击杀条件，「有条件、不算运气」。前哨营地、沉城守卫两种由 13e 的结构放（下面 13e 那段）
+    # 奖励表不带公平击杀条件，「有条件、不算运气」。前哨营地、沉城守卫两种由海纳尔结构放（见下面结构那段）
     *[R('巢穴（%s）：整波打完每名出过力的人各一份奖励' % nid, JAVA_PKG + 'blockentity/NestCoreBlockEntity.java',
         ['block:' + ec('nest_core'), 'dim:' + ec('hoanna')],
         ['summon:' + ec(mob), 'entity:' + ec(mob), 'loot:%s:hoanna_nests/%s' % (MODID, nid),
          'adv:%s:guide/hoanna_explore/nest' % MODID]) for nid, mob in HOANNA_NESTS_13D],
 
-    # ---------------- 第十三批 13e：海纳尔结构与终章（batch13.md §2.2、§3.4、§3.5、§5.3.3~§5.3.5、§6.4） ----------------
-    # 跟配置值有关的几条（暗影核心坍缩、立誓、天灾信标召唤、城镇守望者触发）在 batch13_rules；结构里放的方块在 STRUCTURE_OUTPUTS。
+    # ---------------- 海纳尔结构与终章 ----------------
+    # 跟配置值有关的几条（暗影核心坍缩、立誓、天灾信标召唤、城镇守望者触发）在 config_rules；结构里放的方块在 STRUCTURE_OUTPUTS。
     # 首领掉落走默认的 entities/<名> 表（首领表不算运气）；暗渎水晶柱、天灾信标的配方是数据文件，脚本自动读。
     # 4 档五芒星：3 档之上再立 4 根暗渎水晶柱（柱下垫虚空石；坐标见 ECPentacle.PILLAR_OFFSETS 第五份）
     R('结构：灵魂五芒星 4 档（+ 4 根暗渎水晶柱，柱下垫虚空石）', JAVA_PKG + 'registry/ECPentacle.java',
@@ -619,7 +619,7 @@ CODE_RULES = [
       ['structure:' + ec('sunken_district')], ['loot:%s:chests/sunken_district' % MODID], luck=True),
     R('审判庭前哨营地的箱子', JAVA_PKG + 'worldgen/hoanna/outpost/OutpostPieces.java + tools/gen/hoanna_loot_outpost.py',
       ['structure:' + ec('inquisitorium_outpost')], ['loot:%s:chests/inquisitorium_outpost' % MODID], luck=True),
-    # 结构里的两种巢穴（同 13d 的三种：整波打完每名出过力的人各一份奖励，有条件、不算运气）
+    # 结构里的两种巢穴（同中景观的三种：整波打完每名出过力的人各一份奖励，有条件、不算运气）
     *[R('巢穴（%s，%s 里）：整波打完每名出过力的人各一份奖励' % (nid, sid), JAVA_PKG + 'blockentity/NestCoreBlockEntity.java',
         ['structure:' + ec(sid), 'block:' + ec('nest_core')],
         ['summon:' + ec(mob), 'entity:' + ec(mob), 'loot:%s:hoanna_nests/%s' % (MODID, nid),
@@ -640,10 +640,10 @@ CODE_RULES = [
 
 
 # ======================================================================
-# 第十三批 13a：矩阵图谱、矩阵阶的门、凝结、同调
+# 矩阵图谱、矩阵阶的门、凝结、同调
 # ======================================================================
 
-# 矩阵图谱按「种类」记（batch13.md §3.1.1）：原版能凑到的敌对生物 35 种（主世界常见 14 + 末影螨、远征 8、下界 9、末地 2、凋灵）。
+# 矩阵图谱按「种类」记：原版能凑到的敌对生物 35 种（主世界常见 14 + 末影螨、远征 8、下界 9、末地 2、凋灵）。
 # 原版实体节点开局就算有，杀它要去的维度另记在这里，不然末地的潜影贝会被当成主世界就杀得到；凋灵的头颅在下界
 VANILLA_HOSTILES = collections.OrderedDict(
     [('minecraft:' + x, 'minecraft:overworld') for x in (
@@ -654,16 +654,16 @@ VANILLA_HOSTILES = collections.OrderedDict(
         'blaze', 'ghast', 'magma_cube', 'wither_skeleton', 'piglin', 'piglin_brute', 'hoglin', 'zoglin', 'zombified_piglin', 'wither')]
     + [('minecraft:' + x, 'minecraft:the_end') for x in ('shulker', 'ender_dragon')])
 # 本模组能进图谱的敌对生物（Enemy 或 MobCategory.MONSTER、不在 growth_excluded 里）；首领另按 #c:bosses 算，不用列在这里。
-# 第十三批 13c 起的新怪加在这里（风暴术士是风法师的一种，不另算）
+# 新怪物加在这里（风暴术士是风法师的一种，不另算）
 EC_CODEX = [ec('wind_mage')] + [ec(x) for x in ('elemental_wisp', 'matrix_wraith', 'nether_imp', 'void_stalker')]
-# 第十三批 13d 的海纳尔本地怪（同时在实体标签 hoanna_natives 里，「海纳尔原生」组按标签数）
+# 海纳尔本地怪（同时在实体标签 hoanna_natives 里，「海纳尔原生」组按标签数）
 EC_CODEX += [ec(x) for x in HOANNA_NATIVES_13D]
-# 图谱分组（§3.1.1）：组名 → 中文。total 总数、nether 在下界杀的（按 codex_nether 的九种数）、hoanna 在海纳尔杀的（另存一份）、
+# 图谱分组：组名 → 中文。total 总数、nether 在下界杀的（按 codex_nether 的九种数）、hoanna 在海纳尔杀的（另存一份）、
 # natives 海纳尔原生（标签不够数时按实际数）、bosses 首领（#c:bosses）、mod 本模组、end 末地（codex_end）、expedition 远征（codex_expedition）
 CODEX_GROUPS = collections.OrderedDict([
     ('total', '总数'), ('nether', '下界'), ('hoanna', '海纳尔里'), ('natives', '海纳尔原生'), ('bosses', '首领'),
     ('mod', '本模组'), ('end', '末地'), ('expedition', '远征')])
-# 阶数据里图谱条件的写法（别名都认，batch13.md §3.1.3 的列名）
+# 阶数据里图谱条件的写法（别名都认）
 CODEX_KEY_ALIASES = {
     'total': 'total', 'count': 'total', 'any': 'total', 'nether': 'nether', 'hoanna': 'hoanna', 'in_hoanna': 'hoanna',
     'natives': 'natives', 'native': 'natives', 'hoanna_natives': 'natives', 'hoanna_native': 'natives',
@@ -672,7 +672,7 @@ CODEX_KEY_ALIASES = {
 }
 CODEX_ENTITY_KEYS = ('entities', 'entity', 'include', 'includes', 'required', 'requires', 'must')
 CODEX_TYPE_KEYS = ('matrix_type', 'non_neutral', 'attuned', 'requires_type', 'not_neutral', 'requires_alignment')
-# 五芒星站点档位 → 结构节点（4 档第十三批 13e 加）
+# 五芒星站点档位 → 结构节点
 PENTACLE_TIER_NODES = {0: 'struct:' + ec('player_pentacle')}
 PENTACLE_TIER_NODES.update({t: 'struct:%s_tier%d' % (ec('player_pentacle'), t) for t in range(1, 5)})
 # 同调：家族标签前缀、部位（升阶配方的 parts）按物品名后缀认
@@ -682,7 +682,7 @@ ATTUNEMENT_PARTS = {'head': ('_helmet',), 'helmet': ('_helmet',), 'chest': ('_ch
 ATTUNEMENT_ASCENSION = MODID + ':attunement_ascension'
 ATTUNEMENT_TRANSFER = MODID + ':attunement_transfer'
 # 只能靠同调升格拿到的物品 → (升格配方中心件的家族标签, 中心件要在的阶)。
-# 裁决之刃只从 2 阶余烬元素剑升格来（batch13.md §4.4、§4.5），不进战利品、不另开配方
+# 裁决之刃只从 2 阶余烬元素剑升格来，不进战利品、不另开配方
 ASCENSION_ONLY = {
     ec('verdict_blade'): (ATTUNEMENT_TAG_PREFIX + 'ember_sword', 2),
 }
@@ -708,7 +708,7 @@ def config_list(world, cfg_over, key, default):
 
 
 def matrix_gate(world, cfg_over, key, ranks_loaded=True):
-    """矩阵阶的门要几阶：矩阵阶关掉或配 0 时是 0（不设门）；一份阶数据都没有时也按 0 算（见 batch13_rules）"""
+    """矩阵阶的门要几阶：矩阵阶关掉或配 0 时是 0（不设门）；一份阶数据都没有时也按 0 算（见 config_rules）"""
     if not ranks_loaded or not world.cond('cfg:general.matrix_rank.enabled', cfg_over):
         return 0
     return max(config_int(world, cfg_over, 'general.matrix_rank.gates.' + key, 0), 0)
@@ -721,7 +721,7 @@ MATRIX_GATES = ('hoanna_portal', 'holopad', 'calamity_beacon')
 MATRIX_RANK_READER = JAVA_PKG + 'matrix/MatrixRankData.java'
 
 
-def batch13_rules(world, cfg_over, ranks_loaded=True):
+def config_rules(world, cfg_over, ranks_loaded=True):
     """跟配置值有关的代码规则（门要几阶、凝结的平衡值窗口），每种情形按配置现算。
     ranks_loaded：读到了矩阵阶数据。没有数据时门按开着算——矩阵阶的数据和读取器是同一路一起加的，
     读取器也还没有时是那一路还没合进来（只记提示），读取器在、数据没有才是问题（Graph.load_code_rules 报）"""
@@ -735,7 +735,7 @@ def batch13_rules(world, cfg_over, ranks_loaded=True):
                    JAVA_PKG + 'block/HolopadBlock.java + ' + JAVA_PKG + 'matrix/MatrixRank.java',
                    ['block:' + ec('holopad'), 'dim:' + ec('hoanna')] + (['cap:matrix_rank_%d' % holopad] if holopad else []),
                    ['summon:' + ec('hologram'), 'entity:' + ec('hologram')]))
-    # 凝结矩阵（§3.5）：任何维度；外壳里魔力 / 淡青护板合计 ≥ 8（#condense_casing）、稳定器、存量够的聚集体、仓里的 MRU、平衡值在中间。
+    # 凝结矩阵：任何维度；外壳里魔力 / 淡青护板合计 ≥ 8（#condense_casing）、稳定器、存量够的聚集体、仓里的 MRU、平衡值在中间。
     # 仓不带存储方块时上限是 machines.enrichment_chamber.max_mru，凝结要的 MRU 比它多才要带存储方块的大仓
     key = 'machines.enrichment_chamber.condense.'
     lo = config_value(world, cfg_over, key + 'balance_min', None)
@@ -749,7 +749,7 @@ def batch13_rules(world, cfg_over, ranks_loaded=True):
                    ['struct:' + ec('enrichment_chamber_big' if big else 'enrichment_chamber'), '#block:' + ec('condense_casing'),
                     'block:' + ec('ec_balancer'), 'entity:' + ec('mru_presence'), 'MRU[%s,%s]' % (lo, hi)],
                    ['item:' + ec('condensed_matrix')], cfg='cfg:' + key + 'enabled'))
-    # 第十三批 13e 暗影核心（§3.5，坍缩第三分支）：海纳尔、控制器中心或周围 site_radius 格内有一点在 #shade_core_sites、
+    # 暗影核心（坍缩第三分支）：海纳尔、控制器中心或周围 site_radius 格内有一点在 #shade_core_sites、
     # 虚空级外壳（#collapse_casing）、稳定器、存满的聚集体、仓里的 MRU、外壳里丢着影晶；平衡值不限。暗影条件满足时优先于坍缩和凝结
     key = 'machines.enrichment_chamber.shade.'
     need_mru = config_int(world, cfg_over, key + 'mru', 100000)
@@ -759,13 +759,13 @@ def batch13_rules(world, cfg_over, ranks_loaded=True):
                     'block:' + ec('ec_balancer'), 'entity:' + ec('mru_presence'), 'dim:' + ec('hoanna'),
                     'biome:#' + ec('shade_core_sites'), 'item:' + ec('umbral_crystal'), 'MRU'],
                    ['item:' + ec('shade_core')], cfg='cfg:' + key + 'enabled'))
-    # 挚契（§3.4）：契约之誉到 oath 档，潜行拿着影晶右键自己召的恶魔立誓 → 恶魔之誓。确定路线
+    # 挚契：契约之誉到 oath 档，潜行拿着影晶右键自己召的恶魔立誓 → 恶魔之誓。确定路线
     oath = config_int(world, cfg_over, 'general.demon.standing.oath', 70)
     rules.append(R('挚契：契约之誉 %d 以上，潜行拿影晶右键恶魔立誓 → 恶魔之誓' % oath,
                    JAVA_PKG + 'demon/DemonStanding.java + ' + JAVA_PKG + 'entity/DemonEntity.java',
                    ['summon:' + ec('demon'), 'item:' + ec('umbral_crystal')] + (['cap:demon_standing_%d' % oath] if oath > 0 else []),
                    ['item:' + ec('demon_oath')], cfg='cfg:general.demon.standing.enabled'))
-    # 天灾之心（§5.3.5）：手持天灾信标右键海纳尔地面（矩阵阶门 gates.calamity_beacon；海纳尔此刻有天灾——等得到，有条件、不算运气；
+    # 天灾之心：手持天灾信标右键海纳尔地面（矩阵阶门 gates.calamity_beacon；海纳尔此刻有天灾——等得到，有条件、不算运气；
     # 露天、平地、五处能动）。信标打赢后变「空」回到手里，再召吃暗影核心；没打赢原样退回。
     # 天灾不会自己发生（chance_multiplier 0、天灾全关）时 require_calamity 按关掉算（CalamityHeartSummon.requiresCalamity），
     # 随时能召、多扣暗影核心，所以这条不带天灾的条件
@@ -775,7 +775,7 @@ def batch13_rules(world, cfg_over, ranks_loaded=True):
                    + JAVA_PKG + 'matrix/MatrixRank.java',
                    ['item:' + ec('calamity_beacon'), 'dim:' + ec('hoanna')] + (['cap:matrix_rank_%d' % beacon] if beacon else []),
                    ['summon:' + ec('calamity_heart'), 'entity:' + ec('calamity_heart')]))
-    # 废城守望者（§5.3.3）：海纳尔城镇起点 trigger_radius 格内有人（能动起点那一格）时醒，每座城一只；更新前生成的老城镇也守。
+    # 废城守望者：海纳尔城镇起点 trigger_radius 格内有人（能动起点那一格）时醒，每座城一只；更新前生成的老城镇也守。
     # trigger_radius 填 0 不再出来（只影响可选的同调升阶材料）
     radius = config_int(world, cfg_over, 'general.town_sentry.trigger_radius', 32)
     if radius > 0:
@@ -783,9 +783,9 @@ def batch13_rules(world, cfg_over, ranks_loaded=True):
                        ['structure:' + ec('hoanna_town')], ['entity:' + ec('town_sentry')]))
     return rules
 
-# 战利品条件里算「运气」的（第十三批 13c：野外怪物的关键掉落；batch13.md §5.4）
+# 战利品条件里算「运气」的（野外怪物的关键掉落）
 LUCK_LOOT_CONDITIONS = {MODID + ':fair_kill', MODID + ':kill_fatigue'}
-# 第十三批 13d 的海纳尔条件（loot/condition/HoannaLootConditions）：天灾、头顶露天、夜里或黑暗天灾、潮位。
+# 海纳尔条件（loot/condition/HoannaLootConditions）：天灾、头顶露天、夜里或黑暗天灾、潮位。
 # 等得到、守得到，「有条件、不算运气」：条目照常收（列在这里只为说明，不进 LUCK_LOOT_CONDITIONS）
 CONDITIONAL_LOOT_CONDITIONS = {MODID + ':hoanna_event', MODID + ':sky_visible', MODID + ':night_or_darkness', MODID + ':hoanna_tide'}
 # 只在巢穴放出来的怪身上成立（from_nest，没取反）：下面的东西另要有巢穴核心；取反（minecraft:inverted）的照常收
@@ -793,13 +793,13 @@ NEST_LOOT_CONDITIONS = {MODID + ':from_nest'}
 NEST_NODE = 'block:' + ec('nest_core')
 
 # 代码规则里按群系判的地点（节点 biome:#<群系标签>，load_worldgen 按标签对应的维度给）。
-# 第十三批 13e 暗影核心：仓要在暗影腐化之地（shade_core_sites，默认 = inquisitorium_sites）或它旁边
+# 暗影核心：仓要在暗影腐化之地（shade_core_sites，默认 = inquisitorium_sites）或它旁边
 BIOME_SITES = ['#' + ec('shade_core_sites')]
 
 # 世界生成里自定义的地物、结构：放了什么方块、带什么箱子表（代码里写的）
 FEATURE_TYPE_OUTPUTS = {
-    # 第十二批起箱子用 chests/elder_mrucu（整张引用原版地牢表 + 残卷池，loot_table 引用照着展开）
-    # site:elder_mrucu = 上古遗迹本身（第十三批 13c 起聚能魔像守着新生成的遗迹，触发要遗迹、不是随便一团聚集体）
+    # 箱子用 chests/elder_mrucu（整张引用原版地牢表 + 残卷池，loot_table 引用照着展开）
+    # site:elder_mrucu = 上古遗迹本身（聚能魔像守着新生成的遗迹，触发要遗迹、不是随便一团聚集体）
     ec('elder_mrucu'): (JAVA_PKG + 'worldgen/ElderMRUCUFeature.java',
                         ['entity:' + ec('mru_presence'), 'loot:' + ec('chests/elder_mrucu'), 'site:' + ec('elder_mrucu')]),
 }
@@ -814,7 +814,7 @@ STRUCTURE_OUTPUTS = {
                           ['loot:' + ec('chests/catacombs')] + ['block:' + ec(x) for x in ('void_stone', 'concrete', 'root')]),
     ec('modern_shafts'): (JAVA_PKG + 'worldgen/hoanna/underground/ModernShaftPieces.java',
                           ['loot:minecraft:chests/abandoned_mineshaft'] + ['block:' + ec(x) for x in ('void_stone', 'void_fence')]),
-    # 第十三批 13e：只列谜题 / 功能方块和主体墙料；箱子另在 CODE_RULES 里（沉城、前哨的箱子当运气），宝库没有箱子（核心给奖励）
+    # 只列谜题 / 功能方块和主体墙料；箱子另在 CODE_RULES 里（沉城、前哨的箱子当运气），宝库没有箱子（核心给奖励）
     ec('sealed_vault'): (JAVA_PKG + 'worldgen/hoanna/vault/VaultPieces.java',
                          ['block:' + ec(x) for x in ('elder_stele', 'vault_pedestal', 'vault_keyhole', 'vault_seal', 'vault_core',
                                                      'void_stone')]),
@@ -1429,7 +1429,7 @@ class Graph:
         ATTUNEMENT_ASCENSION: ('gear', 'from_stage', 'ingredients'),
     }
 
-    # ---------- 第十三批 13a：同调（batch13.md §3.3.5） ----------
+    # ---------- 同调 ----------
 
     def attunement_family(self, gear):
         """升阶配方的 gear → (家族标签 id 或 None, [物品 id])。游戏里（AttunementAscensionRecipe）gear 写的是家族 id，
@@ -1545,12 +1545,12 @@ class Graph:
                 n += 1
         return n
 
-    # ---------- 第十三批 13a：矩阵图谱与矩阵阶（batch13.md §3.1） ----------
+    # ---------- 矩阵图谱与矩阵阶 ----------
 
     def codex_members(self, group):
         """图谱一组里能记的实体 → [(实体 id, 要在哪个维度杀 / None)]（去掉 growth_excluded）。
         口径同 matrix/MatrixCodex.countable：敌对（Enemy / MONSTER，VANILLA_HOSTILES、EC_CODEX）或 #c:bosses 里的首领
-        （全息投影、审判庭哨兵是 MISC 类、不实现 Enemy，靠首领标签算数；13e 的天灾之心同样要进 #c:bosses）"""
+        （全息投影、审判庭哨兵是 MISC 类、不实现 Enemy，靠首领标签算数；天灾之心同样要进 #c:bosses）"""
         excluded = self.w.entity_tag(ec('growth_excluded')) or set()
         bosses = self.w.entity_tag('c:bosses') or set()
 
@@ -1590,14 +1590,14 @@ class Graph:
             self.codex_made.add(node)
             needs = [('entity:' + entity,)] + ([('dim:' + dim,)] if dim else [])
             self.add(Rule('codex', '矩阵图谱「%s」记下 %s' % (CODEX_GROUPS.get(group, group), entity),
-                          'batch13.md §3.1.1（图谱分组）', needs, [node]))
+                          JAVA_PKG + 'matrix/MatrixCodex.java', needs, [node]))
         return node
 
     def codex_need(self, group, k):
         """图谱「这一组凑够 k 种」→ 节点（k ≤ 0 或原生组标签空着时 None = 不要求）"""
         members = self.codex_members(group)
         if group == 'natives':
-            k = min(k, len(members))        # 标签不够数时按实际数（§3.1.3 六阶）
+            k = min(k, len(members))        # 标签不够数时按实际数（六阶）
         if k <= 0:
             return None
         node = 'cap:codex@%s>=%d' % (group, k)
@@ -1606,7 +1606,7 @@ class Graph:
             nodes = tuple(self.codex_member(group, e, d) for e, d in members)
             if len(nodes) < k:
                 self.notes.append(('矩阵图谱', '「%s」组只有 %d 种能记，阶数据要 %d 种' % (CODEX_GROUPS.get(group, group), len(nodes), k)))
-            self.add(Rule('count', '矩阵图谱「%s」凑够 %d 种' % (CODEX_GROUPS.get(group, group), k), 'batch13.md §3.1.1',
+            self.add(Rule('count', '矩阵图谱「%s」凑够 %d 种' % (CODEX_GROUPS.get(group, group), k), JAVA_PKG + 'matrix/MatrixCodex.java',
                           [nodes], [node], count=k))
         return node
 
@@ -1614,7 +1614,7 @@ class Graph:
                        'gate', 'gates', 'tolerance', 'pool', 'capacity', 'resonance', 'icon', 'color', 'colour'}
 
     def load_matrix_ranks(self):
-        """data/*/matrix_ranks/rank_<n>.json → 每阶一条规则（batch13.md §2.7、§3.1.3）。返回读到几阶。
+        """data/*/matrix_ranks/rank_<n>.json → 每阶一条规则。返回读到几阶。
         写法（别名都认，不认识的键记一条提示）：
           {"rank": n（可省，按文件名）,
            "codex": {"total": 21, "nether": 4, "hoanna": 4, "natives": 2, "bosses": 2, "mod": 3, "end": 1, "expedition": 1,
@@ -1634,7 +1634,7 @@ class Graph:
             if not isinstance(d, dict) or not n:
                 self.problems.append(('矩阵阶数据', '%s 读不出是第几阶（文件名 rank_<n>.json 或写 "rank"）' % rel))
                 continue
-            # neoforge:conditions 不满足的整阶不读（MatrixRankData 同样静默跳过，例：八、九阶要 13e 的物品）
+            # neoforge:conditions 不满足的整阶不读（MatrixRankData 同样静默跳过，例：八、九阶要的物品没注册时）
             if not self.recipe_conditions_ok(d.get('neoforge:conditions')):
                 self.notes.append(('矩阵阶数据', '%s 的 neoforge:conditions 不满足，这一阶不读（游戏里一样）' % rel))
                 continue
@@ -1865,7 +1865,7 @@ class Graph:
 
     @staticmethod
     def loot_nest(node):
-        '''这个池 / 条目只在巢穴放出来的怪身上成立（from_nest 没取反，第十三批 13d）'''
+        '''这个池 / 条目只在巢穴放出来的怪身上成立（from_nest 没取反）'''
         return any(isinstance(c, dict) and rid(c.get('condition', '')) in NEST_LOOT_CONDITIONS
                    for c in node.get('conditions', []) or [])
 
@@ -1895,7 +1895,7 @@ class Graph:
                 self.loot_entries(child, items, tables, ctx, lucky, nest)
 
     def add_loot_table(self, tid, data, src, boss=False):
-        '''boss：首领（#c:bosses）的表，参战打够一成就分得到，公平击杀条件不算运气（batch13.md §5.3 共同）'''
+        '''boss：首领（#c:bosses）的表，参战打够一成就分得到，公平击杀条件不算运气'''
         items, tables = set(), set()
         luck_items, luck_tables = set(), set()
         nest_items, nest_tables = set(), set()
@@ -2046,7 +2046,7 @@ class Graph:
                 for placed in ([feats] if isinstance(feats, str) else feats or []):
                     feature_rule(rid(placed), dims, rel)
             elif t in ('neoforge:add_spawns', MODID + ':add_spawn_costs'):
-                # add_spawn_costs（13c，worldgen/AddSpawnCostsBiomeModifier）：spawners 写法同 neoforge:add_spawns，另带刷怪花费
+                # add_spawn_costs（worldgen/AddSpawnCostsBiomeModifier）：spawners 写法同 neoforge:add_spawns，另带刷怪花费
                 sp = d.get('spawners')
                 for s in ([sp] if isinstance(sp, dict) else sp or []):
                     for dim in sorted(dims):
@@ -2133,7 +2133,7 @@ class Graph:
             needs = [('summon:' + ec('demon'),), tuple(dict.fromkeys(alts))]
             self.add(Rule('trade', '恶魔交易：交给恶魔它要的东西（交易池任一条）→ 阿克罗尼特锭',
                           JAVA_PKG + 'entity/DemonEntity.java + data/*/demon_trades', needs, ['item:' + ec('ackronite_ingot')]))
-            # 契约之誉（第十三批 13a，batch13.md §3.4）：每做成一笔 +1，交易次数不限，四档门槛都推得出来；13e 的立誓要 cap:demon_standing_<挚契>
+            # 契约之誉：每做成一笔 +1，交易次数不限，四档门槛都推得出来；立誓要 cap:demon_standing_<挚契>
             levels = []
             for key, default in (('regular', 8), ('patron', 20), ('blood', 40), ('oath', 70)):
                 v = config_int(self.w, self.cfg, 'general.demon.standing.' + key, default)
@@ -2307,7 +2307,7 @@ class Graph:
 
     def pending_ids(self, nodes):
         """节点里还没注册的本模组物品 / 方块：(命名表里登记了的, 命名表里也没有的)。
-        实体的名字先写进各路的语言键文件，从语言文件看不出注册没有，改看刷怪蛋：命名表登记了 <实体>_spawn_egg、蛋还没注册的算还没注册"""
+        实体的名字先写进各模块的语言键文件，从语言文件看不出注册没有，改看刷怪蛋：命名表登记了 <实体>_spawn_egg、蛋还没注册的算还没注册"""
         planned, unknown = [], []
         for n in nodes:
             kind, _, body = n.partition(':')
@@ -2337,7 +2337,7 @@ class Graph:
         for src in sorted(PENDING_SOURCES):
             if os.path.exists(os.path.join(ROOT, src)):
                 self.notes.append(('代码规则出处', '%s 已经在了，从 PENDING_SOURCES 删掉这一行' % src))
-        for r in CODE_RULES + batch13_rules(self.w, cfg_over, ranks_loaded):
+        for r in CODE_RULES + config_rules(self.w, cfg_over, ranks_loaded):
             if r['cfg'] is not None and not self.w.cond(r['cfg'], cfg_over):
                 for g in r['gives']:
                     self.disabled.setdefault(g, []).append((r['label'], r['cfg']))
@@ -2350,7 +2350,7 @@ class Graph:
                     gives += ['item:' + m for m in sorted(members)]
                 else:
                     gives.append(g)
-            # 新批次开工时命名表先登记、各路再注册：用到的东西在命名表里却还没注册的规则先不算（记一条提示），
+            # 命名表先登记、再注册：用到的东西在命名表里却还没注册的规则先不算（记一条提示），
             # 命名表里也没有的才是写错了（照旧算数据问题）
             planned, unknown = self.pending_ids([x for grp in needs for x in grp] + gives)
             if planned and not unknown:
@@ -3029,7 +3029,7 @@ def run_scenario(name, cfg_over, args, mc_jar, forge_jar, out, detail, known=Non
     w('  做得到：主线 %d/%d，主线必做 %d/%d，支线 %d/%d\n' % (
         sum(step_ok(s) for s in main), len(main), sum(step_ok(s) for s in main_req), len(main_req),
         sum(step_ok(s) for s in side), len(side)))
-    # 主线终点（第十三批 13e 起是第二十三章的九阶）：照手册顺序最后一个必做主线步骤；被条件藏掉时（矩阵阶关闭）只打印实际的最后一步
+    # 主线终点（第二十三章的九阶）：照手册顺序最后一个必做主线步骤；被条件藏掉时（矩阵阶关闭）只打印实际的最后一步
     chapters = list(dict.fromkeys(s['category'] for s in main))
     last = main_req[-1] if main_req else None
     if last is not None:
@@ -3404,18 +3404,17 @@ def write_chain(w, solver, node):
     w('\n')
 
 
-# 主线终点（batch13.md §2.2：第二十三章九阶）；报告的主线统计按手册顺序数到这里
+# 主线终点（第二十三章九阶）；报告的主线统计按手册顺序数到这里
 MAIN_FINAL_STEP = MODID + ':guide/matrix/rank_9'
 
 
-# 默认也跑、已知会断链的配置（服主自己关掉一段时的后果，配置注释里写着怎么配才不断；记在 progression.md「上一版记下的问题」）：
+# 默认也跑、已知会断链的配置（服主自己关掉一段时的后果，配置注释里写着怎么配才不断）：
 # 只打印断在哪，不算 --strict 的失败；哪天不断了会提示去核对记录
 KNOWN_BREAKS = [
     ('凝结关闭（已知断链）', {'machines.enrichment_chamber.condense.enabled': False},
      '凝结矩阵只有富集仓凝结这一个来源，四阶起的祭品要它；配置注释要服主一起关矩阵阶或把门放到 3 阶以下'),
     ('海纳尔之门要 6 阶（已知断链）', {'general.matrix_rank.gates.hoanna_portal': 6},
      '六阶要在海纳尔里杀怪、要海纳尔里才有的东西，这道门最高只能设 5（全息投影台的门同理最高 6，七阶要数学核心）'),
-    # 第十三批 13e
     ('暗影核心关闭（已知断链）', {'machines.enrichment_chamber.shade.enabled': False},
      '暗影核心只有富集仓暗影分支这一个来源，第二十二章起（暗影核心、暗渎水晶柱、4 档五芒星、八阶、天灾信标、九阶）都要它；'
      '配置注释给服主四种接法：一起关海纳尔之门（第二十二、二十三章跟着藏）、用数据包给暗影核心加配方、'

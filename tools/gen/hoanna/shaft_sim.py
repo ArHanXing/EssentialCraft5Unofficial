@@ -1,5 +1,5 @@
 # 用法：python shaft_sim.py
-# 第六批 6a 规划时写的（batch6a §4.1、D13）：模拟原作现代矿井布局（≈ 原版 1.12 废弃矿井）。
+# 规划海纳尔结构时写的：模拟原作现代矿井布局（≈ 原版 1.12 废弃矿井）。
 # 注意：这一份原样带着原作「大厅第 4 圈支路从 minX − 1 出、朝西，东边永远没有支路」的 bug（L570）；
 # 修过的版本是同目录 shaft_fix.py（每座约 127 件、91 段走廊、约 5 辆矿车、2.6 个刷怪笼、53% 向东有支路），
 # Java 布局 worldgen/hoanna/underground/ModernShaftPieces.layout 照修过的写，GameTest shaftLayoutWithinReferenceRange 守着。

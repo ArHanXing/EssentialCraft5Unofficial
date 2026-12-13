@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-生成魔力栽培器的配方（配方类型 essentialcraft5:cultivator，第十二批 batch12.md §4.2.2）：
+生成魔力栽培器的配方（配方类型 essentialcraft5:cultivator）：
 
     python tools/gen/cultivator_recipes.py
 
@@ -8,8 +8,8 @@
 先删掉目录里旧的栽培配方（只删 type 是 essentialcraft5:cultivator 的，机器本身的工作台配方 magical_cultivator.json 不动），
 表里删掉的条目不会留下旧文件。
 
-表照 batch12.md §4.2.2 的显式配方表，共 31 个样本（作物 18、树 / 菌 / 紫颂 13）。
-每株产物：先按 chance（默认 1）判出不出，再在 [min, max] 里取数量。都不出树苗、树叶、疣块、花（batch12.md §1.2：
+显式配方表共 31 个样本（作物 18、树 / 菌 / 紫颂 13）。
+每株产物：先按 chance（默认 1）判出不出，再在 [min, max] 里取数量。都不出树苗、树叶、疣块、花（
 树苗进自然熔炉、树叶进终极自然熔炉会让「种树发电」的倍数翻几番）。
 kind 是 crop / tree，时长、每株 MRU、株数上限不写时按 kind 取（作物 2400 刻 / 800 MRU / 16 株，树 6000 / 6000 / 4），
 要不要水、能不能用骨粉默认都是要 / 能。这里把每个字段都写出来，数据包作者照着改一目了然。

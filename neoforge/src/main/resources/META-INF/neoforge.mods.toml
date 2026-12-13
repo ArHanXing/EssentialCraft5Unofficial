@@ -17,7 +17,7 @@ description='''
 ${mod_description}
 '''
 
-# 两份 mixin 配置（饰品封禁场、天灾封印）都要在这里登记，NeoForge 不读清单里的 MixinConfigs
+# NeoForge 不读清单里的 MixinConfigs，下面每份 mixin 配置都要在这里登记
 [[mixins]]
 config="${mod_id}.mixins.json"
 
@@ -60,5 +60,12 @@ file="META-INF/accesstransformer.cfg"
     modId="curios"
     type="required"
     versionRange="${curios_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[19,)"
     ordering="NONE"
     side="BOTH"

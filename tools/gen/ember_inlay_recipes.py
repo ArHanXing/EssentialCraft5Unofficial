@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-生成余烬嵌片（ember_inlay，第十批 10b，tools/plan/batch10.md §5.7.2）的工作台配方：
+生成余烬嵌片（ember_inlay）的工作台配方：
 
     python tools/gen/ember_inlay_recipes.py          # 写文件
     python tools/gen/ember_inlay_recipes.py --check  # 只核对现有文件和表一致（不一致退出码 1）
@@ -13,7 +13,7 @@
   - 结果带 NBT {"essentialcraft5:embers": [两个余烬的注册名]}，按注册名的字典序排（和 Java 的 EmberInlayItem.Pair 一致）；
   - 只做带命中效果的对：效果为空的（只加伤害、或什么都没有）不做；「混沌 + 阴燃」只有伤害 + 反噬，也不做（EmberInlayItem.craftable）。
 组合表直接从 Java 的 item/ember/EmberEffect.java 里 COMBOS 那一段读（combo(A, B, 伤害, 效果…) 一行一对），不另抄一份：
-第十批补了「神圣 + 魔力」驱散、「神圣 + 燃烧」腐蚀以后共 14 条。
+加上「神圣 + 魔力」驱散、「神圣 + 燃烧」腐蚀共 14 条。
 group = essentialcraft5:ember_inlay：配方书里并成一个按钮。
 """
 import argparse

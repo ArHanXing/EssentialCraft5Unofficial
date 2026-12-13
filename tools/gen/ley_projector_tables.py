@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-生成地脉投影仪（ECLeyProjector，第五批）的投影表：
+生成地脉投影仪（ECLeyProjector）的投影表：
 
     python tools/gen/ley_projector_tables.py
 
 输出到 common/src/main/resources/data/essentialcraft5/loot_table/ley_projector/{ores,rock}/<维度 ns>/<维度 path>.json，
 脚本和结果都提交，**改数值只改下面的 TABLES / ROCK，再重跑**。先删掉 ley_projector/ 下旧的 *.json 再写，表里删掉的维度不会留下旧文件。
 
-表的格式（batch5.md §3.4、policy §4.8）：
+表的格式：
   - type 一律 minecraft:fishing（必需 ORIGIN、TOOL，不带 BLOCK_STATE，不会被当成方块掉落）；1 个池、rolls 1；
   - 矿石表里「岩石」是 minecraft:empty 条目（投影仪默认丢掉岩石，「保留岩石」开关打开时另掷 rock 表）；
   - 不写 explosion_decay（没有爆炸）、不引用方块掉落表（minecraft:blocks/*、essentialcraft5:blocks/*），条目自己写；
@@ -17,7 +17,7 @@
     GameTest LeyProjectorTests.neverOutputsFuel 读这些 JSON 核对。
 
 权重 = 每 10 万格「能投影的方块」里有几格（加起来正好 100000，岩石 = 剩下的）。
-  **实测**（2026-09-29 第五批集成，tools/gen/ley_projector/：survey.py 起临时专用服、强制加载主世界和下界各 25×25 区块，
+  **实测**（2026-09-29，tools/gen/ley_projector/：survey.py 起临时专用服、强制加载主世界和下界各 25×25 区块，
   blockcount.py 数方块，结果 survey_result.json；种子 20260929，装了本模组，只算自己和周围 8 块都生成完的 729 个区块）：
   - 主世界 y −64~63，每区块能投影的方块约 2.93 万（除空气、水、岩浆、基岩、火以外都算）。矿石含深层变种合并；
     煤（292 + 3）并进岩石（不出燃料）；y < 64 没有绿宝石；粗矿块、紫水晶这类不是矿石的也算岩石。
@@ -25,13 +25,13 @@
   - 下界 y 0~127，每区块约 2.00 万。下界石英矿 615、下界金矿 215（→ 金粒）；EC 下界矿元素晶石 52、其余五种平均 15.4 → 各 15；
     远古残骸（7.6）、萤石（15.3）、镀金黑石不出（并进岩石）。
   之前的估算（主世界 fvtest 400 区块、下界按 OreFeature 分析）和实测对照写在 survey.md。
-  岩石表（权重合计 100）：每个维度只留 2 种（审查 LEY-1：投影仪里每种岩石最多占一个输出格、岩石合计最多占 2 格，
+  岩石表（权重合计 100）：每个维度只留 2 种（投影仪里每种岩石最多占一个输出格、岩石合计最多占 2 格，
     种类多了只会被丢掉），按实测比例并组、取整（最大余数法）；并组只用占比 ≥ 约 0.8% 的几种（和改之前的 8 种表同一批方块）：
     主世界：深板岩、凝灰岩（都在深板岩层）→ 深板岩圆石 49053；石头、安山岩、闪长岩、花岗岩、沙砾、泥土（含草方块）→ 圆石 48443
       （每 10 万格）→ 50 : 50；
     下界：下界岩（含绯红 / 诡异菌岩，挖了掉下界岩）、灵魂沙、灵魂土、沙砾 → 下界岩 88564；玄武岩、黑石、岩浆块（玄武岩三角洲）→ 玄武岩 9890
       → 90 : 10。
-  - 海纳尔（第六批 6a，2026-09-30 集成后按审查 M7-1 重写）：tools/gen/hoanna_survey.py 普查 64 × 64 区块（矿和岩石按生成完的 4 356 个区块数），种子 20260929，
+  - 海纳尔（2026-09-30 重写）：tools/gen/hoanna_survey.py 普查 64 × 64 区块（矿和岩石按生成完的 4 356 个区块数），种子 20260929，
     结果 tools/gen/hoanna_survey_result.json（ores、composition_top）。每 10 万格：粗铜 277.6、粗铁 251.0（关了铜铁大矿脉，比主世界少约 10%）、
     红石 125.9、粗金 88.9、青金石 84.3、钻石 52.8、元素晶石 25.8、四种魔晶与米斯莱粉 7.4~7.7（生成规则和主世界相同，照主世界取 8）；
     煤 288.2 并进岩石。岩石：深板岩 47452.5 + 凝灰岩 3844.4 = 51297；石头、安山岩、闪长岩、花岗岩、沙砾、泥土、草方块 = 46542 → 52 : 48。
@@ -117,7 +117,7 @@ TABLES = {
         ('essentialcraft5:mithriline_dust', 15, fortune_scaled(3, 8)),
     ],
 }
-# 海纳尔（第六批 6a M7，batch6a §5.7）：维度 id 和维度类型 id 都是 essentialcraft5:hoanna，一张表两头都覆盖。
+# 海纳尔：维度 id 和维度类型 id 都是 essentialcraft5:hoanna，一张表两头都覆盖。
 # 实测（见文件头「海纳尔」），合计 947 / 10 万格：地下地物照搬原版平原 + 同样的 6 种 EC 矿，但关了铜铁大矿脉，所以铜铁比主世界少约 10%。
 # **不许放榍石、虚空物品、余烬、神秘饰品**（removed_redesign L172：保留探索；GameTest LeyProjectorTests.leyHoannaTable 守着）。
 TABLES['essentialcraft5:hoanna'] = [

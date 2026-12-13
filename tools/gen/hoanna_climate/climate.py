@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-海纳尔气候普查（第六批 6a M1）：定 tools/gen/hoanna_biomes.py 里 multi_noise 的分界（T_BOUNDS、SHADOW_HUMIDITY）用。
+海纳尔气候普查：定 tools/gen/hoanna_biomes.py 里 multi_noise 的分界（T_BOUNDS、SHADOW_HUMIDITY）用。
 
     python tools/gen/hoanna_climate/climate.py                 # 默认 6 个种子、131 072² 格、步长 256，打印分位点和各群系占比
     python tools/gen/hoanna_climate/climate.py --test          # 只算 GameTest 普查那一份（种子 20260929、65 536² 格、步长 512）

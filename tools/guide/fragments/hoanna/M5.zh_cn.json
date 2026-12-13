@@ -105,7 +105,7 @@
       "worldgen/hoanna/town/HoannaTownStructure.java:178 — houseCraters：每栋 ≤ 3 个坑、楼层 ⌈F/2⌉~F；爆炸件半径 15（L54），泥土里有效半径 15 × 0.6 × 0.85~1.15 ≈ 7.7~10.4（StructureRuin.K_SOFT）",
       "worldgen/hoanna/town/HoannaTownPieces.java:789 — Spreader：强化石栅栏四角 + 魔力栅栏立柱 + 顶上 MRU 散射器",
       "worldgen/hoanna/town/HoannaTownPieces.java:839 — Torch：3 根虚空栅栏 + 虚空石 + 4 个魔力光源（亮度 15）",
-      "batch6a.md §5.7 / policy §4.4 — 混凝土、悬浮器、散射器没有配方，生存里只能从遗迹挖（ECVoid）",
+      "混凝土、悬浮器、散射器没有配方，生存里只能从遗迹挖（ECVoid）",
       "原作 lang page.radiation_1 / page.loot_0（大意转述，不照抄）；英文名 destroyed cities / underground catacombs 见 glossary 六",
       "worldgen/hoanna/underground/OldCatacombsPieces.java:61 — 起点房间 y 6~32（MIN_Y / MAX_Y），所有件同一高度；5 × 5 × 5 房间（ROOM_SIZE）",
       "worldgen/hoanna/underground/OldCatacombsPieces.java:66 — 走廊 32~63 格长",
@@ -119,7 +119,7 @@
       "worldgen/hoanna/underground/ModernShaftPieces.java:247 — 1/3 走廊铺铁轨；其余 1/23 洞穴蜘蛛走廊（L394 蜘蛛网 60%、L473 刷怪笼）",
       "worldgen/hoanna/underground/ModernShaftPieces.java:419 — 每组两侧各 1/100 运输矿车，L462 战利品 minecraft:chests/abandoned_mineshaft",
       "data/essentialcraft5/worldgen/structure_set/modern_shafts.json — random_spread 16 / 8：平均每 16 × 16 区块（256 格）一座",
-      "batch6a §2.1：现代矿井约 1 800 块虚空石 / 座（正文写「上千块」）"
+      "现代矿井约 1 800 块虚空石 / 座（正文写「上千块」）"
     ]
   }
 ]

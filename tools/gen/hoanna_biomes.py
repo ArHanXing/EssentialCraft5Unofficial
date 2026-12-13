@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-生成海纳尔的 7 个群系、维度（multi_noise 参数表）、群系标签和群系名键（第六批 6a；框架 F6a 写第一版，M1「群系与海纳尔植物」接手）：
+生成海纳尔的 7 个群系、维度（multi_noise 参数表）、群系标签和群系名键：
 
     python tools/gen/hoanna_biomes.py          # 工程根目录下跑；改了表就重跑，结果和脚本一起提交
 
@@ -11,7 +11,7 @@
   common/src/main/resources/data/essentialcraft5/tags/worldgen/biome/hoanna_land.json  6 个（不含海）
   common/src/main/resources/data/minecraft/tags/worldgen/biome/snow_golem_melts.json   恐惧之地、海纳尔沙漠（replace false，追加到原版标签）
   common/src/main/resources/data/essentialcraft5/worldgen/configured_feature/<地物>.json、placed_feature/<地物>.json
-      海纳尔的植被地物（M1，D11 A：树、草丛、绿花、恐惧仙人掌、魔力果实块）+ placed feature elder_mrucu_hoanna（D12 A）
+      海纳尔的植被地物（树、草丛、绿花、恐惧仙人掌、魔力果实块）+ placed feature elder_mrucu_hoanna
   common/src/main/resources/data/essentialcraft5/worldgen/configured_carver/hoanna/placeholder_{0,1,2}.json
       群系 carver 列表前面的 3 个占位（不开挖，只为把真正的洞穴、峡谷的随机种子和主世界错开，见 CARVER_PLACEHOLDERS）
   common/src/main/resources/data/essentialcraft5/neoforge/biome_modifier/hoanna_ores.json、hoanna_elder_mrucu.json、wind_mage_spawns_hoanna.json
@@ -20,25 +20,25 @@
 维度类型 dimension_type/hoanna.json 是手写的静态文件，不归这个脚本。
 改了 PALETTE 要同步 gametest/HoannaNatureTests.PALETTE；改了 MULTI_NOISE、稀有度要重跑 HoannaNatureTests（普查、地物数值都在那里核）。
 
-第十三批 13d 拆成三个文件（batch13.md §6.1、§6.5、§9.4）：本文件管群系本身（配色、粒子、气候、carver、multi_noise、群系标签、名字键）和写盘；
+拆成三个文件：本文件管群系本身（配色、粒子、气候、carver、multi_noise、群系标签、名字键）和写盘；
   tools/gen/hoanna_features.py  地物：每一步一份主序列 MASTER_BY_STEP、各群系每一步取哪几个、EC 地物定义、追加地物的 biome_modifier；
   tools/gen/hoanna_spawns.py    刷怪：各群系的怪物表 MONSTERS_BY_BIOME、spawn_costs、追加刷怪的 biome_modifier。
 加地物、加怪改那两个文件（各自文件头写了怎么加），再重跑本脚本；拆分本身不改任何输出（拆前拆后生成的 JSON 逐字节相同）。
 写盘前 check_feature_order() 断言：每个群系每一步的列表都是这一步主序列的子序列、biome_modifier 追加的地物不在主序列里。
 
-依据（tools/plan/batch6a.md）：
-  - 配色 D3 A「暗天 + 暖尘地平线」（§3.2 表 A；大面积颜色 CIELAB 彩度 ≤ 26、雾 L* 高于天 L*，脚本末尾自检并打印）。
+依据：
+  - 配色「暗天 + 暖尘地平线」（大面积颜色 CIELAB 彩度 ≤ 26、雾 L* 高于天 L*，脚本末尾自检并打印）。
     天空模块合入后先拍截图看效果，调色只改 PALETTE 重跑，不碰代码。
-  - 群系粒子（§3.2 已定）、气候（§5.1）、刷怪表 = 原版平原的怪物表（7 个相同，沙漠不加尸壳），其余类别全空（不刷被动生物，policy §4.4）。
-  - 地物（§5.1）：11 步，照 1.20.1 原版平原的地下部分（OverworldBiomes.plains + BiomeDefaultFeatures，min_y −64 所以
+  - 群系粒子、气候、刷怪表 = 原版平原的怪物表（7 个相同，沙漠不加尸壳），其余类别全空（不刷被动生物）。
+  - 地物：11 步，照 1.20.1 原版平原的地下部分（OverworldBiomes.plains + BiomeDefaultFeatures，min_y −64 所以
     monster_room_deep、ore_gold_lower、ore_tuff 都在）；每一步按这一步的主序列（hoanna_features.MASTER_BY_STEP）取子序列——
     **每个群系只能从主序列里按顺序挑**，否则同一维度里两个群系的地物顺序矛盾，启动即崩「Feature order cycle」。
     主序列里 EC 自己的地物（归属不是 None）由 hoanna_features.ec_features() 写出 configured / placed feature，写好的才放进群系（EC_READY）。
     biome_modifier 加的 EC 矿、遗迹、风法师对 7 个群系一样（都追加在各步末尾），不影响顺序。
-  - multi_noise（§6.1 第 5 条）：温度从冷到热分五段（冰冻 → 魔力 → 混沌 → 恐惧之地 → 沙漠，色相依次过渡、边界不刺眼），
+  - multi_noise：温度从冷到热分五段（冰冻 → 魔力 → 混沌 → 恐惧之地 → 沙漠，色相依次过渡、边界不刺眼），
     湿度高的一角是暗影腐化之地（目标 1~3%），大陆度 < −0.19 是海纳尔之海；侵蚀 / 奇异度全范围，河流用当地群系。
-    目标占比（M1 的普查测试 HoannaNatureTests.hoannaBiomeCensus 守）：陆地五个主群系各 17~23%、暗影 1~3%。
-    【M1 实测改】F6a 第一版照原版的温度分段（−0.45 / −0.15 / 0.2 / 0.55）和湿度 0.7 画，按真噪声普查（tools/gen/hoanna_climate/：
+    目标占比（普查测试 HoannaNatureTests.hoannaBiomeCensus 守）：陆地五个主群系各 17~23%、暗影 1~3%。
+    【实测后改过】最初照原版的温度分段（−0.45 / −0.15 / 0.2 / 0.55）和湿度 0.7 画，按真噪声普查（tools/gen/hoanna_climate/：
     照 RandomState 的种子派生、shifted_noise 公式，用原版 PerlinNoise 复算温度 / 湿度 / 大陆度，不起游戏）：沙漠只有 4~13%、混沌 30~37%、暗影 0.1~0.3%——
     原版的温度分段本来就不是等分。改成陆地上温度的五分位点（6 个种子 × 131 072² 格合计 157 万点：−0.326 / −0.098 / 0.102 / 0.331，取两位小数）
     和湿度的 98% 分位点 0.5（暗影约 2.1%）；复算：各种子 131 072² 格五个主群系 17.5~21.4%、暗影 1.7~2.6%，海约 30%。
@@ -78,7 +78,7 @@ NAMES = {
     'hoanna_sea': ('Hoanna Sea', '海纳尔之海'),
 }
 
-# D3 A：sky、fog、water、water_fog、grass（= foliage）
+# sky、fog、water、water_fog、grass（= foliage）
 PALETTE = {
     'dreadlands':        ('#3B4260', '#857B73', '#3D4A5C', '#1F2630', '#7F8A7C'),
     'hoanna_desert':     ('#474560', '#A08A6C', '#4A4A34', '#2A2818', '#A8906A'),
@@ -89,7 +89,7 @@ PALETTE = {
     'hoanna_sea':        ('#3B4260', '#7E8A94', '#35505E', '#132028', '#707C70'),
 }
 
-# 群系粒子（§3.2；恐惧之地、沙漠、海不加）：群系 → (粒子 options, 概率)。客户端每刻在身边随机抽 1 334 格（ClientLevel.animateTick），
+# 群系粒子（恐惧之地、沙漠、海不加）：群系 → (粒子 options, 概率)。客户端每刻在身边随机抽 1 334 格（ClientLevel.animateTick），
 # 抽到的不是整格方块就按这个概率冒一颗。改了要同步 gametest/HoannaNatureTests.PARTICLES。
 # 魔力腐化之地原来用 minecraft:witch：女巫身边冒的那种品红闪点（SpellParticle.WitchProvider：颜色 (1, 0, 1) × 0.35~0.85，彩度远超护眼线），
 # 满地飘着既扎眼、又像附近有女巫。改成 EC 的淡紫 #9684BE（(0.59, 0.52, 0.75)）小尘粒，个头 0.6、概率降到 0.002，
@@ -101,7 +101,7 @@ PARTICLES = {
     'shadow_corruption': ({'type': 'minecraft:ash'}, 0.006),
 }
 
-# 气候（§5.1；冰冻腐化之地照原作 0.5：下雨不下雪）
+# 气候（冰冻腐化之地照原作 0.5：下雨不下雪）
 WET = {'has_precipitation': True, 'temperature': 0.5, 'downfall': 0.5}
 DRY = {'has_precipitation': False, 'temperature': 2.0, 'downfall': 0.0}
 CLIMATE = {b: (DRY if b in ('dreadlands', 'hoanna_desert') else WET) for b in BIOMES}
@@ -137,8 +137,8 @@ PLACEHOLDER_CARVER = {
     },
 }
 
-# multi_noise 参数（§6.1 第 5 条）：temperature、humidity、continentalness；erosion / weirdness 全范围、depth [0, 1]、offset 0
-# 分界见文件头「M1 实测改」：温度取陆地五分位点，湿度 0.5 以上是暗影（约 2%）。改了要同步 HoannaNatureTests 的普查阈值说明
+# multi_noise 参数：temperature、humidity、continentalness；erosion / weirdness 全范围、depth [0, 1]、offset 0
+# 分界见文件头「实测后改过」：温度取陆地五分位点，湿度 0.5 以上是暗影（约 2%）。改了要同步 HoannaNatureTests 的普查阈值说明
 LAND_C = [-0.19, 1.0]
 T_BOUNDS = [-0.33, -0.1, 0.1, 0.33]
 SHADOW_HUMIDITY = 0.5
@@ -300,7 +300,7 @@ def check_palette():
         sky_l, fog_l = lab(values[0])[0], lab(values[1])[0]
         print(f'{biome:20s} {sky_l:5.1f} {fog_l:5.1f} {chroma:6.1f}')
         if chroma > 26.05:
-            problems.append(f'{biome} 有大面积颜色彩度 {chroma:.1f} > 26（护眼规则 batch6a.md §3.1 第 1 条）')
+            problems.append(f'{biome} 有大面积颜色彩度 {chroma:.1f} > 26（护眼上限）')
         if fog_l <= sky_l:
             problems.append(f'{biome} 雾 L* {fog_l:.1f} 不高于天 L* {sky_l:.1f}（地平线应比天顶亮，§3.1 第 5 条）')
     return problems

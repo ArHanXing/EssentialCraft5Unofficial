@@ -2,7 +2,7 @@
   {
     "id": "ruins",
     "_merge_into": "ruins",
-    "_note": "M6 paragraphs for M5's ruins entry: append these blocks after the town paragraphs and before the warn tip that links hoanna/radiation. Not a separate entry.",
+    "_note": "Paragraphs for the ruins entry: append these blocks after the town paragraphs and before the warn tip that links hoanna/radiation. Not a separate entry.",
     "blocks": [
       {
         "type": "h",

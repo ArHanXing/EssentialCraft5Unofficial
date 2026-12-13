@@ -1,6 +1,8 @@
 package com.flameforge.essentialcraft5.util;
 
+import com.mojang.logging.LogUtils;
 import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -16,6 +18,7 @@ import java.nio.charset.StandardCharsets;
  */
 public final class ECTickPhase {
 
+    private static final Logger LOGGER = LogUtils.getLogger();
     private static final MethodHandle PARALLEL = find();
 
     private ECTickPhase() {
@@ -40,9 +43,15 @@ public final class ECTickPhase {
                 return null;
             }
             String name = new String(input.readAllBytes(), StandardCharsets.UTF_8).strip();
-            Class<?> owner = Class.forName(name, false, ECTickPhase.class.getClassLoader());
-            return MethodHandles.publicLookup().findStatic(owner, "isParallelPhase", MethodType.methodType(boolean.class));
-        } catch (IOException | ReflectiveOperationException | LinkageError e) {
+            try {
+                Class<?> owner = Class.forName(name, false, ECTickPhase.class.getClassLoader());
+                return MethodHandles.publicLookup().findStatic(owner, "isParallelPhase", MethodType.methodType(boolean.class));
+            } catch (ReflectiveOperationException | LinkageError e) {
+                LOGGER.warn("Parallel tick phase entry {} not found ({}), using single-threaded handling", name, e.toString());
+                return null;
+            }
+        } catch (IOException e) {
+            LOGGER.warn("Could not read the parallel tick phase entry, using single-threaded handling", e);
             return null;
         }
     }

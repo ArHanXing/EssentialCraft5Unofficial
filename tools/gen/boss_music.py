@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""天灾之心的首领音乐（第十三批 13e，batch13.md §5.3.5）：numpy 现算一段 30 秒的无缝循环，输出双声道 OGG。
+"""天灾之心的首领音乐：numpy 现算一段 30 秒的无缝循环，输出双声道 OGG。
 
 用法：python tools/gen/boss_music.py [--check]
   生成到 common/src/main/resources/assets/essentialcraft5/sounds/boss/calamity_heart.ogg；声音事件 sound.music.calamity_heart

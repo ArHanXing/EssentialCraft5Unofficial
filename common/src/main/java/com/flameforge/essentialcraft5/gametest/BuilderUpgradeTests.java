@@ -929,6 +929,7 @@ public final class BuilderUpgradeTests {
 
     @GameTest(template = EMPTY_LARGE, batch = PROBE_LINE_BATCH, timeoutTicks = 200)
     public static void builderProbeAfterDenied(GameTestHelper helper) {
+        clearLongLine(helper);
         ItemStack stack = shaped(BuilderMode.FILL, BuilderShape.LINE, 1, 20, Blocks.OAK_PLANKS);
         ServerPlayer player = flyer(helper, stack, 1, 4, 0);
         player.getInventory().items.set(1, new ItemStack(Items.OAK_PLANKS, 64));
@@ -972,6 +973,7 @@ public final class BuilderUpgradeTests {
 
     @GameTest(template = EMPTY_LARGE, batch = PROBE_WAIT_BATCH, timeoutTicks = 300)
     public static void builderProbeWaitGivesUp(GameTestHelper helper) {
+        clearLongLine(helper);
         ItemStack stack = shaped(BuilderMode.FILL, BuilderShape.LINE, 1, 20, Blocks.OAK_PLANKS);
         ServerPlayer player = flyer(helper, stack, 1, 4, 0);
         player.getInventory().items.set(1, new ItemStack(Items.OAK_PLANKS, 64));
@@ -997,14 +999,33 @@ public final class BuilderUpgradeTests {
                     BuilderJobs.Result result = result(helper, player);
                     helper.assertTrue(result.reason() == BuilderJobs.StopReason.FINISHED, "应做完，实际 " + result);
                     helper.assertTrue(result.done() == 17 && result.denied() == 3 && result.probedDenied() == 1,
-                            "17 格放下、3 格被拒其中 1 格是探测，实际 " + result);
+                            "17 格放下、3 格被拒其中 1 格是探测，实际 " + result + "，线上方块：" + lineCells(helper));
                     helper.assertTrue(claims.places(first) == 0, "开工前就探到被拒的第 0 格不应真发放置事件，实际 " + claims.places(first));
                     helper.assertTrue(claims.places(later[0]) == 1 && claims.places(later[1]) == 1,
                             "放弃探测以后被拒的格子各真放一次：" + claims.places(later[0]) + " / " + claims.places(later[1]));
-                    helper.assertTrue(countBox(helper, new BlockPos(1, 3, 0), new BlockPos(1, 3, 19), Blocks.OAK_PLANKS) == 17, "放下 17 格");
+                    helper.assertTrue(countBox(helper, new BlockPos(1, 3, 0), new BlockPos(1, 3, 19), Blocks.OAK_PLANKS) == 17, "放下 17 格，线上方块：" + lineCells(helper));
                     helper.assertTrue(count(player, Items.OAK_PLANKS) == 64 - 17, "被拒的不扣料");
                 })
                 .thenSucceed();
+    }
+
+    // 1 × 20 的线伸出 11 格的场地，GameTest 只清到 z=13，后面几格可能留着别的测试的东西
+    private static void clearLongLine(GameTestHelper helper) {
+        for (int z = -1; z <= 20; z++) {
+            helper.setBlock(new BlockPos(1, 3, z), Blocks.AIR);
+            helper.setBlock(new BlockPos(1, 4, z), Blocks.AIR);
+        }
+    }
+
+    private static String lineCells(GameTestHelper helper) {
+        StringBuilder cells = new StringBuilder();
+        for (int z = 0; z < 20; z++) {
+            BlockState state = helper.getBlockState(new BlockPos(1, 3, z));
+            if (!state.isAir()) {
+                cells.append(' ').append(z).append('=').append(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath());
+            }
+        }
+        return cells.toString();
     }
 
     private static ProtectionFrameworkTests.Claims placeOnlyClaims(GameTestHelper helper, int from, int to) {
@@ -1025,6 +1046,7 @@ public final class BuilderUpgradeTests {
 
     @GameTest(template = EMPTY_LARGE, batch = STREAK_STOP_BATCH, timeoutTicks = 200)
     public static void builderDeniedStreakStops(GameTestHelper helper) {
+        clearLongLine(helper);
         ItemStack stack = shaped(BuilderMode.FILL, BuilderShape.LINE, 1, 20, Blocks.OAK_PLANKS);
         ServerPlayer player = flyer(helper, stack, 1, 4, 0);
         player.getInventory().items.set(1, new ItemStack(Items.OAK_PLANKS, 64));
@@ -1048,6 +1070,7 @@ public final class BuilderUpgradeTests {
 
     @GameTest(template = EMPTY_LARGE, batch = STREAK_RESET_BATCH, timeoutTicks = 200)
     public static void builderDeniedStreakResets(GameTestHelper helper) {
+        clearLongLine(helper);
         ItemStack stack = shaped(BuilderMode.FILL, BuilderShape.LINE, 1, 20, Blocks.OAK_PLANKS);
         ServerPlayer player = flyer(helper, stack, 1, 4, 0);
         player.getInventory().items.set(1, new ItemStack(Items.OAK_PLANKS, 64));
@@ -1070,6 +1093,7 @@ public final class BuilderUpgradeTests {
 
     @GameTest(template = EMPTY_LARGE, batch = STREAK_OFF_BATCH, timeoutTicks = 200)
     public static void builderDeniedStreakOff(GameTestHelper helper) {
+        clearLongLine(helper);
         ItemStack stack = shaped(BuilderMode.FILL, BuilderShape.LINE, 1, 20, Blocks.OAK_PLANKS);
         ServerPlayer player = flyer(helper, stack, 1, 4, 0);
         player.getInventory().items.set(1, new ItemStack(Items.OAK_PLANKS, 64));

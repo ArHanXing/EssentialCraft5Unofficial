@@ -21,7 +21,7 @@ final class CuriosTransfer {
     private static final Logger LOGGER = LoggerFactory.getLogger("essentialcraft5/trinkets");
     private static final Set<String> ROW_KEYS = Set.of("Identifier", "StacksHandler");
     private static final Set<String> HANDLER_KEYS = Set.of("SavedBaseSize", "Stacks", "Cosmetics", "Renders",
-            "HasCosmetic", "Visible", "RenderToggle", "DropRule", "ActiveStates");
+            "HasCosmetic", "Visible", "RenderToggle", "DropRule", "ActiveStates", "PersistentModifiers", "CachedModifiers");
     private static final Set<String> STORAGE_KEYS = Set.of("Size", "Items");
 
     private CuriosTransfer() {
@@ -55,9 +55,9 @@ final class CuriosTransfer {
             IDynamicStackHandler slots = CuriosApi.getCuriosInventory(player)
                     .flatMap(inventory -> inventory.getStacksHandler(identifier))
                     .map(group -> group.getStacks()).orElse(null);
-            boolean worn = transfer(player, handler.get("Stacks"), slots, disabled);
+            boolean worn = transfer(player, identifier, handler.get("Stacks"), slots, disabled);
             // Trinkets 没有装饰栏，不能把装饰物和停用格意外变成生效的饰品。
-            boolean cosmetic = !handler.contains("Cosmetics") || transfer(player, handler.get("Cosmetics"), null, Set.of());
+            boolean cosmetic = !handler.contains("Cosmetics") || transfer(player, identifier, handler.get("Cosmetics"), null, Set.of());
             finished &= worn && cosmetic && ROW_KEYS.containsAll(row.getAllKeys())
                     && HANDLER_KEYS.containsAll(handler.getAllKeys()) && readFlags(handler, "Renders", "Render", null);
         }
@@ -84,7 +84,8 @@ final class CuriosTransfer {
         return true;
     }
 
-    private static boolean transfer(ServerPlayer player, Tag storage, IDynamicStackHandler slots, Set<Integer> disabled) {
+    private static boolean transfer(ServerPlayer player, String identifier, Tag storage, IDynamicStackHandler slots,
+                                    Set<Integer> disabled) {
         if (!(storage instanceof CompoundTag contents)) {
             return false;
         }
@@ -108,7 +109,7 @@ final class CuriosTransfer {
             for (int i = 0; i < items.size();) {
                 if (items.get(i) instanceof CompoundTag raw && !conflicts.contains(raw.getInt("Slot"))) {
                     try {
-                        ItemStack stack = decoded.computeIfAbsent(raw, tag -> StoredStack.read(player, tag));
+                        ItemStack stack = decoded.computeIfAbsent(raw, tag -> read(player, identifier, tag));
                         if (deliver(player, raw, stack, slots, disabled, pass == 0)) {
                             items.remove(i);
                             continue;
@@ -123,6 +124,15 @@ final class CuriosTransfer {
             }
         }
         return items.isEmpty() && STORAGE_KEYS.containsAll(contents.getAllKeys());
+    }
+
+    private static ItemStack read(ServerPlayer player, String identifier, CompoundTag raw) {
+        ItemStack stack = StoredStack.read(player, raw);
+        if (stack.isEmpty() || stack.getCount() > stack.getMaxStackSize()) {
+            LOGGER.warn("Kept unrecognized Curios item {} in {} slot {} for {} ({}); it stays in the old data",
+                    raw.getString("id"), identifier, raw.get("Slot"), player.getGameProfile().getName(), player.getUUID());
+        }
+        return stack;
     }
 
     private static boolean deliver(ServerPlayer player, CompoundTag raw, ItemStack stack, IDynamicStackHandler slots,
@@ -157,7 +167,12 @@ final class CuriosTransfer {
             return false;
         }
         slots.setStackInSlot(index, stack);
-        return ItemStack.matches(slots.getStackInSlot(index), stack);
+        if (ItemStack.matches(slots.getStackInSlot(index), stack)) {
+            return true;
+        }
+        // 接下来会把同一个栈送进背包，格子里不能留着它的引用。
+        slots.setStackInSlot(index, ItemStack.EMPTY);
+        return false;
     }
 
     private static boolean storeOrDrop(ServerPlayer player, CompoundTag raw, ItemStack stack) {

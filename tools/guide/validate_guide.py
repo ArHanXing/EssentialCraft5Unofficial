@@ -80,7 +80,7 @@ SKELETON = {
                  'mru_golem', 'matrix_shade', 'town_sentry', 'abyss_tyrant', 'calamity_heart'],
     'from_ec4': ['overview', 'where', 'new', 'changed', 'removed', 'fixed', 'how'],
 }
-# 骨架里先留好位置、内容还没写的条目：缺了不报（13d 占的宝库、沉城、前哨三篇 13e 已写，眼下没有）
+# 骨架里先留好位置、内容还没写的条目：缺了不报（眼下没有）
 RESERVED = {}
 
 TEXT_BLOCKS = {'h', 'p', 'formula', 'quote'}
@@ -996,7 +996,7 @@ def check_category(lang, cat, data, sigs, links, meta, drafts):
                     REP.w(where0, '主线章里没有写了 complete 的必做步骤（%s），首页不会显示它的进度' % sname)
 
 
-# ---------------------------------------------------------------- 字面数 ↔ 配置默认值（GD-10）
+# ---------------------------------------------------------------- 字面数 ↔ 配置默认值
 
 def check_literal_numbers(cat, data):
     """字面数等于相关小节某个配置项的默认值：多半该写成 {cfg:}。草稿分类只汇总成一行"""
@@ -1028,7 +1028,7 @@ def check_literal_numbers(cat, data):
 
 
 APPENDIX = 'from_ec4'
-APPENDIX_CELL_MAX = 30   # 附录三列表每格的显示宽度上限（汉字算 1、半角字符算 0.5；batch10 §5.2「窄屏下每格 ≤ 30 个汉字」）
+APPENDIX_CELL_MAX = 30   # 附录三列表每格的显示宽度上限（汉字算 1、半角字符算 0.5）
 
 
 def _conds(x):

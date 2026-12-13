@@ -126,7 +126,7 @@
    "effect/RadiationEffect.java:getCurativeItems — 空表（牛奶解不了）；item/MRUConsumableItem.java:123 魔力水瓶 removeAllEffects 清掉后 HoannaHazards 每 20 tick 按剂量重加",
    "player/PlayerDataEvents.java:clone — 玩家数据（含 radiation）死亡整份复制",
    "effect/RadiationEffect.java:initializeClient — 背包效果栏第二行：剂量 + Radiation.netPerCycle（此地每秒净变化）",
-   "M3 client/hoanna/RadiationOverlay — 剂量 ≥ 1000 起屏幕边缘暗紫晕影，3 万封顶（batch6a.md §3.4）",
+   "client/hoanna/RadiationOverlay — 剂量 ≥ 1000 起屏幕边缘暗紫晕影，3 万封顶",
    "registry/ECBaubles.java — δ halves_radiation、λ purges_radiation、μ hoanna_attuned、ξ irradiates_on_hit；效果见 hoanna/Radiation、effect/RadiationEffect、hoanna/RadiationBaubleEvents",
    "原作 lang en_US page.radiation_1~3（空气有毒、各处浓度不同、没有解药只有时间），改写不照抄"
   ]
@@ -241,12 +241,12 @@
    "hoanna/event/HoannaEvents.java:tick — 海纳尔里没人（level.players() 为空）时不计时、不掷骰；有人时每 tick 剩余 −1",
    "hoanna/event/HoannaEvents.java:rollRegular / rollDawn — 每 20 tick nextInt(4) 挑一种再 ≤ 概率；日阵只在黎明（日序号变了）掷；每日约 7.5% + 5.1% + 1.5% + 3.0% ≈ 17%，约 6 天一次（hoanna/event/HoannaEvent.java 类注释）",
    "hoanna/event/HoannaEvent.java — 时长：日阵 12000（整个白天）、毒雾 12000（10 分钟）、黑暗 24000 × (1~3)、地震 5000（约 4 分 10 秒）",
-   "hoanna/event/HoannaEvents.java:start / finish — 红字开始、绿字结束（tools/lang/keys/echoanna.json），广播 S2CHoannaEventPacket；M3 client/hoanna/HoannaEventHud 顶部提示条，展开 10 秒（HoannaVisuals.HUD_EXPANDED_TICKS 200）后收起到快捷栏左端的左上方（HoannaVisuals.hudCollapsedPos）",
+   "hoanna/event/HoannaEvents.java:start / finish — 红字开始、绿字结束（tools/lang/keys/echoanna.json），广播 S2CHoannaEventPacket；client/hoanna/HoannaEventHud 顶部提示条，展开 10 秒（HoannaVisuals.HUD_EXPANDED_TICKS 200）后收起到快捷栏左端的左上方（HoannaVisuals.hudCollapsedPos）",
    "hoanna/HoannaHazards.java:sunArray — 每 20 tick：头顶 +2 格 canSeeSky（按天光：玻璃透光、树叶和不透光方块挡）、非创造 / 旁观、没戴 μ → onFire 1 点，伤害生效才着火 10 秒；不落火",
    "entity/PoisonFumeEntity.java:affectPlayers — 每 10 tick 一次：范围 ±1 盒子再扩 6/3/6，+100 辐射（DOSE，不乘易伤）= 每团每秒 +200；中毒 II（放大值 1）200 tick；跳过创造、旁观、μ",
    "entity/PoisonFumeEntity.java — 只有无视无敌的伤害（/kill、掉出世界）能伤它、不可推、不挡准星；LIFETIME 1000 tick（50 秒）；自然生成的每 20 tick 查一次，事件结束就消失",
-   "M3 client/hoanna/FumeHazeRenderer（黄绿雾团、附近雾色往 #6E7A4E 混）、HoannaEventVisuals（日阵余烬、黑暗、地震晃动 ≤ 1.5°、乘屏幕扭曲效果）；batch6a.md §3.4",
-   "M3 光照图：黑暗天光 ×0.22、方块光 ×0.88，夜视和亮度滑块照常；洞穴音 / 远处怪物音 AMBIENT 类别",
+   "client/hoanna/FumeHazeRenderer（黄绿雾团、附近雾色往 #6E7A4E 混）、HoannaEventVisuals（日阵余烬、黑暗、地震晃动 ≤ 1.5°、乘屏幕扭曲效果）",
+   "光照图：黑暗天光 ×0.22、方块光 ×0.88，夜视和亮度滑块照常；洞穴音 / 远处怪物音 AMBIENT 类别",
    "hoanna/HoannaHazards.java:earthquake — 站地上、不骑乘、不鞘翅、不飞行：每 20 tick 水平 ≤ 0.15 的小踉跄，15% 强震（水平 0.3~0.6、竖直 0.25~0.35）；戴 μ 不强震；general.hoanna_events.earthquake_push 关掉不推",
    "hoanna/event/HoannaEvents.java:awardGuideStep — 天灾开始时在海纳尔、或天灾进行中进入海纳尔，授予 guide/hoanna/event（data/essentialcraft5/advancements/guide/hoanna/event.json，impossible）",
    "hoanna/HoannaHazardsConfig.java — general.hoanna_events.<事件>_enabled 控制会不会自己发生（行级 if）"

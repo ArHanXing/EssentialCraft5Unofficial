@@ -1,5 +1,5 @@
 """
-海纳尔群系的地物表（由 tools/gen/hoanna_biomes.py 读，不单独跑）。第十三批 13d 从 hoanna_biomes.py 拆出来（batch13.md §6.1、§9.4）。
+海纳尔群系的地物表（由 tools/gen/hoanna_biomes.py 读，不单独跑）。从 hoanna_biomes.py 拆出来。
 
 这里写三样东西：
   1. MASTER_BY_STEP：11 步（GenerationStep.Decoration 的顺序）**每一步一份主序列**，每项 (编号, 地物 id, 归属)；
@@ -12,14 +12,14 @@ biome_modifier 追加进来的地物（FEATURE_MODIFIERS：hoanna_ores、hoanna_
 也记进 MODIFIER_TAIL_BY_STEP 一起核：主序列里不能再出现它们。hoanna_biomes.py 的 check_feature_order() 断言这几条，
 GameTest HoannaNatureTests.hoannaFeatureOrderConsistent 在游戏里再核一遍（biome_modifier 生效后）。
 
-【加群系专属地物怎么加】（13d-H1b 照这个填）
+【加群系专属地物怎么加】
   1. 在 ec_features() 里写 configured / placed feature（名字 = 注册名，方块按注册名写）；要的话在 PLACED_FEATURE_OF 里写它引用哪个 configured。
   2. 在 MASTER_BY_STEP[该步] 里挑一个位置插一项 (新编号, MOD + 名字, 'H1b')。编号只是标识：这一步里唯一就行，新地物从 101 往上编，
-     **先后看它在列表里的位置，不看编号大小**；已有的编号别改（batch6a.md §5.1 的植被序号 1~12 文档里引用着）。
+     **先后看它在列表里的位置，不看编号大小**；已有的编号别改。
      位置决定它和别的地物谁先放：地物会读 / 改别人放过的方块时（比如要长在草丛之后），把它排在后面。
   3. 在 BY_BIOME[群系][该步] 里按主序列的先后写上这个编号（这一步原来没写的群系，先把 COMMON_BY_STEP[该步] 抄过来再加）。
   4. 名字加进 EC_READY；重跑 python tools/gen/hoanna_biomes.py。
-  只挂海纳尔群系（这些 JSON 只被海纳尔群系引用），主世界零变化（policy §4.19 P3）。
+  只挂海纳尔群系（这些 JSON 只被海纳尔群系引用），主世界零变化。
 """
 
 MOD = 'essentialcraft5:'
@@ -27,7 +27,7 @@ MOD = 'essentialcraft5:'
 # ---------------------------------------------------------------- 每一步的主序列
 # 0~8、10 步是 1.20.1 原版平原的地下部分（OverworldBiomes.plains + BiomeDefaultFeatures，min_y −64 所以
 # monster_room_deep、ore_gold_lower、ore_tuff 都在），7 个群系相同；第 9 步（植被）按群系挑。
-# 编号：0~8、10 步照列表顺序从 1 编；第 9 步是 batch6a.md §5.1 的植被序号。
+# 编号：0~8、10 步照列表顺序从 1 编；第 9 步是植被序号。
 VEGETATION_STEP = 9
 
 
@@ -64,7 +64,7 @@ MASTER_BY_STEP = {
            (102, MOD + 'scorched_ground', 'H1b')],
     7: [],                                                                       # underground_decoration
     8: _numbered(['minecraft:spring_water', 'minecraft:spring_lava']),           # fluid_springs
-    9: [                                                                         # vegetal_decoration（植被，batch6a.md §5.1 的序号）
+    9: [                                                                         # vegetal_decoration（植被序号）
         (1, 'minecraft:glow_lichen', None),
         (2, MOD + 'hoanna_trees', 'M1'),
         (101, MOD + 'dead_tree', 'H1b'),
@@ -100,7 +100,7 @@ COMMON_BY_STEP = {step: [number for number, _, owner in entries if owner is None
 
 # 各群系每一步取哪几个编号（按主序列的先后写）
 CORRUPTED = [1, 2, 3, 4, 6, 7, 8, 10]
-# 13d-H1b 的编号（batch13.md §6.1、HS §2.1.3）：第 2 步 101 霜髓冰刺、102 榍石露头、103 黑曜残柱、104 残骸堆、105 冻住的残骸堆、106 沉没残骸；
+# 群系特产地物的编号：第 2 步 101 霜髓冰刺、102 榍石露头、103 黑曜残柱、104 残骸堆、105 冻住的残骸堆、106 沉没残骸；
 # 第 4 步 101 中景观；第 6 步 101 渊盐结壳、102 焦痕地面；第 9 步 101 枯树、102 地脉喷口、103 稀疏地脉喷口、104 绯红菌丛、105 潮晶床、106 辐晶簇、107 骨堆、
 # 108 影晶簇、109 / 110 原版海草 / 海带、111 里程碑。
 # 冰冻腐化之地的残骸堆用「冻住的」那一种（105）代替通用的（104），其余五个陆地群系用 104。
@@ -159,13 +159,13 @@ def modifier_tail_by_step():
     return tail
 
 
-# ---------------------------------------------------------------- EC 地物（M1，batch6a.md §5.1「地物」，D11 A / D12 A）
+# ---------------------------------------------------------------- EC 地物
 # 数值改了要同步 gametest/HoannaNatureTests 里的对照（稀有度、次数）。方块状态按注册名写，方块由 registry/ECHoannaNature 注册。
-GRASS_RARITY = 2        # 草丛：约每 2 区块一簇（D11 A）
+GRASS_RARITY = 2        # 草丛：约每 2 区块一簇
 FLOWER_RARITY = 8       # 绿花：约每 8 区块一簇
 CACTUS_RARITY = 2       # 恐惧仙人掌：沙漠里约每 2 区块一丛（原作 cactiPerChunk 10 是每区块 10 次尝试，量级相当）
-FRUIT_RARITY = 24       # 魔力果实块：魔力腐化之地约每 24 区块一处（6a 定 48，第十三批 batch13.md §8.2 / HS D16 改 24：海纳尔没有动物，远征吃不饱）
-ELDER_RARITY = 3        # 上古遗迹：D12 A（目标 1/25~1/35 区块，原作 1.12 实测每 27 区块）。普查（种子 20260929，64 × 64）rarity 2 实测每 21.3 区块一座
+FRUIT_RARITY = 24       # 魔力果实块：魔力腐化之地约每 24 区块一处（原定 48，改 24：海纳尔没有动物，远征吃不饱）
+ELDER_RARITY = 3        # 上古遗迹：目标 1/25~1/35 区块（原作 1.12 实测每 27 区块）。普查（种子 20260929，64 × 64）rarity 2 实测每 21.3 区块一座
                         # （1/2 × 落点约 9.4% 过 canGenerateAt）→ 改 3，约每 32 区块一座；新的遗迹正好是旧的里区块掷点 < 1/3 的那些（约 2/3）
 
 
@@ -227,7 +227,7 @@ def ec_features():
                                   'provider': {'type': 'minecraft:simple_state_provider', 'state': cactus}}]}},
                   {'type': 'minecraft:all_of', 'predicates': [only_air(), {'type': 'minecraft:would_survive', 'state': cactus}]}),
             surface_placement(CACTUS_RARITY, 'MOTION_BLOCKING')),
-        # 魔力果实块：只长在草方块上（D11 A，只挂魔力腐化之地），每处约 2~4 块
+        # 魔力果实块：只长在草方块上（只挂魔力腐化之地），每处约 2~4 块
         'magical_fruit_patch': (
             patch('minecraft:random_patch', 8, 3, 1, simple_block(state(MOD + 'magical_fruit_block')),
                   {'type': 'minecraft:all_of', 'predicates': [
@@ -249,8 +249,8 @@ def ec_features():
 PLACED_FEATURE_OF = {'elder_mrucu_hoanna': MOD + 'elder_mrucu', 'hoanna_ley_vent_sparse': MOD + 'hoanna_ley_vent'}
 
 
-# ---------------------------------------------------------------- 第十三批 13d-H1b：群系特产地物、小景观、中景观、里程碑
-# batch13.md §6.1、HS §2.1.3（每区块期望、写方块数）、§2.1.4。数值改了要同步 gametest/HoannaFeaturesTests 的对照表（RARITY_13D）和
+# ---------------------------------------------------------------- 群系特产地物、小景观、中景观、里程碑
+# 数值改了要同步 gametest/HoannaFeaturesTests 的对照表（RARITY_13D）和
 # HoannaMidscapeCensusTests；方块按注册名写（预备注册的特产方块、渊盐结壳 / 里程碑、巢穴核心），状态属性名定死：
 # ley_vent{charge}、tide_bud{stage}、radiant_cluster / umbral_cluster{facing, waterlogged}、umbral_cluster{ripe}。
 LEY_VENT_RARITY = 5            # 混沌：每区块 0.20 处
@@ -320,7 +320,7 @@ def h1b_features():
         'ruin_debris': ({'type': MOD + 'debris_pile', 'config': {'style': 'ruin'}}, rarity_surface(RUIN_DEBRIS_RARITY)),
         'sunken_debris': ({'type': MOD + 'debris_pile', 'config': {'style': 'sunken'}}, rarity_surface(SUNKEN_DEBRIS_RARITY, 'OCEAN_FLOOR_WG')),
         # 潮晶床：5 次、水平 3 格；每次落到这一列挡路的最高处（头顶露天），脚下要是草方块或石头；阶段随机 0~3。
-        # 每次都落在地表，所以几次就差不多是几个不同的列：5 次去重约 4.7 列，扣掉被草丛、树叶挡住的约 4.3，贴 HS §2.1.3 的每床约 4.5 芽
+        # 每次都落在地表，所以几次就差不多是几个不同的列：5 次去重约 4.7 列，扣掉被草丛、树叶挡住的约 4.3，贴近预估的每床约 4.5 芽
         'tide_bud_bed': (
             random_patch(5, 3, 1, {'type': 'minecraft:simple_block', 'config': {'to_place': {
                 'type': 'minecraft:randomized_int_state_provider', 'property': 'stage', 'values': uniform(0, 3),
@@ -331,7 +331,7 @@ def h1b_features():
                      {'type': 'minecraft:matching_blocks', 'offset': [0, -1, 0], 'blocks': ['minecraft:grass_block', 'minecraft:stone']}]})]),
             rarity_surface(TIDE_BED_RARITY, 'MOTION_BLOCKING')),
         # 辐晶簇：只在辐射底数 5 的区块；14 次，贴地或贴坡面 / 洞壁（AttachedClusterFeature 按附着面定朝向）。
-        # y 偏移 ±3 只有约 1/4 正好落在地表那一格（落进土里、悬空没附着面的都放不下），实测每次约 0.21 块，14 次约 3 块（HS §2.1.3）
+        # y 偏移 ±3 只有约 1/4 正好落在地表那一格（落进土里、悬空没附着面的都放不下），实测每次约 0.21 块，14 次约 3 块
         'radiant_cluster_hotspot': (
             random_patch(14, 4, 3, attached_cluster(state(MOD + 'radiant_cluster', facing='up', waterlogged='false')),
                          [predicate_filter(air_or_water())]),

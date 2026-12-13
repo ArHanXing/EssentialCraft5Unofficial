@@ -2,7 +2,7 @@
   {
     "id": "ruins",
     "_merge_into": "ruins",
-    "_note": "M6 给 M5 的 ruins 条目的段落：把 blocks 追加到城镇废墟那几段之后、tip warn（链 hoanna/radiation）之前，_src 合并进 ruins 的 _src。不是新条目，不要单独拼进 hoanna.json。",
+    "_note": "给 ruins 条目的段落：把 blocks 追加到城镇废墟那几段之后、tip warn（链 hoanna/radiation）之前，_src 合并进 ruins 的 _src。不是新条目，不要单独拼进 hoanna.json。",
     "blocks": [
       {
         "type": "h",
@@ -53,7 +53,7 @@
       "worldgen/hoanna/underground/ModernShaftPieces.java:247 — 1/3 走廊铺铁轨；其余 1/23 洞穴蜘蛛走廊（L394 蜘蛛网 60%、L473 刷怪笼）",
       "worldgen/hoanna/underground/ModernShaftPieces.java:419 — 每组两侧各 1/100 运输矿车，L462 战利品 minecraft:chests/abandoned_mineshaft",
       "data/essentialcraft5/worldgen/structure_set/modern_shafts.json — random_spread 16 / 8：平均每 16 × 16 区块（256 格）一座",
-      "batch6a §2.1：现代矿井约 1 800 块虚空石 / 座（正文写「上千块」）"
+      "现代矿井约 1 800 块虚空石 / 座（正文写「上千块」）"
     ]
   }
 ]

@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-海纳尔天空与画面截图的量化验收（第六批 6a M3，tools/plan/batch6a.md §3.6 第 3 条）。
+海纳尔天空与画面截图的量化验收。
 
 用法：python tools/gen/hoanna_shots.py [--dir run/screenshots] [--strict]
-读展示厅拍的 *05_hoanna_*.png（:neoforge:runClient -PecShowroom，阶段 05_hoanna_*，场景清单见 batch6a.md §3.6 第 2 条），逐张量：
+读展示厅拍的 *05_hoanna_*.png（:neoforge:runClient -PecShowroom，阶段 05_hoanna_*），逐张量：
 
-  sky      大面积彩度：画面上面 25% 的平均 CIELAB 彩度（天穹 / 雾），应 ≤ 26（护眼规则 §3.1 第 1 条）。
+  sky      大面积彩度：画面上面 25% 的平均 CIELAB 彩度（天穹 / 雾），应 ≤ 26（护眼规则）。
            只量朝天、正午、群系、黄昏那几张（名字带 _up / _noon / _biome_ / _dusk / _sunset / _border_）。
   seam     地平线接缝：在画面中间 60% 宽度里，从上往下找第一行「横向起伏明显」的行（地形开始），
-           比较它上面 3 行（天穹下沿）和下面 3 行（最远的地形）的平均色 ΔE76，应 ≤ 3（§3.1 第 5 条）。
+           比较它上面 3 行（天穹下沿）和下面 3 行（最远的地形）的平均色 ΔE76，应 ≤ 3。
            只量平视的那几张（_east / _west / _biome_ / _border_ / _dusk / _sunset / _fumes_outside）；找不到地平线的记 n/a。
   fumes    站在雾团中心（_fumes_inside）整屏平均彩度应 ≤ 20（毒雾不整屏铺色）。
   vignette 辐射晕影（_radiation_10k / _radiation_30k）和同机位不带晕影的 _radiation_off 比：

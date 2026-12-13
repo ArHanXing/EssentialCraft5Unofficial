@@ -445,12 +445,12 @@
     "use": "item",
     "tag": null,
     "item": "essentialcraft5:world_interactor",
-    "datagen": "不建标签：执行器已去掉（2026-09-28），建筑魔杖配方的这一格换成世界交互器 ×2（removed_redesign.md D1）",
+    "datagen": "不建标签：执行器已去掉（2026-09-28），建筑魔杖配方的这一格换成世界交互器 ×2",
     "sources": [
       "OreDictionaryRegistry 登记",
       "配方 JSON 1 个：magical_builder"
     ],
-    "notes": "魔力执行器 6 种（普通/扩展/高级 × 是否潜行）在方块表里拆成 6 个方块，magical_builder.json 接受任意一种，所以用本模组标签。【作废 2026-09-28】执行器已随「机器不挖不放方块」去掉（batch4 §0.0），这个标签没有成员（引用它 = 空标签，配方合不出来），datagen 和配方都别再引用；建筑魔杖配方里的这 2 格已定换成世界交互器 ×2（removed_redesign.md D1 = A；第六批 6b 的配方 recipes/builder/magical_builder.json 落实，batch6b.md §4.1）"
+    "notes": "魔力执行器 6 种（普通/扩展/高级 × 是否潜行）在方块表里拆成 6 个方块，magical_builder.json 接受任意一种，所以用本模组标签。【作废 2026-09-28】执行器已随「机器不挖不放方块」去掉，这个标签没有成员（引用它 = 空标签，配方合不出来），datagen 和配方都别再引用；建筑魔杖配方里的这 2 格已定换成世界交互器 ×2（配方见 recipes/builder/magical_builder.json）"
   },
   "blockDropsFire": {
     "members": [

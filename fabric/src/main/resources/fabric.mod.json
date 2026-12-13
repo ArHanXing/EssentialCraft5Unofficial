@@ -42,6 +42,9 @@
     "java": ">=21",
     "trinkets": ">=${trinkets_version}"
   },
+  "suggests": {
+    "jei": ">=19.0.0"
+  },
   "custom": {
     "loom:injected_interfaces": {
       "net/minecraft/class_1792": ["com/flameforge/essentialcraft5/shim/common/extensions/IItemExtension"],

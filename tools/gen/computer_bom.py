@@ -1,4 +1,4 @@
-"""宅男套装与反重力板的材料总账（第八批 M2，batch8.md §2.2 / §6.4）。
+"""宅男套装与反重力板的材料总账。
 
 从配方 JSON 逐级展开：data/essentialcraft5/recipe/computer/*.json（21 条，力场穹顶除外）和恶魔核心（demonic/demonic_core.json），
 其余（恶魔板、风之水晶、MRU 反应核、永恒物质……）当原料不再展开。
@@ -57,7 +57,7 @@ def load_all():
     recipes = {}
     folder = os.path.join(RECIPES, 'computer')
     for name in sorted(os.listdir(folder)):
-        # 力场穹顶（第十批 10c）的配方也放在 computer/ 下，不是套装的零件
+        # 力场穹顶的配方也放在 computer/ 下，不是套装的零件
         if name.endswith('.json') and name not in NOT_SUIT:
             out, count, ingredients = load_recipe(os.path.join(folder, name))
             recipes[out] = (count, ingredients)

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""相性图标：从四种矩阵投影的物品贴图裁出中间那块（第十三批 13a，batch13.md §10：脚本生成、不另画）。
+"""相性图标：从四种矩阵投影的物品贴图裁出中间那块（脚本生成、不另画）。
 
 输入 textures/item/matrix/mrumatrix_<属性>.png（16×16），裁 (3, 3)~(13, 13) 的 10×10 芯部，原样（不缩放）贴在 16×16 透明底正中，
 输出 textures/gui/matrix_affinity/<属性>.png。属性名照投影贴图：chaos、frozen、magic、shade。

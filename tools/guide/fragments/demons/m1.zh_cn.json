@@ -95,7 +95,7 @@
       "client/render/DemonicPentacleRenderer.java — 成形：每 tick 转 1°、红色亮度 0.02~0.8 以 60 tick 为周期；没成形：不转的 0.2 灰",
       "blockentity/DemonicPentacleBlockEntity.java:264 — 成形时柱子底座和 +2 处每 2 刻冒红色粒子",
       "data/essentialcraft5/advancements/guide/demons/pentacle.json — structure_formed，结构 essentialcraft5:demonic_pentacle",
-      "tools/plan/batch7.md §0 第 1 条 — 原作 1.12 的配方笔误（b62e0f5）；1.10.2 及更早代码配方用 voidCore"
+      "原作 1.12 的配方笔误（b62e0f5）；1.10.2 及更早代码配方用 voidCore"
     ]
   },
   {
