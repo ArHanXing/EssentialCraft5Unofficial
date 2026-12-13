@@ -11,9 +11,9 @@
   原料（矿辞 → 标签 / 物品，按 tools/oredict_map.json）、原料个数（原作 stackSize）、产物和个数、所需 ESPE（原作 energy）。
 1.12 的 meta 物品逐条换成 1.20 的 id：木板 / 树苗 / 原木 / 树叶 0~5、红花 0~8、生鱼 0~3、熟鱼 0~1、头颅 0~4、
 泥土:2（灰化土）、煤炭:1（木炭）、MELON_BLOCK（西瓜，方块）、REEDS（甘蔗）、12 张唱片。
-按 D11 补 1.20 的新变种：木板 / 树苗 / 原木 / 树叶的循环里加红树林、樱花木（接在深色橡木后面），
+补 1.20 的新变种：木板 / 树苗 / 原木 / 树叶的循环里加红树林、樱花木（接在深色橡木后面），
 花的循环里加矢车菊、铃兰（接在滨菊后面）；唱片只留原作 12 张。
-黯淡水晶、黯淡水晶粉这一批不注册，产出或用到它们的两条带 forge:item_exists 预写，跟着以后的批次生效。
+黯淡水晶、黯淡水晶粉眼下没注册，产出或用到它们的两条带 forge:item_exists 条件，注册以后才生效。
 
 生成前检查：每种原料只出现在一条配方里（熔炉按原料找配方）；原料、产物个数不超过堆叠上限；
 没有能刷数量的循环（沿着配方转一圈回来，数量只能相等或变少）。
@@ -40,9 +40,9 @@ TAGS = {
     '#forge:gems/emerald': MC + 'emerald',
 }
 
-# 这一批还没注册的物品：用到它们的配方加 forge:item_exists 条件
+# 还没注册的物品：用到它们的配方加 forge:item_exists 条件
 NOT_YET = {EC + 'fading_crystal', EC + 'fading_dust'}
-# 别的二批模块注册的物品：同样加条件，那个模块没接线时这条配方安静地不加载
+# 别的模块注册的物品：同样加条件，那个模块没接线时这条配方安静地不加载
 OTHER_MODULES = {EC + 'mru_resonating_crystal'}
 
 # 堆叠上限不是 64 的物品（查原料、产物个数）
@@ -66,7 +66,7 @@ def cycle(ids, espe):
 
 
 def woods(suffix, overrides=None):
-    # 原作 0~5：橡木、云杉、白桦、丛林、金合欢、深色橡木；D11 补红树林、樱花木
+    # 原作 0~5：橡木、云杉、白桦、丛林、金合欢、深色橡木；另补红树林、樱花木
     names = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry']
     overrides = overrides or {}
     return [MC + overrides.get(n, n + suffix) for n in names]
@@ -89,7 +89,7 @@ cycle(woods('_sapling', {'mangrove': 'mangrove_propagule'}), 1)
 cycle(woods('_log'), 1)
 cycle(woods('_leaves'), 1)
 cycle([MC + 'melon', MC + 'pumpkin'], 1)
-# 蒲公英 → 红花 0~8（虞美人、兰花、绒球葱、蓝花美耳草、四色郁金香、滨菊）→ D11 补矢车菊、铃兰 → 蒲公英
+# 蒲公英 → 红花 0~8（虞美人、兰花、绒球葱、蓝花美耳草、四色郁金香、滨菊）→ 另补矢车菊、铃兰 → 蒲公英
 cycle([MC + n for n in ('dandelion', 'poppy', 'blue_orchid', 'allium', 'azure_bluet', 'red_tulip', 'orange_tulip',
                         'white_tulip', 'pink_tulip', 'oxeye_daisy', 'cornflower', 'lily_of_the_valley')], 1)
 cycle([MC + 'red_mushroom', MC + 'brown_mushroom'], 1)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-虚空石 / 虚空玻璃的纹路贴图（第六批 6a M7-2）：
+虚空石 / 虚空玻璃的纹路贴图：
 
     python tools/gen/void_veins.py          # 写两张纹路贴图，并打印 16 色的 CIELAB 色差表
     python tools/gen/void_veins.py check    # 只打印色差表

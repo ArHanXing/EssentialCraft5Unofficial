@@ -82,16 +82,16 @@
    }
   ],
   "_src": [
-   "tools/gen/hoanna_biomes.py:69 — PALETTE：各群系的天 / 雾 / 水 / 草叶颜色（D3 A）",
+   "tools/gen/hoanna_biomes.py:69 — PALETTE：各群系的天 / 雾 / 水 / 草叶颜色",
    "tools/gen/hoanna_biomes.py:84 — PARTICLES：魔力 dust（EC 淡紫 #9684BE、个头 0.6、概率 0.002）、混沌 crimson_spore、冰冻 snowflake、暗影 ash",
    "tools/gen/hoanna_biomes.py:94 — CLIMATE：恐惧之地、沙漠不下雨；冰冻腐化之地温度 0.5（下雨不下雪）",
    "tools/gen/hoanna_biomes.py:183 — VEGETATION_BY_BIOME：腐化之地长树 / 草丛 / 绿花（魔力再加果实块），恐惧之地只有枯灌木，沙漠仙人掌 / 枯灌木 / 甘蔗，海只有蘑菇和发光地衣",
    "tools/gen/hoanna_biomes.py:196 — T_BOUNDS / SHADOW_HUMIDITY：暗影约占陆地 2%（tools/gen/hoanna_climate 普查）",
    "data/essentialcraft5/dimension/hoanna.json — multi_noise：冷到热五段、湿处暗影、大陆度 < −0.19 是海",
    "worldgen/hoanna/HoannaSurfaceRules.java:50 — 恐惧之地铺恐惧泥土、沙漠沙子 / 砂岩、海底沙砾",
-   "data/essentialcraft5/worldgen/noise_settings/hoanna.json（datagen，worldgen/hoanna/HoannaTerrain.java）— D1 A′：噪声换了 id，地貌和主世界同坐标不重合；老式洞穴 / 峡谷（carver）前面垫了 3 个不开挖的占位（tools/gen/hoanna_biomes.py CARVER_PLACEHOLDERS），种子和主世界错开，也不重合",
+   "data/essentialcraft5/worldgen/noise_settings/hoanna.json（datagen，worldgen/hoanna/HoannaTerrain.java）— 噪声换了 id，地貌和主世界同坐标不重合；老式洞穴 / 峡谷（carver）前面垫了 3 个不开挖的占位（tools/gen/hoanna_biomes.py CARVER_PLACEHOLDERS），种子和主世界错开，也不重合",
    "data/essentialcraft5/forge/biome_modifier/hoanna_ores.json — 主世界 6 种 EC 矿原样进海纳尔（同一份 placed feature，同样的密度）",
-   "data/essentialcraft5/worldgen/placed_feature/elder_mrucu_hoanna.json — rarity_filter 3：约每 32 区块一座（rarity 2 时 64 × 64 普查实测每 21.3 区块，审查后改 3；主世界 16，约每 190~260 区块）",
+   "data/essentialcraft5/worldgen/placed_feature/elder_mrucu_hoanna.json — rarity_filter 3：约每 32 区块一座（rarity 2 时 64 × 64 普查实测每 21.3 区块，后来改 3；主世界 16，约每 190~260 区块）",
    "tools/gen/hoanna_biomes.py:97 — MONSTERS：怪物表 = 原版平原，其余类别全空；data/essentialcraft5/forge/biome_modifier/wind_mage_spawns_hoanna.json — 风法师",
    "block/DreadCactusBlock.java:36 — 中毒 100 刻 = 5 秒",
    "原作 BiomeRegistry L27~34（群系英文名）、BiomeHoannaDreadlands（deadBushPerChunk 2、topBlock dreadDirt）"

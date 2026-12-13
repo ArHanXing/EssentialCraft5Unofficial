@@ -1,4 +1,4 @@
-# 打包 Fabric 版时从 common 的资源里去掉的文件，路径相对资源根，Ant 风格通配。由 tools/portfab/data.py 生成
+# 打包 Fabric 版时从 common 的资源里去掉的文件，路径相对资源根，Ant 风格通配。
 data/*/curios/**
 data/curios/**
 data/forge/tags/**

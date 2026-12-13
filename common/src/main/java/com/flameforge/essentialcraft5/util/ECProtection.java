@@ -982,7 +982,8 @@ public final class ECProtection {
     }
 
     public static boolean isSafeExplosion(Explosion explosion) {
-        return SAFE_EXPLOSIONS.contains(explosion.getDamageSource());
+        DamageSource source = explosion.getDamageSource();
+        return source != null && SAFE_EXPLOSIONS.contains(source);
     }
 
     private static Explosion explodeMarked(Level level, @Nullable Entity exploder, DamageSource damage, Vec3 pos, float radius) {

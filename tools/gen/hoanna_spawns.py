@@ -1,12 +1,12 @@
 """
-海纳尔群系的刷怪表（由 tools/gen/hoanna_biomes.py 读，不单独跑）。第十三批 13d 从 hoanna_biomes.py 拆出来（batch13.md §6.5、§9.4）。
+海纳尔群系的刷怪表（由 tools/gen/hoanna_biomes.py 读，不单独跑）。从 hoanna_biomes.py 拆出来。
 
   MONSTERS_BY_BIOME：每个群系 monster 类别的刷怪项 (实体 id, 权重, 每群最少, 每群最多)；
   SPAWN_COSTS_BY_BIOME：每个群系的 spawn_costs（实体 id → {'energy_budget': budget, 'charge': charge}，照原版群系 JSON 的写法）；
   spawn_modifiers()：forge:add_spawns 之类追加刷怪的 biome_modifier（7 个群系一样）。
-别的类别（creature、ambient、水生……）一律空：海纳尔不刷被动生物（policy §4.4）。
+别的类别（creature、ambient、水生……）一律空：海纳尔不刷被动生物。
 
-7 个群系都先放原版平原的怪物表（D26 A：原版平原表合计 515 + 风法师 2 不动），再照 batch13.md §6.5 的定稿追加本地怪（NATIVES）：
+7 个群系都先放原版平原的怪物表（原版平原表合计 515 + 风法师 2 不动），再追加本地怪（NATIVES）：
 每个陆地群系本地怪合计 220（约占 30%，实测后再调到 25~35%），海纳尔之海只加渊鳗 120（怪物类别、水里放）。
 spawn_costs 照同一张表（charge / energy_budget），没写的怪不受刷怪花费限制。原版那几项别删别改（权重是普查对过的）。
 **权重和每群数量是数据**：服主可以用数据包覆盖群系 JSON（data/essentialcraft5/worldgen/biome/<群系>.json 的 spawners / spawn_costs）。
@@ -32,7 +32,7 @@ MOB_CATEGORIES = ['monster', 'creature', 'ambient', 'axolotls', 'underground_wat
 
 BIOMES = ['frozen_corruption', 'magic_corruption', 'chaos_corruption', 'dreadlands', 'hoanna_desert', 'shadow_corruption', 'hoanna_sea']
 
-# batch13.md §6.5：每个群系追加的本地怪 (实体, 权重, 每群最少, 每群最多)。陆地群系合计 220
+# 每个群系追加的本地怪 (实体, 权重, 每群最少, 每群最多)。陆地群系合计 220
 NATIVES = {
     'frozen_corruption': [('frostbitten', 180, 2, 3), ('mana_prism', 40, 1, 1)],
     'magic_corruption': [('mana_prism', 140, 1, 2), ('frostbitten', 80, 1, 2)],
@@ -44,7 +44,7 @@ NATIVES = {
 }
 LAND_NATIVE_TOTAL = 220
 
-# batch13.md §6.5 的 spawn_costs：怪 → (charge, energy_budget)；同一种怪在哪个群系都一样，只写进它在表里的群系
+# spawn_costs：怪 → (charge, energy_budget)；同一种怪在哪个群系都一样，只写进它在表里的群系
 SPAWN_COST = {
     'frostbitten': (0.7, 0.15),
     'mana_prism': (1.0, 0.1),

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-海纳尔 64 × 64 区块普查（第六批 6a，batch6a.md §4.4 第 2、3 条）：
+海纳尔 64 × 64 区块普查：
 
     python tools/gen/hoanna_survey.py                 # 工程根目录、后台跑（要起 Gradle 和本地端口）；约 5~10 分钟（Gradle 配置 + 开服 + 生成 4 096 区块）
     python tools/gen/hoanna_survey.py --analyze       # 不开服，只重新统计已经生成好的存档 run/hoanna_survey_<种子>
-    python tools/gen/hoanna_survey.py --center 12000,-4000          # 以方块坐标 (12000, −4000) 为中心（第十三批 13d 加）
+    python tools/gen/hoanna_survey.py --center 12000,-4000          # 以方块坐标 (12000, −4000) 为中心
     python tools/gen/hoanna_survey.py --find-biome essentialcraft5:hoanna_desert   # 开服后先 /locate biome 找一片沙漠，以那里为中心
     （带 --center / --find-biome 时存档名后面加上中心的区块坐标，例 run/hoanna_survey_20260929_c750_-250；--analyze 带同样的参数）
 
@@ -13,7 +13,7 @@
   2. 海纳尔以 (0, 0) 为中心 forceload 64 × 64 区块（区块 −32~31：正好是城镇 32 格的 2 × 2 格子、矿井 16 格的 4 × 4、墓穴 12 格约 5.3 × 5.3），等全部生成完。
   3. /locate：三种结构各 10 次（从离普查区很远、没生成过的地方找，最坏情况），外加原版主世界村庄 5 次作对照；
      耗时读服务端日志「Locating element … took N ms」（LocateCommand L151）。
-     （第十三批 13d：普查区可以换中心，见上面的参数；中心记在存档里的 hoanna_survey_area.json，--analyze 读它。）
+     （普查区可以换中心，见上面的参数；中心记在存档里的 hoanna_survey_area.json，--analyze 读它。）
   4. save-all flush、stop，然后只读区域文件统计：
      - 结构起点（区块 NBT structures.starts，只数起点区块在普查区里的）、件数；
      - 群系占比（每区块 4 × 4 列，取地表那一格的群系）；
@@ -21,11 +21,11 @@
      - 上古遗迹：数 MRU 聚集体实体（每座遗迹正好放 1 个，ElderMRUCUFeature.spawnPresence），折算每几个区块一座（目标 25~35）；
      - 方块成分：y −64~63（同地脉投影仪实测的口径），只算自己和周围 8 块都生成完的区块，每 10 万格能投影的方块；
        和 ley_projector/survey_result.json 的主世界（同种子、25 × 25）并排对比 EC 矿与原版矿；
-     - 第十三批 13d 的新方块（EXPECTED_BLOCKS：喷口、榍石矿、辐晶簇、潮晶芽、影晶簇、霜髓、渊盐结壳、里程碑、巢穴核心）：
-       按区块的主群系（16 列里最多的那个）分组，每区块几块，对照 batch13.md §6.1 / HS §2.1.3 推算的范围；巢穴核心两两最近距离（区块）。
-     - 第十三批 13e：中景观（冰封营地 / 混沌裂隙 / 辐射陨坑的巢穴核心）所在区块和四周 8 块、里程碑所在区块里不该有地表大结构
+     - 海纳尔特产方块（EXPECTED_BLOCKS：喷口、榍石矿、辐晶簇、潮晶芽、影晶簇、霜髓、渊盐结壳、里程碑、巢穴核心）：
+       按区块的主群系（16 列里最多的那个）分组，每区块几块，对照推算的范围；巢穴核心两两最近距离（区块）。
+     - 中景观（冰封营地 / 混沌裂隙 / 辐射陨坑的巢穴核心）所在区块和四周 8 块、里程碑所在区块里不该有地表大结构
        （#essentialcraft5:blocks_midscape：城镇、宝库、前哨、沉城）的引用（区块 NBT structures.References）；违反的列进 midscape_conflicts。
-     - 第十三批 13e：带 --forecast <json>（{结构 id: [[区块 x, 区块 z], …]}，GameTest hoannaSurveyForecast13e 在日志里打出来的那份）时，
+     - 带 --forecast <json>（{结构 id: [[区块 x, 区块 z], …]}，GameTest hoannaSurveyForecast13e 在日志里打出来的那份）时，
        普查区里实际的起点和预测逐个对照（应完全一致），结果在 forecast_check。
   结果写 tools/gen/hoanna_survey_result.json。
 被打断以后同 hoanna_bench.py：下次运行一开头按备份还原 server.properties 然后退出；先查有没有留下的 runServer / Gradle 进程再重跑。
@@ -83,10 +83,10 @@ OVERWORLD_SURVEY = os.path.join(HERE, 'ley_projector', 'survey_result.json')
 STRUCTURES = ('essentialcraft5:hoanna_town', 'essentialcraft5:old_catacombs', 'essentialcraft5:modern_shafts',
               'essentialcraft5:sealed_vault', 'essentialcraft5:inquisitorium_outpost', 'essentialcraft5:sunken_district')
 EXPECTED = {'essentialcraft5:hoanna_town': (2, 4), 'essentialcraft5:old_catacombs': (21, 35), 'essentialcraft5:modern_shafts': (12, 20),
-            # 第十三批 13e：64 × 64 区块里的数随普查中心的群系变很多，只给宽的界（全图密度看 HoannaStructureCensusTests）
+            # 64 × 64 区块里的数随普查中心的群系变很多，只给宽的界（全图密度看 HoannaStructureCensusTests）
             'essentialcraft5:sealed_vault': (0, 3), 'essentialcraft5:inquisitorium_outpost': (0, 6), 'essentialcraft5:sunken_district': (0, 4)}
 PRESENCE = 'essentialcraft5:mru_presence'
-# 第十三批 13d 的新方块：每区块（按区块的主群系分组）几块的推算范围（batch13.md §6.1、HS §2.1.3；约 ±50%）。
+# 特产方块：每区块（按区块的主群系分组）几块的推算范围（约 ±50%）。
 # 喷口：混沌 rarity 5 + 裂隙 4~6 个 / 196 区块，其余陆地 rarity 24；榍石矿：露头 1/12 × 4~8；辐晶簇：底数 5（1/6）× 1/3 × 约 3 块（14 次 × 每次约 0.21 块；恐惧之地另有陨坑 3~5 个 / 392 区块）；
 # 潮晶芽：1/12 × 约 4.5（5 次、每次都落地表，去重扣掉被挡的约 4.3 列）；影晶簇：1/4 × 约 2；霜髓：冰刺 1/14 × 2~5 + 营地；渊盐结壳：1/3 × 约 25；里程碑：1/576；巢穴核心：冰冻 / 混沌 1/196、恐惧之地约 1/392。
 LAND_BIOMES = ['essentialcraft5:' + b for b in ('frozen_corruption', 'magic_corruption', 'chaos_corruption', 'dreadlands', 'hoanna_desert',
@@ -330,7 +330,7 @@ def analyze():
             per_chunk_blocks[(x, z)] = counts
             if not in_area(x, z):
                 continue
-            # 13d 新方块：只看调色板里有的段
+            # 特产方块：只看调色板里有的段
             found = Counter()
             for sy, section in sections.items():
                 palette, idx = blocks(sy)
@@ -543,7 +543,7 @@ def main():
         dd = result['dreadlands_top'].get('essentialcraft5:dread_dirt', 0)
         print(f'恐惧之地地表 {dt} 列，恐惧泥土 {dd / dt:.1%}；前几名 {list(result["dreadlands_top"].items())[:6]}')
     print('上古遗迹：', result['elder_ruins'])
-    print(f"13d 新方块（普查中心区块 {result['center_chunk']}，每区块，按区块主群系）：")
+    print(f"海纳尔方块（普查中心区块 {result['center_chunk']}，每区块，按区块主群系）：")
     for name, row in result['new_blocks'].items():
         parts = []
         for biome, v in row['by_biome'].items():

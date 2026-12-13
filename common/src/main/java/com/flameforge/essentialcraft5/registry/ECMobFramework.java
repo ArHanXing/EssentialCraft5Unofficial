@@ -82,8 +82,8 @@ public final class ECMobFramework {
         }
 
         public static void define(ForgeConfigSpec.Builder builder) {
-            builder.comment("New monsters and bosses (batch 13). Each monster has its own subsection below.",
-                    "第十三批的新怪物与首领；每种怪物的设置在下面各自的子小节里").push(CONFIG_SECTION);
+            builder.comment("Monsters and bosses added by this mod. Each monster has its own subsection below.",
+                    "本模组新增的怪物与首领，每种怪物的设置在下方各自的小节中。").push(CONFIG_SECTION);
             eliteChance = builder.comment("Chance that a newly spawned monster of this mod is its elite variant (overworld, Nether, End and other dimensions). "
                                     + "Only natural, event, structure and nest spawns roll; spawners and spawn eggs never do. 0 = no elites.",
                             "本模组新怪物生成时是精英的几率（主世界、下界、末地和其它维度）。只有自然、事件、结构、巢穴生成的才掷，刷怪笼和刷怪蛋不出精英。0 = 没有精英")

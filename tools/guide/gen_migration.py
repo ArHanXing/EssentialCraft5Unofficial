@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""研究手册老存档迁移表：生成 data/essentialcraft5/guide_migration/v<N>.json（读表的是 player/GuideMigration，规则见 batch10.md §2.6）
+"""研究手册老存档迁移表：生成 data/essentialcraft5/guide_migration/v<N>.json（读表的是 player/GuideMigration）
 
 做什么
   主线加了新的必做步骤以后，已经走过那一段的老玩家登录时要补上这些步骤的勾（只补勾，不给物品）。
@@ -15,7 +15,7 @@
     - NEW_CONTENT 里的章是整章新加的内容，不进表（已经毕业的人照常从首页看到它们）；EXPLICIT 写明的步骤例外，证明进度照写的
       （写成 (LATER, [...]) 的照「后面的章」算、再加上列出的几个）。
     - NEW_CONTENT 里的章也不拿来当证明进度（那几章的步骤、位置落在那几章里的 main/*）：老玩家走过的地方由别的章证明，
-      以后整章加新内容（加进 NEW_CONTENT）时，还没发出的那一版的内容也不会跟着变（batch13.md §2.6：13e 加两章后 v3 不变）。
+      以后整章加新内容（加进 NEW_CONTENT）时，还没发出的那一版的内容也不会跟着变（第二十二、二十三章加进来以后 v3 不变）。
     - EXTRA：某一步额外的补勾检查（if_check）和补上以后的动作（then），名字由 GuideMigration.registerCheck / registerAction 登记。
     - EXTRA_GRANTS：不是手册步骤的补发（隐藏进度 + 动作，例：契约之誉的下限），按版本写在这里，从那一版起进表、以后的版本不再重复。
   main/* 进度不是手册步骤的，按进度树里最近的、是手册步骤的祖先定位置（只会把它排得更早，不会把没走到的人算成走过了）。
@@ -66,16 +66,16 @@ def ec(path):
 
 # 过门那一步（第十六章 hoanna/open_gate 的完成进度）
 GATE_STEP = ec('guide/hoanna/portal')
-# 整章新加的内容：不当成「老存档没做完」（batch10.md §2.6 第 3 条；10c 的两章）。
-# 第十三批 13e 的第二十二章「暗影」、第二十三章「九阶」也是整章新加（batch13.md §2.6）：不进表、不出 v4，
+# 整章新加的内容：不当成「老存档没做完」（第十九章审判庭、第二十一章终端与模块）。
+# 第二十二章「暗影」、第二十三章「九阶」也是整章新加：不进表、不出 v4，
 # 已经毕业的人首页「下一步」会指过去；加进来以后 v3 的内容不变（--check 照过）
 NEW_CONTENT = {'inquisitorium', 'terminal', 'shade', 'apex'}
 # EXPLICIT 的值写成 (LATER, [补充的证明进度…]) 时：证明进度照「后面的章」的默认规则算，所在章在 NEW_CONTENT 里也迁移
 LATER = 'later'
 # 写明证明进度的步骤（优先于 NEW_CONTENT）：
-# v2：3 档五芒星只补给已经毕业（做出宅男套装）的人，batch10.md §2.6
+# v2：3 档五芒星只补给已经毕业（做出宅男套装）的人
 # v3：七阶在第十九章审判庭（NEW_CONTENT），照默认规则会被当成「新内容，不迁移」，做到第二十、二十一章的老玩家只补到六阶；
-#     改成第二十章起的必做进度 + main/computer_armor（batch13.md §2.6）
+#     改成第二十章起的必做进度 + main/computer_armor
 EXPLICIT = {
     ec('guide/pentacle/tier3'): [ec('main/computer_armor')],
     ec('guide/matrix/rank_7'): (LATER, [ec('main/computer_armor')]),
@@ -84,11 +84,11 @@ EXPLICIT = {
 # v1：补上风之真名以后把心愿数记满（WindWishes.LEGACY_ACTION）。好感已到门槛的老存档由 WindWishes.migrateLegacy 在登录时记满、
 # 登录时（排在迁移之后）补进度；这里管的是好感低于（服主调高后的）门槛、却已经走过开门那一段的老玩家，证明进度和这一条的完全一样
 EXTRA = {ec('guide/hoanna/true_name'): {'then': [ec('wind_wishes_legacy')]}}
-# v3：补上一~七阶的步骤以后把矩阵阶抬到那一阶（只抬不降），不然补了勾、人还是零阶，过不了海纳尔之门和全息投影台的门（batch13.md §2.6）
+# v3：补上一~七阶的步骤以后把矩阵阶抬到那一阶（只抬不降），不然补了勾、人还是零阶，过不了海纳尔之门和全息投影台的门
 MATRIX_RANK_FLOORS = 7
 EXTRA.update({ec('guide/matrix/rank_%d' % n): {'then': [ec('matrix_rank_floor_%d' % n)]} for n in range(1, MATRIX_RANK_FLOORS + 1)})
 # 不是手册步骤的补发：{从哪一版起: [条目…]}，条目照迁移表的写法（grant 是隐藏进度，只为记「补过了」，要有进度文件）。
-# v3：契约之誉的下限——打过恶魔交易（拿到过阿克罗尼特）的老玩家至少 8（熟客），做出过宅男套装的至少 40（血契），batch13.md §2.6
+# v3：契约之誉的下限——打过恶魔交易（拿到过阿克罗尼特）的老玩家至少 8（熟客），做出过宅男套装的至少 40（血契）
 EXTRA_GRANTS = {
     3: [
         {'grant': ec('guide/matrix/legacy_standing_8'), 'if_any': [ec('guide/demons/ackronite')],

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 第二段改写的预处理（方案 tools/plan/guide_kuvalich.md §3.4，GD-10）：按条目列出改写用的输入清单，不改工程文件。
+# 手册改写的预处理：按条目列出改写用的输入清单，不改工程文件。
 #
 #   python tools/guide/prep_rewrite.py [分类id…] [--out 目录]
 #   默认输出到系统临时目录下的 ec5_guide_prep/（改写时一起用，不进工程）：每个分类一个 <分类>.md，外加 all.json（同样内容，机器读）。

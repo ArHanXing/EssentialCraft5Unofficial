@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-无尽道具（第六批 6b M5，registry/ECCreative）的贴图：从原作贴图派生出一套「创造」外观。
+无尽道具（registry/ECCreative）的贴图：从原作贴图派生出一套「创造」外观。
 
     python tools/gen/creative_textures.py          # 写 6 张动画贴图和各自的 .mcmeta
     python tools/gen/creative_textures.py sheet    # 另外把每张的第 0 / 8 / 16 / 24 帧拼成一张放大预览，写到系统临时目录下的 ec5_creative_sheet.png

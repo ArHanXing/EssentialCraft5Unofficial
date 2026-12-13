@@ -37,10 +37,10 @@
       }
     ],
     "_src": [
-      "data/essentialcraft5/recipes/computer/neuronic_enriched_plating.json — #C# / @#@ / #C#：恶魔板 ×5、风之水晶 ×2、复合魔力合金 ×2，出 4（batch8 D4 = A，原作 2）",
+      "data/essentialcraft5/recipes/computer/neuronic_enriched_plating.json — #C# / @#@ / #C#：恶魔板 ×5、风之水晶 ×2、复合魔力合金 ×2，出 4（原作 2）",
       "registry/ECComputer.java NEURONIC_ENRICHED_PLATING — genitem 59",
       "tools/gen/computer_bom.py — 全套 + 反重力板的合成次数：neuronic_enriched_plating 17",
-      "data/essentialcraft5/recipes/hologram/holopad.json — 全息投影台下面那格是富神经元护板（M1，照 1.10.2 代码配方）"
+      "data/essentialcraft5/recipes/hologram/holopad.json — 全息投影台下面那格是富神经元护板（照 1.10.2 代码配方）"
     ]
   }
 ]

@@ -96,7 +96,7 @@
       "registry/ECHoloWeapons.java:142~153 — general.orbital_remote.mru_per_strike / damage / player_damage_multiplier / cooldown_ticks",
       "entity/OrbitalStrikeEntity.java:62 REACH = 2.5（5×5×5）、:68 FIRE_SECONDS = 2；伤害真落下才着火、不击退、safeExplode 只出声光、不改方块；伤害记在使用者头上，打死照常掉落",
       "data/essentialcraft5/damage_type/orbital_strike.json、data/minecraft/tags/damage_type/bypasses_effects.json、bypasses_shield.json — 护甲照算，抗性提升、保护附魔、盾不算",
-      "tools/plan/batch8.md §4.3、§7 — 原作删水冰雪、就地熔炼方块并掉产物，移植后不改方块；原作没有冷却"
+      "原作删水冰雪、就地熔炼方块并掉产物，移植后不改方块；原作没有冷却"
     ]
   },
   {

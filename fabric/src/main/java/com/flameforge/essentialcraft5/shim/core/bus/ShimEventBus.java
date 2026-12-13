@@ -206,7 +206,6 @@ public final class ShimEventBus implements IEventBus {
                     }
                 }
             } catch (ReflectiveOperationException | RuntimeException ignored) {
-                // 落到下面统一报错
             }
         }
         throw new IllegalArgumentException(name + " 总线：认不出 " + consumer

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-提亮恐惧仙人掌、恐惧泥土的贴图（第六批 6a M1-5）：
+提亮恐惧仙人掌、恐惧泥土的贴图：
 
     python tools/gen/dread_textures.py          # 从原作仓库读原图，写四张提亮后的贴图，并打印前后的 L*
     python tools/gen/dread_textures.py check    # 只打印项目里现有四张的 L*

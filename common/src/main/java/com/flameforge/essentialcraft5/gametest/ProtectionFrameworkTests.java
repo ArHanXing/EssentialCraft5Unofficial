@@ -29,6 +29,7 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -607,6 +608,13 @@ public final class ProtectionFrameworkTests {
         Explosion explosion = ECProtection.safeExplode(level, null, attacker, helper.absoluteVec(new Vec3(5.5D, 2D, 5.5D)), 2F);
         helper.assertTrue(explosion != null, "服务端应返回这次爆炸");
         helper.assertFalse(ECProtection.isSafeExplosion(explosion), "爆炸结束后标记应撤掉");
+        Explosion sourceless = new Explosion(level, null, 0D, 0D, 0D, 1F, false, Explosion.BlockInteraction.KEEP) {
+            @Override
+            public DamageSource getDamageSource() {
+                return null;
+            }
+        };
+        helper.assertFalse(ECProtection.isSafeExplosion(sourceless), "伤害源为空的爆炸不算本模组的安全爆炸");
 
         helper.assertBlockPresent(Blocks.GLASS, glass);
         helper.assertBlockPresent(Blocks.DIRT, dirt);

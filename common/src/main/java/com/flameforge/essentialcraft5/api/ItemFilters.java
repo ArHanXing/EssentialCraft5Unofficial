@@ -24,6 +24,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -350,8 +351,17 @@ public final class ItemFilters {
     public static TagKey<Item> defaultTag(ItemStack sample) {
         TagKey<Item> best = null;
         int bestSize = Integer.MAX_VALUE;
-        for (TagKey<Item> tag : tagChoices(sample)) {
-            if (!isMaterialTag(tag)) {
+        List<TagKey<Item>> choices = tagChoices(sample);
+        // Fabric 版的 c: 标签是照 forge: 同名镜像出来的，有 forge: 的照旧默认选 forge:
+        Set<String> forgePaths = new HashSet<>();
+        for (TagKey<Item> tag : choices) {
+            if ("forge".equals(tag.location().getNamespace())) {
+                forgePaths.add(tag.location().getPath());
+            }
+        }
+        for (TagKey<Item> tag : choices) {
+            if (!isMaterialTag(tag)
+                    || "c".equals(tag.location().getNamespace()) && forgePaths.contains(tag.location().getPath())) {
                 continue;
             }
             int size = tagSize(tag);

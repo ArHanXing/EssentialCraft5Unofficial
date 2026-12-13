@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-生成海纳尔五种巢穴的类型 JSON 和奖励表（第十三批 13d，batch13.md §6.4 巢穴类型表）：
+生成海纳尔五种巢穴的类型 JSON 和奖励表：
 
     python tools/gen/hoanna_nest_loot.py
 
@@ -31,13 +31,13 @@ LOOT = os.path.join(DATA, 'loot_tables', 'hoanna_nests')
 MOD = 'essentialcraft5:'
 NL = '\n'
 
-# 巢穴 id → (怪, 普通几只, 额外奖励 [(物品, 下限, 上限)])；用在哪见 batch13.md §6.4
+# 巢穴 id → (怪, 普通几只, 额外奖励 [(物品, 下限, 上限)])
 NEST_TYPES = {
-    'frozen_camp': ('frostbitten', 4, []),                          # 冰封营地（13d 中景观）
-    'chaos_fissure': ('chaos_aberrant', 3, []),                     # 混沌裂隙（13d 中景观）
-    'fallout_crater': ('hoanna_scavenger', 4, [('radiant_crystal', 2, 4)]),  # 辐射陨坑（13d 中景观）
-    'outpost_camp': ('inquisitorium_patroller', 4, []),             # 审判庭前哨的两个营地（13e）
-    'sunken_guard': ('catacomb_revenant', 3, [('abyssal_salt', 4, 8)]),      # 沉没城区穹顶两侧的沉城卫兵（13e）
+    'frozen_camp': ('frostbitten', 4, []),                          # 冰封营地（中景观）
+    'chaos_fissure': ('chaos_aberrant', 3, []),                     # 混沌裂隙（中景观）
+    'fallout_crater': ('hoanna_scavenger', 4, [('radiant_crystal', 2, 4)]),  # 辐射陨坑（中景观）
+    'outpost_camp': ('inquisitorium_patroller', 4, []),             # 审判庭前哨的两个营地
+    'sunken_guard': ('catacomb_revenant', 3, [('abyssal_salt', 4, 8)]),      # 沉没城区穹顶两侧的沉城卫兵
 }
 
 # 找落点的水平半径：默认 6；沉城卫兵的核心在穹顶里离中心 6 格、穹顶内半径约 8.4，半径 6 会有约四成落点在穹顶外的海里，

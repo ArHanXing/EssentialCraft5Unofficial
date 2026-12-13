@@ -15,7 +15,7 @@
 genericItem:3 = magical_essence（魔力精华）、genericItem:12 = mru_shard（MRU 碎片）。
 
 底材表 BASES 要和 Java 的 block/FancyMaterial 一致（拟态方块那一行产出花纹拟态 fancy_mimic_<花纹>）。
-加底材时在 BASES 加一行、FancyMaterial 加一行，重跑本脚本（第六批 6a 加了混凝土、虚空石，第七批加了恶魔护板）。
+加底材时在 BASES 加一行、FancyMaterial 加一行，重跑本脚本。
 group = essentialcraft5:fancy_<花纹>：配方书里同一种花纹的不同底材并成一个按钮。
 """
 import glob
@@ -31,14 +31,14 @@ MOD = 'essentialcraft5:'
 # 注册名里的底材段 → 底材物品（和 FancyMaterial 同顺序；最后一行是花纹拟态）
 BASES = [
     ('fancy_mru', 'magical_slag'),
-    ('fancy_concrete', 'concrete'),              # 第六批 6a（ECVoid）
+    ('fancy_concrete', 'concrete'),              # ECVoid
     ('fancy_fortified_stone', 'fortified_stone'),
     ('fancy_cold_stone', 'cold_stone'),
     ('fancy_magic_plating', 'magic_plating'),
     ('fancy_pale_plating', 'pale_plating'),
-    ('fancy_void_stone', 'void_stone'),          # 第六批 6a（ECVoid）
+    ('fancy_void_stone', 'void_stone'),          # ECVoid
     ('fancy_mithriline_plating', 'mithriline_plating'),
-    ('fancy_demonic_plating', 'demonic_plating'),  # 第七批（ECDemonic）
+    ('fancy_demonic_plating', 'demonic_plating'),  # ECDemonic
     ('fancy_mimic', 'mimic'),
 ]
 

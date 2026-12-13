@@ -82,7 +82,10 @@ public final class TransferEndpoints {
         if (type == ForgeCapabilities.ITEM_HANDLER) {
             var storage = ItemStorage.SIDED.find(entity.getLevel(), entity.getBlockPos(), entity.getBlockState(), entity, side);
             if (storage != null) {
-                return LazyOptional.of(() -> new ExternalItems(storage)).cast();
+                var level = entity.getLevel();
+                var pos = entity.getBlockPos().immutable();
+                return LazyOptional.of(() -> new ExternalItems(storage,
+                        () -> !entity.isRemoved() && level.isLoaded(pos) && level.getBlockEntity(pos) == entity)).cast();
             }
         } else if (type == ForgeCapabilities.ENERGY) {
             var energy = EnergyStorage.SIDED.find(entity.getLevel(), entity.getBlockPos(), entity.getBlockState(), entity, side);

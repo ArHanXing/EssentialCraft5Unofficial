@@ -117,7 +117,7 @@
       "blockentity/MagicalFurnaceBlockEntity.java:360 — 这件东西可能落到的角（几率为 0 的不看）1 格内 ≥ 8 个掉落物（OUTPUT_LIMIT，L147）就暂停，先看角再掷骰；产物先并进附近同种掉落物（drop）",
       "blockentity/MagicalFurnaceBlockEntity.java:343 — 输入在 essentialcraft5:magical_furnace_no_bonus 里不多出产物；标签默认成员 tools/tags/ecvoidmachines.json（湿海绵、#forge:dusts）",
       "data/essentialcraft5/recipes/void_machines/magical_furnace.json — SRI / PCP / VEV，P = 魔力强化板",
-      "recipe/OreSmeltingRecipe.java:45 / blockentity/MagmaticFurnaceBlockEntity.java:41 — 岩浆熔炉粗矿 1 倍、矿石 2 倍；冶炼炉 4 / 2 倍（batch6b.md §2.2）",
+      "recipe/OreSmeltingRecipe.java:45 / blockentity/MagmaticFurnaceBlockEntity.java:41 — 岩浆熔炉粗矿 1 倍、矿石 2 倍；冶炼炉 4 / 2 倍",
       "data/essentialcraft5/advancements/guide/void_machines/magical_furnace.json — structure_formed，结构 essentialcraft5:magical_furnace"
     ]
   },

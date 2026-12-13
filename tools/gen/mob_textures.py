@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""新怪物的派生贴图（第十三批 13c-Fb，batch13.md §10「贴图」）：从主贴图生成发光层、精英层和换色派生，不另画。
+"""新怪物的派生贴图：从主贴图生成发光层、精英层和换色派生，不另画。
 
 贴图位置照 client/render/mob/MobTextures 的约定：textures/entity/<id>/<id>.png 是主贴图，派生图写在同一个目录。
 

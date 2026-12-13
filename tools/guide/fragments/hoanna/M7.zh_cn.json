@@ -142,7 +142,7 @@
       "data/essentialcraft5/loot_tables/chests/town_tower.json、catacombs.json（tools/gen/hoanna_loot.py 生成）— 两张相同：抽 6~17 次、总权重 343；每箱期望：榍石 4.02、闪耀榍石 1.34、虚空三件各 0.20、余烬合计 9.36、神秘饰品 0.50、炉渣 8.21、中期材料各 1.76、水晶粉 0.84（脚本打印）",
       "loot/HoannaLoot.java — TOWN_TOWER：城镇塔顶；CATACOMBS：墓穴出口房间",
       "api/MagicianTableUpgrades.java:44~46 — void_plating 6、void_core 7.5、void_mru_reactor 10",
-      "registry/ECVoid.java — 虚空核心、MRU 反应核没有配方；余烬 EMBERS 标签（第七批余烬锻炉用，本批没有用处）",
+      "registry/ECVoid.java — 虚空核心、MRU 反应核没有配方；余烬 EMBERS 标签（余烬锻炉用，这一章没有用处）",
       "registry/ECVoid.java:CONCRETE / LEVITATOR / SPREADER — 没有配方、要镐、掉自己；block/LevitatorBlock、SpreaderBlock（散射器亮度 15）",
       "item/bauble/MysticalAccessoryItem.java — 形态 0~2、三项抗性各 [0, 0.1)，HOANNA_RADIATION = car",
       "glossary.md L96~97、L115 — 误译「无效的核心」「空白板」「灰烬」"
@@ -239,7 +239,7 @@
       "entity/MRUResistances.java:DEFAULTS — void_glass=15、void_stone=18（配置 machines.mru_presence.block_resistances）；1/⌊r⌋ 放过",
       "tools/tags/ecvoid.json — mru_coil_base += void_stone；mrucuec_casing += void_stone、void_glass",
       "block/FancyMaterial.java:VOID_STONE — 花纹底材；tools/gen/fancy_recipes.py",
-      "现代矿井的虚空石：M6 的 ModernShaftPieces（原作 StructureModernShaftPieces 用 voidStone）"
+      "现代矿井的虚空石：ModernShaftPieces（原作 StructureModernShaftPieces 用 voidStone）"
     ]
   },
   {
@@ -304,7 +304,7 @@
       "data/essentialcraft5/recipes/void/void_plating.json — essentialcraft5:magician_table，中心 void_stone、四角 null、mru 1000（原作 RecipesCore L96）",
       "api/MagicianTableUpgrades.java:44 — void_plating ×6",
       "gun/GunMaterials.java:60 / 72 — Body void（void_plating）1200 / 18 / 4 / 2 / 6 / 2 / 8；SNIPER_SCOPES void 12F；物品注册即开放",
-      "「以后的机器」：batch6a §12.3（6b 机器共要虚空板约 30）、第七批虚空套装"
+      "「以后的机器」：虚空机器共要虚空板约 30，另有虚空套装"
     ]
   }
 ]

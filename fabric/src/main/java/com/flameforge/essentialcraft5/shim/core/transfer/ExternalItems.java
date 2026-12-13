@@ -10,13 +10,16 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
-final class ExternalItems implements IItemHandler {
+public final class ExternalItems implements IItemHandler {
     private final Storage<ItemVariant> storage;
     private final SlottedStorage<ItemVariant> slots;
+    private final BooleanSupplier available;
 
-    ExternalItems(Storage<ItemVariant> storage) {
+    public ExternalItems(Storage<ItemVariant> storage, BooleanSupplier available) {
         this.storage = storage;
+        this.available = available;
         this.slots = storage instanceof SlottedStorage<ItemVariant> slotted ? slotted : null;
     }
 
@@ -27,8 +30,11 @@ final class ExternalItems implements IItemHandler {
     }
 
     private StorageView<ItemVariant> view(int slot) {
+        if (!available.getAsBoolean() || slot < 0) {
+            return null;
+        }
         if (slots != null) {
-            return slots.getSlot(slot);
+            return slot < slots.getSlotCount() ? slots.getSlot(slot) : null;
         }
         List<StorageView<ItemVariant>> entries = views();
         return slot < entries.size() ? entries.get(slot) : null;
@@ -36,6 +42,9 @@ final class ExternalItems implements IItemHandler {
 
     @Override
     public int getSlots() {
+        if (!available.getAsBoolean()) {
+            return 0;
+        }
         // 无固定格子的仓库另留一个放入新种类的入口。
         return slots == null ? views().size() + 1 : slots.getSlotCount();
     }
@@ -52,17 +61,19 @@ final class ExternalItems implements IItemHandler {
 
     @Override
     public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        if (stack.isEmpty()) {
-            return ItemStack.EMPTY;
+        if (stack.isEmpty() || slot < 0 || slot >= getSlots()) {
+            return stack;
         }
         ItemVariant variant = ItemVariant.of(stack);
         Storage<ItemVariant> destination = slots == null ? storage : slots.getSlot(slot);
         if (slots == null) {
-            StorageView<ItemVariant> existing = view(slot);
-            if (existing != null && !existing.getResource().equals(variant)) {
-                return stack;
+            // 无槽仓库可能分多次报告同一种物品。模拟时不能对同一份剩余空间重复计数。
+            List<StorageView<ItemVariant>> current = views();
+            int first = 0;
+            while (first < current.size() && !current.get(first).getResource().equals(variant)) {
+                first++;
             }
-            if (existing == null && views().stream().anyMatch(v -> v.getResource().equals(variant))) {
+            if (slot != first) {
                 return stack;
             }
         }
@@ -70,6 +81,9 @@ final class ExternalItems implements IItemHandler {
             int accepted = Math.toIntExact(destination.insert(variant, stack.getCount(), tx));
             if (accepted < 0 || accepted > stack.getCount()) {
                 throw new IllegalStateException("放入量超出请求范围");
+            }
+            if (accepted == 0) {
+                return stack;
             }
             if (!simulate) {
                 tx.commit();
@@ -90,6 +104,9 @@ final class ExternalItems implements IItemHandler {
             int taken = Math.toIntExact(source.extract(item, count, tx));
             if (taken < 0 || taken > count) {
                 throw new IllegalStateException("取出量超出请求范围");
+            }
+            if (taken == 0) {
+                return ItemStack.EMPTY;
             }
             if (!simulate) {
                 tx.commit();

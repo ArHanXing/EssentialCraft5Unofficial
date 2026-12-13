@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-修原作机器 OBJ 模型的退化贴图坐标（第十一批）：
+修原作机器 OBJ 模型的退化贴图坐标：
 
     python tools/gen/fix_obj_uv.py                  # 从原作读 OBJ、修好后写进 models/block/（可重复跑，结果逐字节相同）
     python tools/gen/fix_obj_uv.py check            # 只打印统计，不写文件
@@ -17,7 +17,7 @@
 
 改了什么：只改「UV 面积为 0」的那些面引用的贴图坐标——给它们新加 vt 行（追加在文件末尾），把这些 f 行的 vt 序号改指新行。
 顶点、法线、面的顺序、别的面的 UV、MTL、贴图一律不动；除了这些 f 行和末尾新加的 vt，原文逐行保留。处理的是 MODELS 这 22 个。
-mirrorinv.obj 在第八批导入后末尾加过玻璃背面（MIRRORINV_TAIL），这里照原样接回去。
+mirrorinv.obj 导入后末尾加过玻璃背面（MIRRORINV_TAIL），这里照原样接回去。
 
 怎么展开（_keep_flat → _build_panels → _build_masks → _choose_policies → run）：
   0. 先挑出不用修的：原来那条线整条落在同一种颜色里的面，游戏里画出来就是一块纯色、并没有条纹——好些是原作有意拿几何
@@ -84,7 +84,7 @@ MODELS = [
     'mrureactor_btm', 'potionspreader', 'radiatingchamber', 'sunraycollector',
 ]
 
-# 第八批导入后加在 mirrorinv.obj 末尾的玻璃背面（逐字照原样接回去，见 asset_map.tsv 的 MODIFIED 行）
+# 导入后加在 mirrorinv.obj 末尾的玻璃背面（逐字照原样接回去，见 asset_map.tsv 的 MODIFIED 行）
 MIRRORINV_TAIL = [
     '# EC5: back side of the glass (pPlane1 reversed, normal -z). Items are drawn with back-face culling and many views',
     '# look at the back of the plane (the default block/block GUI angle, the left hand, a dropped item turning round),',
@@ -1389,7 +1389,7 @@ def fixed_text(name):
 
 
 def original_text(name):
-    """原作 + 第八批加的尾巴（修之前游戏里实际用的那份）"""
+    """原作 + 导入后加的尾巴（修之前游戏里实际用的那份）"""
     text = original_obj(name)
     tail = EXTRA_TAIL.get(name)
     if tail:

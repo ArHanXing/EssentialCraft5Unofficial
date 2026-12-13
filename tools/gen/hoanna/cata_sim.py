@@ -1,7 +1,7 @@
-# 用法：python cata_sim.py <出口概率>，例：python cata_sim.py 0.1（D13 A；原作 0.0625）。固定跑修过向南走廊、半径上限 112 的 3 000 座
-# 第六批 6a 规划时写的（batch6a §4.1、D13）：模拟原作墓穴布局，算「房间数、出口占比、没入口的墓穴比例、半径截到 112 后的箱子总量」。
+# 用法：python cata_sim.py <出口概率>，例：python cata_sim.py 0.1（原作 0.0625）。固定跑修过向南走廊、半径上限 112 的 3 000 座
+# 规划海纳尔结构时写的：模拟原作墓穴布局，算「房间数、出口占比、没入口的墓穴比例、半径截到 112 后的箱子总量」。
 # 移植后的 Java 布局 worldgen/hoanna/underground/OldCatacombsPieces.layout 修了向南走廊的错位（原作 L316）、加了半径上限 112、出口 1/10；
-# 2026-09-29 M6 用 500 个种子复核：房间 14.49 / 座、出口占比 0.0985、没有出口 24.6%（本脚本 3 000 种子 22%），GameTest catacombLayoutBoundedAndConnected 守着。
+# 2026-09-29 用 500 个种子复核：房间 14.49 / 座、出口占比 0.0985、没有出口 24.6%（本脚本 3 000 种子 22%），GameTest catacombLayoutBoundedAndConnected 守着。
 # 模拟原作 StructureOldCatacombs 的布局（Room 5x5x5，Corridor 5x5x32~63），统计大小、房间数、出口（箱子）数
 import random, statistics, sys
 def inter(a,b): return a[3]>=b[0] and a[0]<=b[3] and a[5]>=b[2] and a[2]<=b[5] and a[4]>=b[1] and a[1]<=b[4]

@@ -6,13 +6,13 @@ import net.minecraft.world.level.levelgen.XoroshiroRandomSource;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 
 /**
- * 海纳尔气候普查（第六批 6a M1）：不起游戏，按海纳尔噪声设置复算群系源要用的温度、湿度、大陆度，给 climate.py 定 multi_noise 分界。
+ * 海纳尔气候普查：不起游戏，按海纳尔噪声设置复算群系源要用的温度、湿度、大陆度，给 climate.py 定 multi_noise 分界。
  * 用法见同目录 climate.py 的文件头。输出每行「温度 湿度 大陆度」，采样点是方块坐标 x、z ∈ [−half, half)、步长 step（y 不影响这三个值）。
  * <p>
  * 和游戏里一致的地方（1.20.1 源码）：
  * <ul>
  *   <li>随机源：{@code RandomState} 构造器 {@code settings.getRandomSource().newInstance(seed).forkPositional()}（海纳尔不是 legacy，= Xoroshiro），
- *       每个噪声 {@code Noises.instantiate} → {@code NormalNoise.create(random.fromHashOf(噪声 id), 参数)}；海纳尔的噪声 id 是 D1 A′ 的副本
+ *       每个噪声 {@code Noises.instantiate} → {@code NormalNoise.create(random.fromHashOf(噪声 id), 参数)}；海纳尔的噪声 id 是主世界噪声的副本
  *       {@code essentialcraft5:hoanna/<原 id>}（{@code HoannaTerrain.copyId}）。</li>
  *   <li>路由：温度 / 湿度 = {@code shifted_noise(shift_x, 0, shift_z, xz 0.25, y 0)}；大陆度 = {@code overworld/continents} = 同样的 shifted_noise（外面的 flat_cache 不改值）；
  *       shift_x = {@code ShiftA}：offset 噪声取 (x/4, 0, z/4) × 4，shift_z = {@code ShiftB}：取 (z/4, x/4, 0) × 4（{@code DensityFunctions} L899~951）。</li>

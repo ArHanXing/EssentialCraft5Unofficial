@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-地脉投影仪投影表实测的驱动脚本（第五批集成，batch5.md §9「投影表实测」）：
+地脉投影仪投影表实测的驱动脚本：
 
     python tools/gen/ley_projector/survey.py            # 工程根目录下跑；Windows（要起 Gradle 和本地端口）
 

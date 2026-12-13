@@ -8,6 +8,8 @@ import com.flameforge.essentialcraft5.registry.ECCrafter;
 import com.flameforge.essentialcraft5.registry.ECMagmatic;
 import com.flameforge.essentialcraft5.registry.ECStorage;
 import com.flameforge.essentialcraft5.shim.common.capabilities.ForgeCapabilities;
+import com.flameforge.essentialcraft5.shim.core.transfer.ExternalItems;
+import com.flameforge.essentialcraft5.shim.core.transfer.TransferScope;
 import com.flameforge.essentialcraft5.shim.fluids.FluidStack;
 import com.flameforge.essentialcraft5.shim.fluids.FluidUtil;
 import com.flameforge.essentialcraft5.shim.fluids.capability.templates.FluidTank;
@@ -19,20 +21,27 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.base.SingleItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import team.reborn.energy.api.EnergyStorage;
 
+import java.util.List;
 import java.util.UUID;
 
 @GameTestHolder("essentialcraft5")
@@ -195,5 +204,94 @@ public final class TransferBridgeTests {
             }
             helper.assertTrue(machine.buffer() == before - 80 && machine.totalOutput() == sent + 80, "实际只输出一次");
         }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void shulkerHandlerRereadsChangedContents(GameTestHelper helper) {
+        ItemStack box = new ItemStack(Items.BLUE_SHULKER_BOX);
+        box.setHoverName(Component.literal("材料"));
+        var handler = box.getCapability(ForgeCapabilities.ITEM_HANDLER).orElseThrow(IllegalStateException::new);
+        helper.assertTrue(handler.getSlots() == 27, "潜影盒应有 27 个槽");
+        helper.assertTrue(handler.insertItem(0, new ItemStack(Items.SHULKER_BOX), false).getCount() == 1,
+                "潜影盒不能互相套入");
+        helper.assertTrue(handler.insertItem(0, new ItemStack(Items.COBBLESTONE, 3), false).isEmpty(), "存入潜影盒失败");
+        NonNullList<ItemStack> outside = NonNullList.withSize(27, ItemStack.EMPTY);
+        outside.set(1, new ItemStack(Items.DIRT, 5));
+        ContainerHelper.saveAllItems(BlockItem.getBlockEntityData(box), outside);
+        var again = box.getCapability(ForgeCapabilities.ITEM_HANDLER).orElseThrow(IllegalStateException::new);
+        helper.assertTrue(again.getStackInSlot(0).isEmpty() && again.getStackInSlot(1).getCount() == 5,
+                "应读到盒内被别处改过的内容");
+        helper.assertTrue(again.extractItem(0, 1, false).isEmpty(), "已被别处拿走的圆石不能再取出");
+        helper.assertTrue(again.insertItem(2, new ItemStack(Items.STONE, 2), false).isEmpty(), "存入石头失败");
+        NonNullList<ItemStack> written = NonNullList.withSize(27, ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(BlockItem.getBlockEntityData(box), written);
+        helper.assertTrue(written.get(0).isEmpty() && written.get(1).is(Items.DIRT) && written.get(1).getCount() == 5
+                && written.get(2).is(Items.STONE) && written.get(2).getCount() == 2, "写回时不能用旧内容覆盖");
+        ItemStack before = box.copy();
+        try (Transaction tx = Transaction.openOuter()) {
+            TransferScope.run(tx, () -> {
+                helper.assertTrue(again.extractItem(1, 2, false).getCount() == 2, "取出数量不符");
+                var inside = box.getCapability(ForgeCapabilities.ITEM_HANDLER).orElseThrow(IllegalStateException::new);
+                helper.assertTrue(inside.getStackInSlot(1).getCount() == 3, "同一事务内重查应看到剩余数量");
+                helper.assertTrue(ItemStack.matches(before, box), "事务提交前不应写回物品数据");
+                return 0;
+            });
+        }
+        helper.assertTrue(ItemStack.matches(before, box) && again.getStackInSlot(1).getCount() == 5, "撤销后应还原");
+        try (Transaction tx = Transaction.openOuter()) {
+            TransferScope.run(tx, () -> again.extractItem(1, 2, false).getCount());
+            tx.commit();
+        }
+        NonNullList<ItemStack> committed = NonNullList.withSize(27, ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(BlockItem.getBlockEntityData(box), committed);
+        helper.assertTrue(committed.get(1).getCount() == 3, "提交后应写回剩余数量");
+        ItemStack moved = box.split(1);
+        helper.assertTrue(again.insertItem(3, new ItemStack(Items.STONE), false).getCount() == 1
+                && again.getStackInSlot(1).isEmpty(), "拆走后的空栈不能再存取");
+        helper.assertTrue(moved.getCapability(ForgeCapabilities.ITEM_HANDLER).orElseThrow(IllegalStateException::new)
+                .getStackInSlot(1).getCount() == 3, "拆出的盒子应带着原内容");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void externalItemsCountSpaceOnceAndExpire(GameTestHelper helper) {
+        List<SingleItemStorage> parts = List.of(stoneBin(), stoneBin());
+        boolean[] alive = {true};
+        var bridge = new ExternalItems(new CombinedStorage<>(parts), () -> alive[0]);
+        ItemStack rest = new ItemStack(Items.STONE, 20);
+        for (int i = 0; i < bridge.getSlots(); i++) {
+            rest = bridge.insertItem(i, rest, true);
+        }
+        helper.assertTrue(rest.getCount() == 10, "模拟放入只能把剩余空间算一次，实际剩 " + rest.getCount());
+        helper.assertTrue(bridge.getStackInSlot(9).isEmpty() && bridge.extractItem(-1, 1, false).isEmpty()
+                && bridge.insertItem(9, new ItemStack(Items.STONE), false).getCount() == 1, "越界下标应当无效");
+        alive[0] = false;
+        helper.assertTrue(bridge.getSlots() == 0 && bridge.extractItem(0, 1, false).isEmpty()
+                && bridge.insertItem(0, new ItemStack(Items.STONE), false).getCount() == 1, "失效后旧接口不能再用");
+        helper.assertTrue(parts.get(0).getAmount() == 5 && parts.get(1).getAmount() == 5, "仓库内容不该变");
+
+        helper.setBlock(POS, Blocks.CHEST);
+        var chest = helper.getBlockEntity(POS);
+        var handler = chest.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).orElseThrow(IllegalStateException::new);
+        helper.assertTrue(handler.getStackInSlot(99).isEmpty(), "越界格子应为空");
+        helper.assertTrue(handler.insertItem(0, new ItemStack(Items.STONE, 3), false).isEmpty(), "放入箱子失败");
+        helper.setBlock(POS, Blocks.AIR);
+        helper.assertTrue(handler.getSlots() == 0 && handler.extractItem(0, 1, false).isEmpty()
+                && handler.insertItem(0, new ItemStack(Items.STONE), false).getCount() == 1, "方块移除后旧接口不能再用");
+        helper.succeed();
+    }
+
+    private static SingleItemStorage stoneBin() {
+        SingleItemStorage bin = new SingleItemStorage() {
+            @Override
+            protected long getCapacity(ItemVariant variant) {
+                return 10;
+            }
+        };
+        try (Transaction tx = Transaction.openOuter()) {
+            bin.insert(ItemVariant.of(Items.STONE), 5, tx);
+            tx.commit();
+        }
+        return bin;
     }
 }

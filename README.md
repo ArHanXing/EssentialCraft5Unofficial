@@ -49,13 +49,15 @@ Install the same file on the client and server. Choose one row for your game ver
 | Minecraft | Loader | Java | Required mods |
 |---|---|---|---|
 | 1.20.1 | Forge 47.4.13+ | 17 | Curios API 5.14+ |
-| 1.20.1 | Fabric Loader 0.16.10+ | 17 | Fabric API 0.92.6+ and [Trinkets 3.7.2](https://modrinth.com/mod/trinkets/version/3.7.2) |
+| 1.20.1 | Fabric Loader 0.16.10+ | 17 | Fabric API 0.92.6+ and [Trinkets 3.7.2+](https://modrinth.com/mod/trinkets/version/3.7.2) |
 | 1.21.1 | NeoForge 21.1.265+ | 21 | Curios API 9.6.1+ |
-| 1.21.1 | Fabric Loader 0.16.1+ | 21 | Fabric API 0.116.18+ and Trinkets 3.10.0+ |
+| 1.21.1 | Fabric Loader 0.16.10+ | 21 | Fabric API 0.116.18+ and Trinkets 3.10.0+ |
 
 JEI displays machine recipes. For EMI, install JEI alongside it. On 1.20.1, the MRU Converter can also supply mana to Botania. If you use Sodium 0.5 on 1.20.1 Fabric, install Indium for mimic block rendering.
 
-Back up your world before switching loaders. When you first join a Fabric world with Curios data, compatible accessories move to Trinkets slots. Other items go to your inventory or drop at your feet if it is full. Keep a backup for switching back. On 1.20.1 Fabric, copy the server configuration from the world's `serverconfig/` folder to `config/` before starting the server.
+Back up your world before switching loaders. When you first join a Fabric world with Curios data, compatible accessories move to Trinkets slots. Other items go to your inventory or drop at your feet if it is full. Items from mods that are not installed stay in the old data and move on a later login once those mods are installed. Keep a backup for switching back. On 1.20.1 Fabric, copy the server configuration from the world's `serverconfig/` folder to `config/` before starting the server.
+
+Worlds from 1.1.0 and 1.2.0 can be upgraded to the current version directly. Back up the world before upgrading.
 
 On first join you receive the Research Book. Hold **Ctrl** over an item's tooltip to open its page.
 
@@ -90,6 +92,8 @@ Check out the branch named for your Minecraft version. Use JDK 17 for `1.20.1` a
 | `1.20.1` | Forge | `./gradlew :forge:build` | `build/libs/` |
 | `1.20.1` or `1.21.1` | Fabric | `./gradlew :fabric:build` | `fabric/build/libs/` |
 | `1.21.1` | NeoForge | `./gradlew :neoforge:build` | `build/libs/` |
+
+The Forge build is named `EssentialCraft5Unofficial-<version>.jar`. Release downloads use the name `EssentialCraft5Unofficial-forge-1.20.1-<version>.jar` for the same file.
 
 The `common` module holds shared code and resources. Fabric builds generate a separate source tree in `fabric/build/`. Edit the sources or the rules in `fabric/port/` to make changes. The build checks replacements against the original source.
 
@@ -139,13 +143,15 @@ To build only Forge or NeoForge, add `-PnoFabric` to skip Fabric setup and depen
 | Minecraft | 加载器 | Java | 必装模组 |
 |---|---|---|---|
 | 1.20.1 | Forge 47.4.13 及以上 | 17 | Curios API 5.14 及以上 |
-| 1.20.1 | Fabric Loader 0.16.10 及以上 | 17 | Fabric API 0.92.6 及以上、[Trinkets 3.7.2](https://modrinth.com/mod/trinkets/version/3.7.2) |
+| 1.20.1 | Fabric Loader 0.16.10 及以上 | 17 | Fabric API 0.92.6 及以上、[Trinkets 3.7.2 及以上](https://modrinth.com/mod/trinkets/version/3.7.2) |
 | 1.21.1 | NeoForge 21.1.265 及以上 | 21 | Curios API 9.6.1 及以上 |
-| 1.21.1 | Fabric Loader 0.16.1 及以上 | 21 | Fabric API 0.116.18 及以上、Trinkets 3.10.0 及以上 |
+| 1.21.1 | Fabric Loader 0.16.10 及以上 | 21 | Fabric API 0.116.18 及以上、Trinkets 3.10.0 及以上 |
 
 安装 JEI 可以查看机器配方。使用 EMI 时也需要同时安装 JEI。1.20.1 安装植物魔法后，MRU 转换器还可以输出魔力。1.20.1 Fabric 使用 Sodium 0.5 时，请同时安装 Indium，以便正常显示拟态方块。
 
-更换加载器前请备份存档。带着 Curios 饰品首次进入 Fabric 版时，符合条件的饰品会移入 Trinkets 的对应槽位。放不下的物品会移入背包，背包满时会掉在脚边。切回原加载器时请使用备份。1.20.1 Fabric 版沿用服务端配置时，请在开服前把世界目录 `serverconfig/` 中的本模组配置复制到 `config/`。
+更换加载器前请备份存档。带着 Curios 饰品首次进入 Fabric 版时，符合条件的饰品会移入 Trinkets 的对应槽位。放不下的物品会移入背包，背包满时会掉在脚边。未安装的模组的物品会保留在旧数据中，装回对应模组后再次登录即可继续迁移。切回原加载器时请使用备份。1.20.1 Fabric 版沿用服务端配置时，请在开服前把世界目录 `serverconfig/` 中的本模组配置复制到 `config/`。
+
+1.1.0 和 1.2.0 的存档可以直接升级到当前版本，升级前请备份存档。
 
 玩家第一次进入世界时会获得研究手册。在物品提示上按住 **Ctrl** 即可翻到介绍该物品的页面。
 
@@ -180,6 +186,8 @@ To build only Forge or NeoForge, add `-PnoFabric` to skip Fabric setup and depen
 | `1.20.1` | Forge | `./gradlew :forge:build` | `build/libs/` |
 | `1.20.1` 或 `1.21.1` | Fabric | `./gradlew :fabric:build` | `fabric/build/libs/` |
 | `1.21.1` | NeoForge | `./gradlew :neoforge:build` | `build/libs/` |
+
+Forge 版构建产物名为 `EssentialCraft5Unofficial-<版本>.jar`，发布页的下载文件改名为 `EssentialCraft5Unofficial-forge-1.20.1-<版本>.jar`，内容相同。
 
 共用的源码和资源在 `common` 模块中。Fabric 构建会在 `fabric/build/` 下生成独立的源码副本。修改时请编辑原始源码或 `fabric/port/` 中的规则。构建会检查替换规则与原文是否匹配。
 

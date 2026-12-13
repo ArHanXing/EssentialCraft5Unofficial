@@ -109,6 +109,17 @@ and are not covered by this mod's CC BY-SA 4.0 license:
 虚空箱等三个界面里的玩家物品栏部分，以及元素 / 虚弱工具图标（原版金工具改色）、混沌和传送门贴图（原版下界传送门改色）、恐惧仙人掌（原版仙人掌）。
 这些部分属于 Mojang Studios，不在本模组的 CC BY-SA 4.0 授权范围内。
 
+## Bundled libraries / 内嵌库
+
+The Fabric builds include the following libraries as nested jars. Each nested jar carries its own license file.
+
+- **Forge Config API Port** by **Fuzs**, licensed under MPL-2.0
+  - https://github.com/Fuzss/forgeconfigapiport
+- **Team Reborn Energy** by **TechReborn**, licensed under MIT
+  - https://github.com/TechReborn/Energy
+
+Fabric 版以内嵌 jar 的形式附带上述两个库：Fuzs 的 Forge Config API Port（MPL-2.0）和 TechReborn 的 Team Reborn Energy（MIT），各自的许可证文件随 jar 一同分发。
+
 ## Third-party assets not included / 未收录的第三方素材
 
 The original mod ships some assets that are not the original authors' to license.

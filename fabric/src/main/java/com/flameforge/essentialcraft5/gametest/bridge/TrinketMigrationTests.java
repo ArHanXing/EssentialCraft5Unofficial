@@ -107,7 +107,16 @@ public final class TrinketMigrationTests {
         ItemStack first = new ItemStack(ECBaubles.OMEGA_RING.get());
         first.setHoverName(Component.literal("命名戒指"));
         ItemStack extra = new ItemStack(ECBaubles.SIGMA_RING.get());
-        CompoundTag old = source(group("ring", item(player, 7, extra), item(player, 0, first)));
+        CompoundTag rings = group("ring", item(player, 7, extra), item(player, 0, first));
+        for (String key : List.of("PersistentModifiers", "CachedModifiers")) {
+            ListTag modifiers = new ListTag();
+            CompoundTag modifier = new CompoundTag();
+            modifier.putString("Name", "legacy");
+            modifier.putDouble("Amount", 1D);
+            modifiers.add(modifier);
+            rings.getCompound("StacksHandler").put(key, modifiers);
+        }
+        CompoundTag old = source(rings);
         load(player, old);
         helper.assertTrue(old.equals(save(player).getCompound(ROOT).get(CURIOS)), "登录前保存不能丢旧档");
         ShimLoading.GAME_BUS.post(new PlayerEvent.PlayerLoggedInEvent(player));

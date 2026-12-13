@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-海纳尔区块生成开销基准（第六批 6a，batch6a.md §4.4 第 1 条；说明见同目录 hoanna_bench.md）：
+海纳尔区块生成开销基准（说明见同目录 hoanna_bench.md）：
 
     python tools/gen/hoanna_bench.py                  # 工程根目录下跑；Windows（要起 Gradle 和本地端口）；约 5~10 分钟
     python tools/gen/hoanna_bench.py --rounds 3       # 多跑几轮（默认 2 轮，每轮主世界、海纳尔各一次、先后顺序轮换）
@@ -13,7 +13,7 @@
   2. 后台 `gradlew :forge:runServer`（专用服：本模组 + Curios + run/mods 里的东西），等 RCON 连上，确认海纳尔维度在（新建世界会并入数据包维度）。
   3. 每轮、每个维度：`/jfr start` → 在从没生成过的地方 forceload 25 × 25 区块（两个维度同一轮用同一块坐标，轮与轮之间换地方）→
      抽样 `execute if loaded` 等全部生成完 → `/jfr stop` → `forceload remove all`。一段录像只含一个维度的生成
-     （JFR 自带的 json 汇总把所有维度的 chunkGen 合在一起，分不开，所以每个维度单独录；原因见 batch6a.md §4.4 核查）。
+     （JFR 自带的 json 汇总把所有维度的 chunkGen 合在一起，分不开，所以每个维度单独录）。
   4. 不管成功失败都把 server.properties 还原、删掉临时 eula。进程被硬杀（比如外层超时）不走 finally：
      下次运行一开头按备份和标记文件还原然后退出，先查有没有上次留下的 runServer / Gradle 进程再重跑。
   5. 用 JDK 的 `jfr print --json --events minecraft.ChunkGeneration` 读每段录像，按事件自带的 level 字段只取这个维度、这块区域
@@ -22,7 +22,7 @@
 指标（两个维度同样的量法，比的是比值）：
   - sum：所有 ChunkGeneration 事件的耗时之和。噪声等阶段是丢给后台线程池做的，事件耗时含排队，绝对值偏大，但两个维度一样偏。
   - wall：这一段里第一个事件开始到最后一个事件结束（生成整块区域的墙钟）。
-  - 通过线：海纳尔 / 主世界 ≤ 1.0；> 1.2 算回归（batch6a.md §4.2）。F6a 合入时先跑一次「只有地形」的基线（D1），集成时再跑全量。
+  - 通过线：海纳尔 / 主世界 ≤ 1.0；> 1.2 算回归。先在只有地形时跑一次基线，结构、地物都齐了再跑全量。
 环境变量：JAVA_TOOL_OPTIONS 带 unixdomain.tmpdir（脚本会补上，指到项目的 .gradle/uds-tmp）。同一时间只跑一个。
 """
 import argparse
@@ -328,7 +328,7 @@ def main():
     parser.add_argument('--radius', type=int, default=12, help='区块半径（12 → 25 × 25）')
     parser.add_argument('--analyze', metavar='WORLD', help='只重新统计这个存档目录里记下的录像')
     parser.add_argument('--datapack', metavar='DIR', help='开服前把这个数据包目录拷进新存档的 datapacks/（新建世界时自动启用），'
-                        '例：三个结构集 frequency 0 的对照（batch6a §4.4 第 1 条）；结果另写 hoanna_bench_result_<数据包目录名>.json')
+                        '例：三个结构集 frequency 0 的对照；结果另写 hoanna_bench_result_<数据包目录名>.json')
     args = parser.parse_args()
     global RESULT
     if args.datapack:

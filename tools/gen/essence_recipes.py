@@ -11,7 +11,7 @@
   - crystal_controller.json、crystal_extractor.json、magical_lantern.json
   - elemental_fuel_<元素>_<稀有度 0~3>.json（16 条）：同元素、同稀有度的精华 ×4 围成十字，中间按元素放
     煤（原作矿辞 gemCoal → 标签 minecraft:coals，木炭也行）/ 雪球 / 小麦种子 / 空着（风）；出 1 / 4 / 8 / 16 个燃料
-    （batch2.md §3.4 写的「精华 ×4 + 煤」是简写，原作只有火元素放煤）。
+    （原作只有火元素放煤）。
   - <元素>_focus.json（4 条）：四角金锭（essentialcraft5:gold_ingots，金锭或淡青锭）、四边铁锭、中间燃料。
 原作矿辞按 tools/oredict_map.json 换成标签或物品。
 """

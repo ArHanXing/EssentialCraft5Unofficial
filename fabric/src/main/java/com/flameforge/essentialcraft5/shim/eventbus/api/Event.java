@@ -17,7 +17,6 @@ public class Event {
         ALLOW
     }
 
-    // 子类不用再标一次，父类标了就算
     private static final ClassValue<boolean[]> TRAITS = new ClassValue<>() {
         @Override
         protected boolean[] computeValue(Class<?> type) {

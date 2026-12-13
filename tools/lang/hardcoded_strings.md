@@ -49,7 +49,7 @@
 | client/gui/GuiFilter.java:105 | Metadata: Not Ignored | gui.essentialcraft5.filter.damage.matched | Durability: Matched | 耐久：匹配 |
 | client/gui/GuiFilter.java:112 | NBT Tag: Ignored | gui.essentialcraft5.filter.nbt.ignored | NBT: Ignored | NBT：忽略 |
 | client/gui/GuiFilter.java:115 | NBT Tag: Not Ignored | gui.essentialcraft5.filter.nbt.matched | NBT: Matched | NBT：匹配 |
-| client/gui/GuiFilter.java:123；GuiCraftingFrame.java:80 | Ore Dictionary: Ignored | gui.essentialcraft5.filter.tag.ignored | Match by Tag: Off | 按标签：关（原作「忽略矿辞」和这个开关语义相反，第六批 6b 按「按标签」改写） |
+| client/gui/GuiFilter.java:123；GuiCraftingFrame.java:80 | Ore Dictionary: Ignored | gui.essentialcraft5.filter.tag.ignored | Match by Tag: Off | 按标签：关（原作「忽略矿辞」和这个开关语义相反，按「按标签」改写） |
 | client/gui/GuiFilter.java:126；GuiCraftingFrame.java:83 | Ore Dictionary: Not Ignored | gui.essentialcraft5.filter.tag.matched | Match by Tag: On | 按标签：开 |
 | client/gui/GuiMIMScreen.java:202 | Request | gui.essentialcraft5.mim.request | Request | 请求 |
 | client/gui/GuiMIMScreen.java:420 | Craft | gui.essentialcraft5.mim.craft | Craft | 合成 |
@@ -68,7 +68,7 @@
 |---|---|---|---|---|
 | common/item/ItemsCore.java:133 | Converts life energy of fallen foes to your hunger | tooltip.essentialcraft5.void_helmet | Converts the life energy of fallen foes into food | 将倒下敌人的生命能量转化为你的饱食度 |
 | common/item/ItemsCore.java:138 | Can dodge 20% of attacks | tooltip.essentialcraft5.void_chestplate | Can dodge 20% of attacks | 有 20% 几率闪避攻击 |
-| common/item/ItemsCore.java:142 | Can phase-shift through monsters | tooltip.essentialcraft5.void_leggings | Can phase-shift through monsters | 能相位偏移穿过怪物（第七批不用这个键：原作没有实现，删提示行，batch7.md §4.3） |
+| common/item/ItemsCore.java:142 | Can phase-shift through monsters | tooltip.essentialcraft5.void_leggings | Can phase-shift through monsters | 能相位偏移穿过怪物（不用这个键：原作没有实现，删提示行） |
 | common/item/ItemsCore.java:146 | Negates 90% of falldamage | tooltip.essentialcraft5.void_boots | Negates 90% of fall damage | 抵消 90% 摔落伤害 |
 | common/item/ItemsCore.java:152 | Linses created from the moonlight metal to see unpurity | tooltip.essentialcraft5.inquisitorium_helmet | Lenses forged from moonlight metal to see impurity | 以月光金属磨成的镜片，能看穿一切不洁 |
 | common/item/ItemsCore.java:157 | Be quiet, Dominique! | tooltip.essentialcraft5.inquisitorium_chestplate | Be quiet, Dominique! | 安静点，多米尼克！ |
@@ -134,7 +134,7 @@
 | common/item/ItemMagicalBuilder.java:142 | [Magical Builder]Both points already set! Shift-rightclick air to reset! | message.essentialcraft5.builder.both_set | [Building Wand] Both points are already set! Sneak + right-click the air to reset. | [创世神之杖] 两个点都已设置！潜行对空气右键可重置 |
 | common/item/ItemMagicalBuilder.java:149 | `"[Magical Builder]Set the block to: "+name` | message.essentialcraft5.builder.block | [Building Wand] Block set to: %s | [创世神之杖] 方块已设为：%s |
 | common/item/ItemMagicalBuilder.java:159 | [Magical Builder]Both points reseted! | message.essentialcraft5.builder.reset | [Building Wand] Both points reset! | [创世神之杖] 已重置两个点！ |
-| common/item/ItemMagicalBuilder.java:165 | `"[Magical Builder]Filled selected area! "+n+" blocks got replaced!"` | message.essentialcraft5.builder.filled | [Building Wand] Done! %s blocks changed. | [创世神之杖] 完成，改动了 %s 格！（五种模式共用，第六批 6b 改成不只说「填充」） |
+| common/item/ItemMagicalBuilder.java:165 | `"[Magical Builder]Filled selected area! "+n+" blocks got replaced!"` | message.essentialcraft5.builder.filled | [Building Wand] Done! %s blocks changed. | [创世神之杖] 完成，改动了 %s 格！（五种模式共用，改成不只说「填充」） |
 | common/item/ItemMRUMatrixProjection.java:115 | Your MRU Matrix twists with new colors! | message.essentialcraft5.matrix_projection.used | Your MRU Matrix twists with new colors! | 你的 MRU 矩阵扭曲出了新的色彩！ |
 | common/item/ItemSecret.java:110 | You gase into the stars holding the ticket. | message.essentialcraft5.ticket.0 | You gaze at the stars, holding the ticket. | 你握着车票，凝望星空。 |
 | common/item/ItemSecret.java:111 | Suddenly a gust of wind swoops upon you. | message.essentialcraft5.ticket.1 | Suddenly a gust of wind swoops upon you. | 一阵风忽然向你卷来。 |
@@ -202,7 +202,7 @@
 | common/item/ItemCharm.java:25、171 | `"Charm Of "+name`（10 种，原作名字写死，语言文件里的「Elemental Charm」从没显示过） | item.essentialcraft5.charm_of_fire / water / earth / air / steam / magma / lightning / life / rain / dust | Charm of Fire / Water / Earth / Air / Steam / Magma / Lightning / Life / Rain / Dust | 火之护符 / 水之护符 / 地之护符 / 风之护符 / 蒸汽护符 / 岩浆护符 / 雷电护符 / 生命护符 / 雨水护符 / 尘土护符 |
 | common/item/ItemCapturedSoul.java:47 | `name+" - "+entity` | item.essentialcraft5.captured_soul.with_entity | Captured Soul - %s | 被俘灵魂（%s） |
 | common/item/ItemSpawnEggEC.java | 已决定改成原版式刷怪蛋 | item.essentialcraft5.<实体>_spawn_egg | Wind Mage Spawn Egg / Demon Spawn Egg | 风法师刷怪蛋 / 恶魔刷怪蛋（其它活体同理：「<实体名>刷怪蛋」） |
-| common/entity/EntitiesCore.java:33–37 | 这 5 个实体原作没有语言键（第八批实际用的名字：`divider` 改注册成 `divider_field`「二分场」，克隆体照刷怪蛋叫「玩家克隆体」，破甲弹照计划叫「护甲破坏者」；文字在 tools/lang/keys/framework8a.json、echologram.json、echoloweapons.json） | entity.essentialcraft5.player_clone / orbital_strike / divider_field / armor_destroyer / divider_projectile | Player Clone / Orbital Strike / Divider Field / Armor Destroyer / Divider Projectile | 玩家克隆体 / 轨道打击 / 二分场 / 护甲破坏者 / 二分弹 |
+| common/entity/EntitiesCore.java:33–37 | 这 5 个实体原作没有语言键（实际用的名字：`divider` 改注册成 `divider_field`「二分场」，克隆体照刷怪蛋叫「玩家克隆体」，破甲弹照计划叫「护甲破坏者」；文字在 tools/lang/keys/framework8a.json、echologram.json、echoloweapons.json） | entity.essentialcraft5.player_clone / orbital_strike / divider_field / armor_destroyer / divider_projectile | Player Clone / Orbital Strike / Divider Field / Armor Destroyer / Divider Projectile | 玩家克隆体 / 轨道打击 / 二分场 / 护甲破坏者 / 二分弹 |
 | common/block/BlockChestEC.java:131 | 子类型 magical / void 原作共用「Magical Chest」 | block.essentialcraft5.magical_chest / void_chest | Magical Chest / Void Chest | 魔力箱子 / 虚空箱子 |
 | common/block/BlockFurnaceMagic.java:182 | 子类型 fortified / magic / pale / void 共用「Magmatic Furnace」 | block.essentialcraft5.fortified_magmatic_furnace 等 4 个 | Fortified / Magical / Pale / Void Magmatic Furnace | 强化岩浆炉 / 魔力岩浆炉 / 淡青岩浆炉 / 虚空岩浆炉 |
 | common/block/BlockDropsOre.java:116 | 子类型 overworld / nether / end 共用「Elemental Infused Ore」 | block.essentialcraft5.elemental_ore / nether_elemental_ore / end_elemental_ore | Elemental Infused Ore / Nether … / End … | 元素蕴魔矿石 / 下界元素蕴魔矿石 / 末地元素蕴魔矿石 |

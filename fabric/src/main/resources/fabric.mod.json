@@ -40,6 +40,10 @@
     "java": ">=17",
     "trinkets": ">=${trinkets_version}"
   },
+  "suggests": {
+    "jei": ">=15.0.0",
+    "botania": "*"
+  },
   "custom": {
     "loom:injected_interfaces": {
       "net/minecraft/class_1792": ["com/flameforge/essentialcraft5/shim/common/extensions/IForgeItem"],

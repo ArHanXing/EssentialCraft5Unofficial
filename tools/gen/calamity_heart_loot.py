@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""天灾之心的实体战利品表（第十三批 13e，batch13.md §5.3.5）：data/essentialcraft5/loot_tables/entities/calamity_heart.json。
+"""天灾之心的实体战利品表：data/essentialcraft5/loot_tables/entities/calamity_heart.json。
 
 整张表都要 killed_by_player；BossLoot 按「每名伤害 ≥ 10% 的参战者一份」各掷一次、直接进背包。池按下标排，GameTest 按下标核：
   0 remnant        天灾残核 ×1（每人第一次打倒另 +first_kill_bonus，由代码给，不在表里）

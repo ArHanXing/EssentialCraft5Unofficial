@@ -92,7 +92,7 @@
       }
     ],
     "_src": [
-      "data/essentialcraft5/recipes/computer/{force_absorber,force_emitter,particle_catcher,particle_emitter,force_field_core}.json — #@# / @C@ / #@#，各出 4（batch8 D4 = A，原作 1）",
+      "data/essentialcraft5/recipes/computer/{force_absorber,force_emitter,particle_catcher,particle_emitter,force_field_core}.json — #@# / @C@ / #@#，各出 4（原作 1）",
       "registry/ECComputer.java FORCE_ABSORBER 等 — genitem 74 / 68 / 66 / 67 / 65，形状照 1.10.2 代码配方 RecipeRegistry L488~703",
       "tools/gen/computer_bom.py — 全套 + 反重力板：force_field_core 5 次、void_mru_reactor 5"
     ]
@@ -262,7 +262,7 @@
       "data/essentialcraft5/recipes/computer/sound_manager.json — #C# / 767 / #C#：恶魔板 ×4、恶魔核心 ×2、力场吸收器 ×2、压力稳定器",
       "data/essentialcraft5/recipes/computer/speaker_plate.json — 力场吸收器 ×4、富神经元护板 ×4、声音管理器",
       "data/essentialcraft5/recipes/computer/vision_lens.json — #@# / ACA / #@#：富神经元护板 ×4、力场吸收器 ×2、太阳灌注玻璃 ×2、魔力纯化玻璃合金",
-      "tools/plan/batch8.md §0 第 2 条 — 原作 1.12 JSON 三处抄错，照 1.10.2 代码配方（b62e0f5^ RecipeRegistry L488~703）修"
+      "原作 1.12 JSON 三处抄错，照 1.10.2 代码配方（b62e0f5^ RecipeRegistry L488~703）修"
     ]
   },
   {
@@ -514,7 +514,7 @@
       "item/ComputerArmorEvents.java refreshSwimSpeed — forge:swim_speed + swim_speed（基础 1）",
       "item/ComputerArmorItem.java getResistance — 每件 1 / 1 / 1；mru/MRUDrain.java — 无尽 MRU 晶体付一切",
       "client/ComputerClient.java renderHud — 屏幕顶上中线 −108 / +105 两个小圆",
-      "tools/plan/batch8.md §10.3 D5 = B — 轨道打击、二分场、喷溅伤害药水、无视护甲的是破法"
+      "轨道打击、二分场、喷溅伤害药水、无视护甲的是破法"
     ]
   },
   {
