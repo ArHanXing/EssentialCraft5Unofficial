@@ -9,7 +9,7 @@ python tools/gen/ley_projector/survey.py      # 工程根目录（要起 Gradle 
 ```
 
 - `survey.py`：临时改 `run/server.properties`（存档名 `ley_survey_b5`、种子 20260929、只听 127.0.0.1、端口 25997 / RCON 25998、关看门狗），
-  没有 `run/eula.txt` 就临时写一个，后台 `gradlew runServer`，RCON 连上后在主世界、下界各 `forceload add` 以 (0, 0) 为中心的 25×25 区块，
+  没有 `run/eula.txt` 就临时写一个，后台 `gradlew :forge:runServer`，RCON 连上后在主世界、下界各 `forceload add` 以 (0, 0) 为中心的 25×25 区块，
   每分钟 `save-all flush` 数一次生成完的区块，齐了就 `stop`；最后还原 server.properties、删临时 eula，跑 `blockcount.py`。
   不碰 `run/world` 和 `run/saves`。`run/mods` 里的 TestHelper 会跟着加载（专用服上正常启动，已实测）。
 - `blockcount.py <存档>`：只读区域文件，统计主世界 y −64~63、下界 y 0~127 的方块成分，只算自己和周围 8 块都生成完的区块

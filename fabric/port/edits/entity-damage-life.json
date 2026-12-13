@@ -1,0 +1,37 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/EmberForgeBlockEntity.java",
+    "old": "entity.lifespan = Math.max(entity.lifespan, entity.getAge() + LIFESPAN_EXTENSION);",
+    "new": "com.flameforge.essentialcraft5.shim.core.world.ItemLifetime.extend(entity, LIFESPAN_EXTENSION);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalFurnaceBlockEntity.java",
+    "old": "entity.lifespan = Math.max(entity.lifespan, entity.getAge() + lifespan);",
+    "new": "com.flameforge.essentialcraft5.shim.core.world.ItemLifetime.extend(entity, lifespan);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/EmberForgeTests.java",
+    "old": "                helper.assertTrue(item.lifespan >= item.getAge() + EmberForgeBlockEntity.LIFESPAN_EXTENSION - EmberForgeBlockEntity.SCAN_INTERVAL,",
+    "new": "                helper.assertTrue(com.flameforge.essentialcraft5.shim.core.world.ItemLifetime.get(item) >= item.getAge() + EmberForgeBlockEntity.LIFESPAN_EXTENSION - EmberForgeBlockEntity.SCAN_INTERVAL,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/EmberForgeTests.java",
+    "old": "                        \"有红石时寿命照样续，实际 \" + item.lifespan + \" / 年龄 \" + item.getAge());",
+    "new": "                        \"有红石时寿命照样续，实际 \" + com.flameforge.essentialcraft5.shim.core.world.ItemLifetime.get(item) + \" / 年龄 \" + item.getAge());"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/EmberForgeTests.java",
+    "old": "            helper.assertTrue(loose.lifespan >= loose.getAge() + EmberForgeBlockEntity.LIFESPAN_EXTENSION - EmberForgeBlockEntity.SCAN_INTERVAL,",
+    "new": "            helper.assertTrue(com.flameforge.essentialcraft5.shim.core.world.ItemLifetime.get(loose) >= loose.getAge() + EmberForgeBlockEntity.LIFESPAN_EXTENSION - EmberForgeBlockEntity.SCAN_INTERVAL,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/EmberForgeTests.java",
+    "old": "                    \"寿命应续到年龄 + 6000，实际 \" + loose.lifespan + \" / 年龄 \" + loose.getAge());",
+    "new": "                    \"寿命应续到年龄 + 6000，实际 \" + com.flameforge.essentialcraft5.shim.core.world.ItemLifetime.get(loose) + \" / 年龄 \" + loose.getAge());"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/corruption/CorruptionBehaviors.java",
+    "old": "bolt.setDamage(damage);\n            player.thunderHit(level, bolt);",
+    "new": "com.flameforge.essentialcraft5.shim.core.world.LightningDamage.strike(player, level, bolt, damage);"
+  }
+]

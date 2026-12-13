@@ -1,0 +1,7 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/MobFrameworkTests.java",
+    "old": "    @GameTest(template = EMPTY, timeoutTicks = 80)\n    public static void mruPresenceIndexFollowsMoves(GameTestHelper helper) {",
+    "new": "    // 移动后还要等索引刷新，单独放一组，避免闯进邻近测试的 64 格查询范围。\n    @GameTest(template = EMPTY, timeoutTicks = 80, batch = \"ec5_presence_move\")\n    public static void mruPresenceIndexFollowsMoves(GameTestHelper helper) {"
+  }
+]

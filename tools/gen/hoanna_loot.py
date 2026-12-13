@@ -6,16 +6,16 @@
     python tools/gen/hoanna_loot.py
 
 输出（脚本和结果都提交，改表后重跑）：
-  - src/main/resources/data/essentialcraft5/loot_tables/chests/{town_tower,catacombs}.json：
+  - common/src/main/resources/data/essentialcraft5/loot_tables/chests/{town_tower,catacombs}.json：
     两张内容相同（原作 assets/essentialcraft/loot_tables/chests/town_tower.json 与 catacombs.json 逐字相同）；id 在 Java 的 loot/HoannaLoot：
     town_tower 是城镇废墟的塔顶那一圈，每座塔 4 个箱子（town_tower 拼件）；catacombs 是古代墓穴出口房间的那一个箱子。
-  - src/main/resources/data/essentialcraft5/loot_tables/entities/hologram_{addition,subtraction,multiplication,division}.json：
+  - common/src/main/resources/data/essentialcraft5/loot_tables/entities/hologram_{addition,subtraction,multiplication,division}.json：
     全息投影的四张实体表从同一个遗物列表出（id 在 Java 的 entity/HologramEntity.lootTableFor，按最后放完的那一招选一张）。
     每张 = 对应的数学核心 1 个 + 轨道打击遥控器、二分枪各一池（各 25%，batch8 D3 = A；原作各 10%）+ 全息唱片 30% + 遗物 18~20 抽
     （原作 chests/hologram 的 18~20 抽：原作 Boss 死时把所在格换成箱子，这里不放箱子，遗物和核心原地掉出）。
     每个池都带 minecraft:killed_by_player（/kill、没被玩家打过的不掉；原作四张表都没有这个条件）。
     第十批 10c：四张表末尾各加一池「故障核心必掉 1 个」，带 essentialcraft5:random_target_balance（写随机的目标平衡值，第十九章解码用）。
-  - src/main/resources/data/essentialcraft5/loot_tables/entities/inquisitorium_sentinel.json（第十批 10c）：
+  - common/src/main/resources/data/essentialcraft5/loot_tables/entities/inquisitorium_sentinel.json（第十批 10c）：
     审判庭哨兵 = 审判庭芯片 1 个 + 故障核心 1 个（带随机目标平衡值）+ 遗物 19~21 抽（同一张遗物清单），全部 killed_by_player。
   - 第十二批（batch12.md §4.1.3，卷数以定稿的「序 + 卷一～卷六」为准）：三张表末尾各加一池源质残卷，卷号由 essentialcraft5:scroll_volume 写
     （0 = 序，1～6 = 卷一～卷六，偏向开箱人 / 打倒它的人还没读过的卷）：城塔每箱 10%、卷 0～5（一座塔十几个箱子，再高就一座塔集齐）；
@@ -51,7 +51,7 @@ import hoanna_loot_vault
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-LOOT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'loot_tables')
+LOOT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'loot_tables')
 OUT = os.path.join(LOOT, 'chests')
 OUT_ENTITIES = os.path.join(LOOT, 'entities')
 

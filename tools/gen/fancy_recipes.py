@@ -4,7 +4,7 @@
 
     python tools/gen/fancy_recipes.py
 
-输出到 src/main/resources/data/essentialcraft5/recipes/decorations/*.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipes/decorations/*.json，脚本和结果都提交，改表后重跑。
 先删掉目录里旧的 *.json 再写，表里删掉的配方不会留下旧文件。
 
 来源（原作 RecipesCore.registerFancyBlockCrafts L270~373，每种底材一样；魔力凿是原作 assets/essentialcraft/recipes/magical_chisel.json）：
@@ -24,7 +24,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'decorations')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'decorations')
 
 MOD = 'essentialcraft5:'
 

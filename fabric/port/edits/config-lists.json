@@ -1,0 +1,72 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/api/CorruptionEffects.java",
+    "old": ".defineListAllowEmpty(\"disabled_effects\", List.of(),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"disabled_effects\"), () -> List.of(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/EnrichmentControllerBlockEntity.java",
+    "old": ".defineListAllowEmpty(\"dimensions\", d.dimensions(),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"dimensions\"), () -> d.dimensions(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/EnrichmentControllerBlockEntity.java",
+    "old": ".defineListAllowEmpty(\"dimensions\", c.dimensions(),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"dimensions\"), () -> c.dimensions(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/ForceDomeBlockEntity.java",
+    "old": ".defineListAllowEmpty(\"spawn_types\", DEFAULT_SPAWN_TYPES,",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"spawn_types\"), () -> DEFAULT_SPAWN_TYPES,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/PotionSpreaderBlockEntity.java",
+    "old": ".defineListAllowEmpty(\"forbidden_effects\", List.of(\"minecraft:wither\"),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"forbidden_effects\"), () -> List.of(\"minecraft:wither\"),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/MRUPresenceEntity.java",
+    "old": ".defineListAllowEmpty(\"block_resistances\", MRUResistances.DEFAULTS,",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"block_resistances\"), () -> MRUResistances.DEFAULTS,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/attunement/AttunementConfig.java",
+    "old": ".defineListAllowEmpty(\"disabled_families\", List.of(),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"disabled_families\"), () -> List.of(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/attunement/GearGrowthConfig.java",
+    "old": ".defineListAllowEmpty(key, defaults,",
+    "new": ".defineListAllowEmpty(java.util.List.of(key), () -> defaults,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/module/ModuleConfig.java",
+    "old": ".defineListAllowEmpty(\"disabled\", List.of(),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"disabled\"), () -> List.of(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECBuilder.java",
+    "old": ".defineListAllowEmpty(\"disabled_dimensions\", List.of(),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"disabled_dimensions\"), () -> List.of(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHomewardCompass.java",
+    "old": ".defineListAllowEmpty(\"denied_target_dimensions\", DEFAULTS.deniedTargetDimensions(),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"denied_target_dimensions\"), () -> DEFAULTS.deniedTargetDimensions(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECInquisitorium.java",
+    "old": ".defineListAllowEmpty(\"summon_dimensions\", d.summonDimensions(),",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"summon_dimensions\"), () -> d.summonDimensions(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/util/ECDamageKinds.java",
+    "old": ".defineListAllowEmpty(\"magic_namespaces\", DEFAULT_MAGIC_NAMESPACES,",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"magic_namespaces\"), () -> DEFAULT_MAGIC_NAMESPACES,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/util/ECDamageKinds.java",
+    "old": ".defineListAllowEmpty(\"magic_exceptions\", DEFAULT_MAGIC_EXCEPTIONS,",
+    "new": ".defineListAllowEmpty(java.util.List.of(\"magic_exceptions\"), () -> DEFAULT_MAGIC_EXCEPTIONS,"
+  }
+]

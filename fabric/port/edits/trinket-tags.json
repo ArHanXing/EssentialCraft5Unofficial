@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTags.java",
+    "old": "item(\"curios\", \"ring\")",
+    "new": "item(\"trinkets\", \"hand/ring\")"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTags.java",
+    "old": "item(\"curios\", \"necklace\")",
+    "new": "item(\"trinkets\", \"chest/necklace\")"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTags.java",
+    "old": "item(\"curios\", \"belt\")",
+    "new": "item(\"trinkets\", \"legs/belt\")"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/seal/CalamitySealMixinPlugin.java",
+    "old": "        // 没有 refmap：原版方法两个名字都写在注解里，Forge 的方法名不混淆",
+    "new": "        // 构建时已将原版成员映射到运行环境。"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/seal/CalamitySealMixinPlugin.java",
+    "old": "                if (\"getEnchantmentLevel\".equals(method.name) && \"(Lnet/minecraft/world/item/enchantment/Enchantment;)I\".equals(method.desc)) {\n                    level = calls(method, SEAL_CLASS, \"level\");\n                } else if (\"getAllEnchantments\".equals(method.name) && \"()Ljava/util/Map;\".equals(method.desc)) {\n                    all = calls(method, SEAL_CLASS, \"filterEffects\");\n                }",
+    "new": "                // 只检查实际调用，避免把开发环境里的类名写进描述符判断。\n                level |= \"getEnchantmentLevel\".equals(method.name) && calls(method, SEAL_CLASS, \"level\");\n                all |= \"getAllEnchantments\".equals(method.name) && calls(method, SEAL_CLASS, \"filterEffects\");"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/seal/CalamitySealMixinStatus.java",
+    "old": "    /** EnchantmentHelper 要改到的方法数：getTagEnchantmentLevel、getEnchantments、setEnchantments */\n    public static final int HELPER_EXPECTED = 3;",
+    "new": "    // 等级、合成读取与写回、效果遍历。\n    public static final int HELPER_EXPECTED = 4;"
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/Figures.java",
+    "old": "import net.minecraftforge.common.crafting.IShapedRecipe;",
+    "new": "import net.minecraft.world.item.crafting.ShapedRecipe;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/Figures.java",
+    "old": "            if (recipe instanceof IShapedRecipe<?> shaped) {",
+    "new": "            if (recipe instanceof ShapedRecipe shaped) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/Figures.java",
+    "old": "                int width = Math.max(1, shaped.getRecipeWidth());",
+    "new": "                int width = Math.max(1, shaped.getWidth());"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/KeepNbtRecipeTests.java",
+    "old": "import net.minecraftforge.common.crafting.IShapedRecipe;",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/KeepNbtRecipeTests.java",
+    "old": "                        && shaped.getSerializer() == ECRecipes.CRAFTING_SHAPED_KEEP_NBT.get() && shaped instanceof IShapedRecipe<?>,",
+    "new": "                        && shaped.getSerializer() == ECRecipes.CRAFTING_SHAPED_KEEP_NBT.get() && shaped instanceof ShapedRecipe,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/KeepNbtRecipeTests.java",
+    "old": "                        && shapeless.getSerializer() == ECRecipes.CRAFTING_SHAPELESS_KEEP_NBT.get() && !(shapeless instanceof IShapedRecipe<?>),",
+    "new": "                        && shapeless.getSerializer() == ECRecipes.CRAFTING_SHAPELESS_KEEP_NBT.get() && !((Object) shapeless instanceof ShapedRecipe),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/VoidMachinesTests.java",
+    "old": "new RecipeManager(ICondition.IContext.EMPTY)",
+    "new": "new RecipeManager()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/VoidMachinesTests.java",
+    "old": "import net.minecraftforge.common.crafting.conditions.ICondition;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/CraftingPattern.java",
+    "old": "import net.minecraftforge.common.crafting.IShapedRecipe;",
+    "new": "import net.minecraft.world.item.crafting.ShapedRecipe;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/CraftingPattern.java",
+    "old": "        if (recipe instanceof IShapedRecipe<?> shaped) {",
+    "new": "        if (recipe instanceof ShapedRecipe shaped) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/CraftingPattern.java",
+    "old": "            return shapedCells(shaped.getRecipeWidth(), shaped.getRecipeHeight(), ingredients, samples);",
+    "new": "            return shapedCells(shaped.getWidth(), shaped.getHeight(), ingredients, samples);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/CraftingRecipeIndex.java",
+    "old": "import net.minecraftforge.common.crafting.IShapedRecipe;",
+    "new": "import net.minecraft.world.item.crafting.ShapedRecipe;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/CraftingRecipeIndex.java",
+    "old": "        if (recipe instanceof IShapedRecipe<?> shaped) {",
+    "new": "        if (recipe instanceof ShapedRecipe shaped) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/CraftingRecipeIndex.java",
+    "old": "            int width = shaped.getRecipeWidth();",
+    "new": "            int width = shaped.getWidth();"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/CraftingRecipeIndex.java",
+    "old": "            int height = shaped.getRecipeHeight();",
+    "new": "            int height = shaped.getHeight();"
+  }
+]

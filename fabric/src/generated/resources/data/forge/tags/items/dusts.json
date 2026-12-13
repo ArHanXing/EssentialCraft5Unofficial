@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:dusts/glowstone",
+    "#forge:dusts/prismarine",
+    "#forge:dusts/redstone",
+    {
+      "id": "#c:dusts",
+      "required": false
+    }
+  ]
+}

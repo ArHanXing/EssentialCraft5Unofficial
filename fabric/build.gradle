@@ -1,0 +1,372 @@
+import groovy.json.JsonSlurper
+import java.util.regex.Matcher
+
+apply plugin: 'fabric-loom'
+
+base { archivesName = "${rootProject.name}-fabric-${minecraft_version}" }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+repositories {
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeModule 'maven.modrinth', 'trinkets' }
+    }
+    maven {
+        // 饰品库依赖的 Cardinal Components
+        name = 'Ladysnake'
+        url = 'https://maven.ladysnake.org/releases'
+        content { includeGroupByRegex 'dev\\.onyxstudios.*' }
+    }
+    maven {
+        name = 'Fuzs'
+        url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+        content { includeGroup 'fuzs.forgeconfigapiport' }
+    }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content {
+            includeGroup 'vazkii.botania'
+            includeGroup 'mezz.jei'
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    // 开发环境和玩家使用同一份带完整映射的发行包，组件库另列编译依赖。
+    modImplementation "maven.modrinth:trinkets:${trinkets_version}"
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.0"
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.2.0"
+
+    // 这两个打进 jar 里，玩家不用另装
+    modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forge_config_api_port_version}"
+    include "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forge_config_api_port_version}"
+    modImplementation "teamreborn:energy:${team_reborn_energy_version}"
+    include "teamreborn:energy:${team_reborn_energy_version}"
+
+    compileOnly "com.google.code.findbugs:jsr305:3.0.2"
+
+    // JEI 的 common-api 本来就是官方名，不用重映射
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    // 植物魔法的 Fabric 版没单独发 api 构件，挂整包、只编译期用；它自己的前置编译用不到
+    modCompileOnly("vazkii.botania:Botania:${botania_fabric_version}") { transitive = false }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/essentialcraft5.accesswidener')
+    mixin { useLegacyMixinAp = false }
+    runs {
+        client {
+            client()
+            runDir 'run'
+        }
+        server {
+            server()
+            runDir 'run'
+        }
+        gametest {
+            server()
+            name 'Fabric GameTest'
+            runDir 'run-gametest'
+            vmArgs '-Xmx3G', '-Dfabric-api.gametest',
+                    "-Dfabric-api.gametest.report-file=${layout.buildDirectory.file('gametest-report.xml').get().asFile}"
+        }
+    }
+}
+
+tasks.matching { it.name == 'runGametest' }.configureEach {
+    // 每次都在新世界里跑，上一轮留下的方块会让结构对不上
+    doFirst { project.delete(file('run-gametest/world')) }
+}
+
+def genericEventTest = tasks.register('genericEventTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.core.bus.GenericEventTest'
+}
+
+def capabilityTest = tasks.register('capabilityTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.common.capabilities.CapabilityTest'
+}
+
+def gameTestRegistrationTest = tasks.register('gameTestRegistrationTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.gametest.GameTestRegistrationTest'
+}
+
+def transferScopeTest = tasks.register('transferScopeTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.core.transfer.TransferScopeTest'
+}
+
+def protocolCheckTest = tasks.register('protocolCheckTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.network.ProtocolCheckTest'
+}
+
+def simpleChannelTest = tasks.register('simpleChannelTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.network.SimpleChannelTest'
+}
+
+def trinketSlotsTest = tasks.register('trinketSlotsTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.curios.TrinketSlotsTest'
+}
+
+def objModelTest = tasks.register('objModelTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.core.model.ObjModelTest'
+    args rootProject.projectDir.absolutePath
+}
+
+def blockLayersTest = tasks.register('blockLayersTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.core.model.BlockLayersTest'
+    args rootProject.projectDir.absolutePath
+}
+
+tasks.named('check') { dependsOn trinketSlotsTest, objModelTest, blockLayersTest, protocolCheckTest, simpleChannelTest, transferScopeTest, genericEventTest, gameTestRegistrationTest, capabilityTest }
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// common 的源码用的是 Forge 的名字。这里出一份改写过的副本给本模块编译，common 本身一个字不动。
+// 顺序：逐文件替换（对着 common 原文）→ 包前缀换成转接层 → 全库规则。规则只换不增减行，报错的行号和 common 对得上。
+def shimRoot = 'com.flameforge.essentialcraft5.shim'
+def prefixes = [
+        ['net.minecraftforge.common.util.FakePlayer', 'net.fabricmc.fabric.api.entity.FakePlayer'],
+        ['net.minecraftforge', shimRoot],
+        ['top.theillusivec4.curios', shimRoot + '.curios'],
+]
+// 配置库在 Fabric 上自带这几个同名类
+def keep = ['net.minecraftforge.common.ForgeConfigSpec', 'net.minecraftforge.fml.config.ModConfig',
+            'net.minecraftforge.fml.config.ConfigTracker', 'net.minecraftforge.fml.config.IConfigSpec']
+def prefixToken = ~/\b(?:net\.minecraftforge|top\.theillusivec4\.curios)(?:\.\w+)+/
+def onlyInImport = "import ${shimRoot}.api.distmarker.OnlyIn;"
+def rules = [
+        [~/@OnlyIn\(\s*(?:value\s*=\s*)?Dist\.CLIENT\s*\)/, '@Environment(EnvType.CLIENT)'],
+        [~/@OnlyIn\(\s*(?:value\s*=\s*)?Dist\.DEDICATED_SERVER\s*\)/, '@Environment(EnvType.SERVER)'],
+        // 1.20.1 原版没有这三个工厂方法，构造器的参数和它们一样
+        [~/\bnet\.minecraft\.resources\.ResourceLocation\.(?:fromNamespaceAndPath|parse|withDefaultNamespace)\(/,
+         'new net.minecraft.resources.ResourceLocation('],
+        [~/(?<![\w.])ResourceLocation\.(?:fromNamespaceAndPath|parse|withDefaultNamespace)\(/, 'new ResourceLocation('],
+        [~/(?<![\w.])ResourceLocation::(?:fromNamespaceAndPath|parse|withDefaultNamespace)\b/, 'ResourceLocation::new'],
+]
+
+def genCommonSources = tasks.register('genCommonSources') {
+    def src = rootProject.file('common/src/main/java')
+    def editDir = file('port/edits')
+    def excludeFile = file('port/exclude.txt')
+    def out = layout.buildDirectory.dir('gen/java')
+    inputs.dir(src)
+    // 目录空着、不存在都不算错
+    inputs.files(fileTree(editDir))
+    inputs.files(excludeFile)
+    outputs.dir(out)
+    doLast {
+        def excluded = [] as Set
+        if (excludeFile.isFile()) {
+            excludeFile.readLines('UTF-8')*.trim().findAll { it && !it.startsWith('#') }.each { excluded << it }
+        }
+        def missing = excluded.findAll { !new File(src, it).isFile() }
+        if (missing) {
+            throw new GradleException("port/exclude.txt 里的文件 common 里没有：${missing}")
+        }
+
+        def edits = [:].withDefault { [] }
+        int editCount = 0
+        def editFiles = editDir.isDirectory() ? (editDir.listFiles({ File f -> f.isFile() && f.name.endsWith('.json') } as FileFilter) as List) : []
+        editFiles.sort { it.name }.each { f ->
+            def list = new JsonSlurper().parse(f, 'UTF-8')
+            if (!(list instanceof List)) {
+                throw new GradleException("port/edits/${f.name}：顶层应是数组")
+            }
+            list.eachWithIndex { e, i ->
+                def where = "port/edits/${f.name} 第 ${i + 1} 条"
+                if (!(e instanceof Map) || e.keySet() != ['file', 'old', 'new'] as Set
+                        || !e.values().every { it instanceof String }) {
+                    throw new GradleException("${where}：只能有 file、old、new 三个字符串字段")
+                }
+                if (e.old.isEmpty()) {
+                    throw new GradleException("${where}：old 不能为空")
+                }
+                if (excluded.contains(e.file)) {
+                    throw new GradleException("${where}：${e.file} 在 port/exclude.txt 里，不参加编译")
+                }
+                edits[e.file] << [where: where, old: e.old, new: e['new']]
+                editCount++
+            }
+        }
+
+        def root = out.get().asFile
+        project.delete(root)
+        int files = 0, changed = 0
+        def used = [] as Set
+        src.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+            if (!f.name.endsWith('.java')) {
+                return
+            }
+            def rel = src.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            if (excluded.contains(rel)) {
+                return
+            }
+            def original = f.getText('UTF-8')
+            def text = original
+            if (edits.containsKey(rel)) {
+                used << rel
+                def crlf = original.contains('\r\n')
+                def spans = edits[rel].collect { e ->
+                    def o = e.old, n = e['new']
+                    if (crlf) {
+                        o = o.replace('\r\n', '\n').replace('\n', '\r\n')
+                        n = n.replace('\r\n', '\n').replace('\n', '\r\n')
+                    }
+                    int at = original.indexOf(o)
+                    int hits = 0
+                    for (int i = at; i >= 0; i = original.indexOf(o, i + 1)) {
+                        hits++
+                    }
+                    if (hits != 1) {
+                        throw new GradleException("${e.where}：${rel} 里 old 出现 ${hits} 次（应为 1 次）：${o.take(80)}")
+                    }
+                    [start: at, end: at + o.length(), text: n, where: e.where]
+                }.sort { it.start }
+                for (int i = 1; i < spans.size(); i++) {
+                    if (spans[i].start < spans[i - 1].end) {
+                        throw new GradleException("${rel}：${spans[i - 1].where} 和 ${spans[i].where} 换的范围重叠")
+                    }
+                }
+                def sb = new StringBuilder(original)
+                spans.reverseEach { sb.replace(it.start, it.end, it.text) }
+                text = sb.toString()
+            }
+            int lines = text.count('\n')
+            text = text.replaceAll(prefixToken) { String name ->
+                if (keep.any { name == it || name.startsWith(it + '.') }) {
+                    return name
+                }
+                def p = prefixes.find { name == it[0] || name.startsWith(it[0] + '.') }
+                return p[1] + name.substring(p[0].length())
+            }
+            rules.each { text = it[0].matcher(text).replaceAll(Matcher.quoteReplacement(it[1])) }
+            text = text.replaceAll(/\b(level|helper\.getLevel\(\)|context\.getLevel\(\))\.(captureBlockSnapshots|capturedBlockSnapshots|restoringBlockSnapshots|markAndNotifyBlock)\b/) { match, receiver, member ->
+                "${shimRoot}.common.util.BlockCapture.of(${receiver}).${member}"
+            }
+            if (text.contains(onlyInImport)) {
+                // 两句 import 写在同一行，行数不变
+                def add = 'import net.fabricmc.api.Environment;'
+                if (!text.contains('import net.fabricmc.api.EnvType;')) {
+                    add = 'import net.fabricmc.api.EnvType; ' + add
+                }
+                text = text.replace(onlyInImport, add)
+            }
+            if (text.count('\n') != lines) {
+                throw new GradleException("${rel}：改写规则改变了行数")
+            }
+            def target = new File(root, rel)
+            target.parentFile.mkdirs()
+            target.setText(text, 'UTF-8')
+            files++
+            if (text != original) {
+                changed++
+            }
+        }
+        def stale = edits.keySet() - used
+        if (stale) {
+            throw new GradleException("port/edits 里点到的文件 common 里没有：${stale}")
+        }
+        logger.lifecycle("genCommonSources: ${files} 个文件，改写 ${changed} 个；逐文件替换 ${editCount} 条、${used.size()} 个文件；排除 ${excluded.size()} 个")
+    }
+}
+
+sourceSets.main {
+    java.srcDir(files(layout.buildDirectory.dir('gen/java')).builtBy(genCommonSources))
+    // common 的资源在 processResources 里按排除表另加，排在后面，同名的以本模块为准
+    resources.srcDir 'src/generated/resources'
+}
+
+tasks.named('compileJava') {
+    dependsOn ':common:checkSurface'
+}
+
+// errs.py 直接拿 javac 试编，类路径从这里取
+tasks.register('writeCompileClasspath') {
+    def cp = sourceSets.main.compileClasspath
+    def out = layout.buildDirectory.file('compile-classpath.txt')
+    outputs.file(out)
+    outputs.upToDateWhen { false }
+    doLast { out.get().asFile.setText(cp.files.collect { it.absolutePath }.join(File.pathSeparator), 'UTF-8') }
+}
+
+processResources {
+    def props = [version: project.version, mod_name: mod_name, mod_description: mod_description,
+                 mod_license: mod_license, mod_authors: mod_authors, minecraft_version: minecraft_version,
+                 fabric_loader_min: fabric_loader_min, fabric_api_min: fabric_api_min, trinkets_version: trinkets_version]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    // Forge 才用的数据文件（data/forge、data/curios 这类）不打进 Fabric 的包；
+    // 只排除 common 里的，本模块转出来的同路径文件要留下
+    def translations = file('port/lang')
+    def guideEdits = file('port/guide.json')
+    inputs.file(guideEdits)
+    inputs.dir(translations)
+    doLast {
+        def json = new groovy.json.JsonGenerator.Options().disableUnicodeEscaping().build()
+        translations.eachFileMatch(~/.*[.]json/) { patch ->
+            def lang = new File(destinationDir, "assets/essentialcraft5/lang/${patch.name}")
+            def values = new JsonSlurper().parse(lang, 'UTF-8')
+            def changes = new JsonSlurper().parse(patch, 'UTF-8')
+            changes.each { key, value ->
+                if (values.containsKey(key) && values[key].findAll(/%([0-9]+[$])?[sd]/) != value.findAll(/%([0-9]+[$])?[sd]/)) {
+                    throw new GradleException("语言参数不一致：${patch.name} ${key}")
+                }
+                values[key] = value
+            }
+            lang.setText(json.toJson(values) + '\n', 'UTF-8')
+        }
+        new JsonSlurper().parse(guideEdits, 'UTF-8').each { name, changes ->
+            def page = new File(destinationDir, "assets/essentialcraft5/guide/${name}")
+            def contents = new JsonSlurper().parse(page, 'UTF-8')
+            changes.each { path, text ->
+                def nodes = path.tokenize('/')
+                def target = contents
+                nodes.dropRight(1).each { node ->
+                    target = target[target instanceof List ? node.toInteger() : node]
+                }
+                def leaf = target instanceof List ? nodes.last().toInteger() : nodes.last()
+                def old = target[leaf]
+                if (!(old instanceof String) || (old != text && !['Curios', 'mod:curios', 'key.curios.open.desc', 'Forge Energy'].any { old.contains(it) })) {
+                    throw new GradleException("手册条目已变化：${name} ${path}")
+                }
+                target[leaf] = text
+            }
+            page.setText(json.toJson(contents) + '\n', 'UTF-8')
+        }
+    }
+    def dataExclude = file('port/data-exclude.txt')
+    inputs.files(dataExclude)
+    def excludes = dataExclude.isFile() ? dataExclude.readLines('UTF-8')*.trim().findAll { it && !it.startsWith('#') } : []
+    from(rootProject.file('common/src/main/resources')) { exclude excludes }
+    from(rootProject.file('common/src/generated/resources')) { exclude excludes }
+}
+
+jar {
+    from(rootProject.file('LICENSE')) { into 'META-INF' }
+    from(rootProject.file('CREDITS.md')) { into 'META-INF' }
+    from(rootProject.file('README.md')) { into 'META-INF' }
+}

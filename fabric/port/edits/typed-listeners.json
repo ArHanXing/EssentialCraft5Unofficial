@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/BuilderUpgradeTests.java",
+    "old": "        MinecraftForge.EVENT_BUS.addListener(listener);\n        startOk(helper, player);\n        helper.startSequence()\n                .thenWaitUntil(() -> helper.assertTrue(!BuilderJobs.isRunning(player.getUUID()), \"还在施工\"))",
+    "new": "        MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, BlockEvent.EntityPlaceEvent.class, listener);\n        startOk(helper, player);\n        helper.startSequence()\n                .thenWaitUntil(() -> helper.assertTrue(!BuilderJobs.isRunning(player.getUUID()), \"还在施工\"))"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/BuilderUpgradeTests.java",
+    "old": "        MinecraftForge.EVENT_BUS.addListener(listener);\n        startOk(helper, player);\n        helper.startSequence()\n                .thenWaitUntil(() -> helper.assertTrue(atLogout[0] != null && !BuilderJobs.isRunning(player.getUUID()), \"还没下线或还在施工\"))",
+    "new": "        MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, BlockEvent.EntityPlaceEvent.class, listener);\n        startOk(helper, player);\n        helper.startSequence()\n                .thenWaitUntil(() -> helper.assertTrue(atLogout[0] != null && !BuilderJobs.isRunning(player.getUUID()), \"还没下线或还在施工\"))"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/DamageAndHooksFrameworkTests.java",
+    "old": ".addListener(onEarn);",
+    "new": ".addListener(EventPriority.NORMAL, false, AdvancementEvent.AdvancementEarnEvent.class, onEarn);"
+  }
+]

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 # 一次性转换：旧研究手册 → 冒险指南格式（方案 tools/plan/guide_kuvalich.md §3.3，格式 tools/guide/FORMAT.md）
 #
-#   旧：src/main/resources/assets/essentialcraft5/guide/<分类>.json（只写翻译键）+ tools/lang/keys/*.json 里的 guide.essentialcraft5.* 文字
-#   新：src/main/resources/assets/essentialcraft5/guide/zh_cn/<分类>.json、en_us/<分类>.json（文字直接写进文件，中英结构一字不差）
+#   旧：common/src/main/resources/assets/essentialcraft5/guide/<分类>.json（只写翻译键）+ tools/lang/keys/*.json 里的 guide.essentialcraft5.* 文字
+#   新：common/src/main/resources/assets/essentialcraft5/guide/zh_cn/<分类>.json、en_us/<分类>.json（文字直接写进文件，中英结构一字不差）
 #
 # 用法：python tools/guide/convert_guide.py [--force]
 #   新目录里已经有文件时不覆盖（第二段改写过的内容会被冲掉），要重跑加 --force。
@@ -33,7 +33,7 @@ BS = chr(92)
 NL = chr(10)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-OLD_DIR = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'guide')
+OLD_DIR = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'guide')
 KEYS_DIR = os.path.join(ROOT, 'tools', 'lang', 'keys')
 MODID = 'essentialcraft5'
 LANGS = (('zh_cn', 'zh'), ('en_us', 'en'))

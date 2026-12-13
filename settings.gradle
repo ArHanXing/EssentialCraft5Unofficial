@@ -5,11 +5,22 @@ pluginManagement {
             name = 'MinecraftForge'
             url = 'https://maven.minecraftforge.net/'
         }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
     }
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.7.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
 }
 
 rootProject.name = 'EssentialCraft5Unofficial'
+
+include 'common'
+include 'forge'
+// 线上出包、只修主线时加 -PnoFabric，不配置 fabric 模块
+if (!providers.gradleProperty('noFabric').present) {
+    include 'fabric'
+}

@@ -59,7 +59,7 @@
   python tools/check_progression.py --mc-jar <client-extra.jar> --forge-jar <forge.jar>   指定原版 / Forge 数据（默认在 Gradle 缓存里找）
   python tools/check_progression.py --item cap:matrix_rank_5                             能力节点也能查（矩阵阶、同调阶 cap:attunement/<物品>@<阶>、图谱 cap:codex@<组>>=<种数>）
 
-退出码：0 = 全部可达；1 = --strict 下有断链 / 数据问题 / 只靠运气的必做步骤 / 迁移表漏项；2 = 缺文件（例如没跑过 runData）。
+退出码：0 = 全部可达；1 = --strict 下有断链 / 数据问题 / 只靠运气的必做步骤 / 迁移表漏项；2 = 缺文件（例如没跑过 :forge:runData）。
 """
 import argparse
 import collections
@@ -73,15 +73,15 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODID = 'essentialcraft5'
-MAIN_RES = os.path.join(ROOT, 'src', 'main', 'resources')
-GEN_RES = os.path.join(ROOT, 'src', 'generated', 'resources')
+MAIN_RES = os.path.join(ROOT, 'common', 'src', 'main', 'resources')
+GEN_RES = os.path.join(ROOT, 'common', 'src', 'generated', 'resources')
 RES_ROOTS = [MAIN_RES, GEN_RES]
 LANG_FILE = os.path.join(GEN_RES, 'assets', MODID, 'lang', 'en_us.json')
 ZH_LANG_FILE = os.path.join(GEN_RES, 'assets', MODID, 'lang', 'zh_cn.json')
 GUIDE_DIR = os.path.join(MAIN_RES, 'assets', MODID, 'guide', 'zh_cn')
 CONFIG_KEYS_FILE = os.path.join(GEN_RES, 'assets', MODID, 'guide', 'config_keys.json')
 ID_MAPS = [os.path.join(ROOT, 'tools', 'id_map_items.json'), os.path.join(ROOT, 'tools', 'id_map_blocks.json')]
-JAVA_PKG = 'src/main/java/com/flameforge/essentialcraft5/'
+JAVA_PKG = 'common/src/main/java/com/flameforge/essentialcraft5/'
 
 # 运行时一定在的模组（forge:mod_loaded 条件按这个判）
 LOADED_MODS = {'minecraft', 'forge', MODID, 'curios'}
@@ -1048,7 +1048,7 @@ class World:
             for key, spec in load_json(CONFIG_KEYS_FILE).get('keys', {}).items():
                 self.config[key] = spec.get('default')
         else:
-            WARN.add('缺文件', '找不到 %s（先跑 runData），配置条件一律按「成立」算' % os.path.relpath(CONFIG_KEYS_FILE, ROOT))
+            WARN.add('缺文件', '找不到 %s（先跑 :forge:runData），配置条件一律按「成立」算' % os.path.relpath(CONFIG_KEYS_FILE, ROOT))
 
     def plain(self, text):
         """手册标题里的 {item:id} / {lang:键} 换成中文名"""
@@ -2338,7 +2338,7 @@ class Graph:
                 self.check_node_ids(grp, '代码规则「%s」' % r['label'])
             self.check_node_ids(gives, '代码规则「%s」' % r['label'])
             for src in r['src'].split(' + '):
-                if src.startswith('src/') and not os.path.exists(os.path.join(ROOT, src)):
+                if src.startswith('common/src/') and not os.path.exists(os.path.join(ROOT, src)):
                     if src in PENDING_SOURCES:
                         self.notes.append(('代码规则出处', '「%s」的出处 %s 还没合进来（PENDING_SOURCES），规则照算' % (r['label'], src)))
                     else:
@@ -3420,7 +3420,7 @@ def main():
 
     for need in (LANG_FILE,):
         if not os.path.exists(need):
-            print('找不到 %s：先跑 runData' % os.path.relpath(need, ROOT))
+            print('找不到 %s：先跑 :forge:runData' % os.path.relpath(need, ROOT))
             return 2
     mc_jar = find_mc_jar(args.mc_jar)
     forge_jar = find_forge_jar(args.forge_jar)

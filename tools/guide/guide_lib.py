@@ -18,14 +18,15 @@ WS = '[ ' + NL + TAB + CR + ']'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 MODID = 'essentialcraft5'
-MAIN_RES = os.path.join(ROOT, 'src', 'main', 'resources')
-GEN_RES = os.path.join(ROOT, 'src', 'generated', 'resources')
+MAIN_RES = os.path.join(ROOT, 'common', 'src', 'main', 'resources')
+GEN_RES = os.path.join(ROOT, 'common', 'src', 'generated', 'resources')
 ASSETS = os.path.join(MAIN_RES, 'assets', MODID)
 GUIDE = os.path.join(ASSETS, 'guide')
 GEN_ASSETS = os.path.join(GEN_RES, 'assets', MODID)
 CONFIG_KEYS_FILE = os.path.join(GEN_ASSETS, 'guide', 'config_keys.json')
-JAVA = os.path.join(ROOT, 'src', 'main', 'java')
+JAVA = os.path.join(ROOT, 'common', 'src', 'main', 'java')
 JAVA_PKG = os.path.join(JAVA, 'com', 'flameforge', MODID)
+JAVA_FORGE = os.path.join(ROOT, 'forge', 'src', 'main', 'java')
 MCSRC = os.path.join(ROOT, 'build', 'mcsrc', 'net', 'minecraft', 'world').replace(os.sep, '/')
 
 # 汉字（CJK 统一表意文字 + 扩展 A + 兼容）
@@ -80,7 +81,7 @@ def load_vanilla():
 
 
 def load_lang(lang):
-    """datagen 生成的语言文件（src/generated），外加 src/main 里手放的（繁体）"""
+    """datagen 生成的语言文件（common/src/generated），外加 common/src/main 里手放的（繁体）"""
     out = {}
     for base in (GEN_ASSETS, ASSETS):
         d = load_json(os.path.join(base, 'lang', lang + '.json'), {})
@@ -132,19 +133,21 @@ _JAVA_SOURCES = None
 
 
 def java_sources():
-    """src/main/java 下全部源码（去掉注释；GameTest 除外），{相对路径: 源码}，读一次缓存"""
+    """common 和 forge 两个模块的 src/main/java 下全部源码（去掉注释；GameTest 除外），{相对包根的路径: 源码}，读一次缓存"""
     global _JAVA_SOURCES
     if _JAVA_SOURCES is None:
         _JAVA_SOURCES = {}
-        for path in glob.glob(os.path.join(JAVA, '**', '*.java'), recursive=True):
-            if os.sep + 'gametest' + os.sep in path:
-                continue
-            src = _read(path)
-            if src is None:
-                continue
-            src = re.sub('/[*].*?[*]/', '', src, flags=re.S)
-            src = re.sub('//[^' + NL + ']*', '', src)
-            _JAVA_SOURCES[os.path.relpath(path, JAVA_PKG).replace(os.sep, '/')] = src
+        for root in (JAVA, JAVA_FORGE):
+            pkg = os.path.join(root, 'com', 'flameforge', MODID)
+            for path in glob.glob(os.path.join(root, '**', '*.java'), recursive=True):
+                if os.sep + 'gametest' + os.sep in path:
+                    continue
+                src = _read(path)
+                if src is None:
+                    continue
+                src = re.sub('/[*].*?[*]/', '', src, flags=re.S)
+                src = re.sub('//[^' + NL + ']*', '', src)
+                _JAVA_SOURCES[os.path.relpath(path, pkg).replace(os.sep, '/')] = src
     return _JAVA_SOURCES
 
 

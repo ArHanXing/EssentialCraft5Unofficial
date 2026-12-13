@@ -29,7 +29,7 @@
   python tools/guide/gen_migration.py --make-baseline 4dacc01   从某个提交的手册重新生成 baseline_steps.txt（一次性，已经生成过）
 
 退出码：0 = 成功；1 = --check 时和仓库里的文件不一样，或者要写 / 要核对的版本已经发出（SHIPPED）却会被改动、发出的文件被手改过；
-  2 = 主线条件里用到的配置键不在 config_keys.json 里（先跑 runData，不然这些条件照引擎的规矩算成「不成立」，表会漏步骤）
+  2 = 主线条件里用到的配置键不在 config_keys.json 里（先跑 :forge:runData，不然这些条件照引擎的规矩算成「不成立」，表会漏步骤）
 
 什么时候要重跑
   改了主线必做步骤（加步骤、可选改必做、挪章、换完成进度）以后。忘了也查得出来：check_progression.py 的「迁移表覆盖检查」
@@ -56,7 +56,7 @@ DATA = os.path.join(L.MAIN_RES, 'data', L.MODID)
 TABLE_DIR = os.path.join(DATA, 'guide_migration')
 ADV_MAIN = os.path.join(DATA, 'advancements', 'main')
 JAVA_MIGRATION = os.path.join(L.JAVA_PKG, 'player', 'GuideMigration.java')
-GUIDE_GIT_DIR = 'src/main/resources/assets/' + L.MODID + '/guide/zh_cn/'
+GUIDE_GIT_DIR = 'common/src/main/resources/assets/' + L.MODID + '/guide/zh_cn/'
 CLOSED = {'general.hoanna.portal_enabled': False}
 
 
@@ -172,7 +172,7 @@ def evaluators(cfg_keys=None):
     """(条件求值, 可选求值)：都是 (原文, 覆盖配置) → bool，默认照引擎（guide_lib）"""
     keys = cfg_keys if cfg_keys is not None else L.load_config_keys()
     if keys is None:
-        sys.exit('没有 %s：先跑一次 runData' % L.CONFIG_KEYS_FILE)
+        sys.exit('没有 %s：先跑一次 :forge:runData' % L.CONFIG_KEYS_FILE)
     return (lambda expr, over: L.cond_true(expr, keys, over)), (lambda raw, over: L.is_optional(raw, keys, over))
 
 
@@ -394,7 +394,7 @@ def main():
     missing = missing_keys(book, L.load_config_keys())
     if missing:
         print('主线条件里用到的配置键不在 %s 里：%s' % (os.path.relpath(L.CONFIG_KEYS_FILE, L.ROOT), '、'.join(missing)))
-        print('先跑 runData 重新导出配置键表再生成（不然这些条件按「不成立」算，表会漏步骤）')
+        print('先跑 :forge:runData 重新导出配置键表再生成（不然这些条件按「不成立」算，表会漏步骤）')
         return 2
     items, notes = build(book, cond, optional, load_baseline(), earlier, version)
     print('第 %d 版：%d 条（基线 %d 个步骤，更早的版本已补 %d 个）' % (version, len(items), len(load_baseline()), len(earlier)))

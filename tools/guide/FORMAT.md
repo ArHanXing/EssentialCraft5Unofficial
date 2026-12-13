@@ -41,8 +41,8 @@
 | 2026-10-26 | §1.4 `{cfg:}` 格式链加运算 `addcfg:键`（加上另一项数字配置的值）和 `max:N`（和 `min:N` 对称）：两项配置合成的数（「0 阶的数 + 阶 × 每阶多的数」）不再写死默认值，例 `{cfg:general.verdict_blade.verdict.percent_per_stage|mul:3|addcfg:general.verdict_blade.verdict.percent|pctv}`。引擎 `client/guide/GuideValues`、`validate_guide.py`（`addcfg` 的键要存在、是数字配置）同步；同调一章裁决之刃的阶表改用它 | 第十三批 13b |
 | 2026-10-29 | §1.3 `entity` 块加 `nbt?`（预览实体建好后合并进去的 SNBT，用来画精英、风法师的第几种）和 `scale?`（0.25~2，按碰撞箱自动适配框高以后再乘，只给模型比碰撞箱大得多的怪）；§2 骨架加支线 `bestiary`（112，支线 · 异兽录，按维度排：主世界、下界、末地、首领；海纳尔一区 13d 补）。`validate_guide.py` 同步（`nbt` 查括号配对，`scale` 在 0.25~2 之间），引擎随 13c 首领件一起落地 | 第十三批 13c |
 | 2026-10-31 | §1.3 `entity` 块加 `name?`（框下名字的语言键）：`nbt` 摆出的变体自己换了名字（风暴术士、精英）时写，不写就用实体类型名，和页面标题对不上。引擎 `GuideContent` / `GuideContentLoader` / `GuideMedia.entityName(id, key)`（键不存在退回类型名、记警告）、`validate_guide.py`（要是中英都有的语言键、四种语言一致）、GameTest `guideEntityPreviewNames`（真建一只、并上 nbt，名字键要和框下写的一致）同步 | 第十三批 13c |
-| 2026-11-01 | §2 骨架加支线 `hoanna_explore`（111，支线 · 海纳尔探索，整章 `if cfg:general.hoanna.portal_enabled`）；`bestiary` 在 `void_stalker` 后面加海纳尔八篇。`validate_guide.py` 的 `SKELETON` 同步，另加 `RESERVED`（骨架里先占位、内容后补的条目，缺了不报：13e 的 `sealed_vault` `sunken_district` `inquisitorium_outpost`）；`guide_lib.load_config_keys` 读同目录的 `pending_config_13d.json`（还没合进来的配置项：没有的按清单补上、给一条汇总警告，有了却默认值或类型对不上的报错；各路合齐、跑过 runData 后删掉，batch13.md §12.2） | 第十三批 13d |
-| 2026-11-02 | §2 骨架加主线 `shade`（109，第二十二章 · 暗影）、`apex`（110，第二十三章 · 九阶），两章整章 `if cfg:general.hoanna.portal_enabled`；`terminal/epilogue` 改成过渡，主线终点移到 `apex/epilogue`（引擎照旧取最后一个看得见的主线章的最后一条，不改写法）；`hoanna_explore` 的三篇写完，`bestiary` 首领区加三篇。`validate_guide.py` 的 `SKELETON` 同步、`RESERVED` 清空；`guide_lib.load_config_keys` 改读 `pending_config_13e.json`（同 13d 的做法，各路合齐、跑过 runData 后删掉） | 第十三批 13e |
+| 2026-11-01 | §2 骨架加支线 `hoanna_explore`（111，支线 · 海纳尔探索，整章 `if cfg:general.hoanna.portal_enabled`）；`bestiary` 在 `void_stalker` 后面加海纳尔八篇。`validate_guide.py` 的 `SKELETON` 同步，另加 `RESERVED`（骨架里先占位、内容后补的条目，缺了不报：13e 的 `sealed_vault` `sunken_district` `inquisitorium_outpost`）；`guide_lib.load_config_keys` 读同目录的 `pending_config_13d.json`（还没合进来的配置项：没有的按清单补上、给一条汇总警告，有了却默认值或类型对不上的报错；各路合齐、跑过 :forge:runData 后删掉，batch13.md §12.2） | 第十三批 13d |
+| 2026-11-02 | §2 骨架加主线 `shade`（109，第二十二章 · 暗影）、`apex`（110，第二十三章 · 九阶），两章整章 `if cfg:general.hoanna.portal_enabled`；`terminal/epilogue` 改成过渡，主线终点移到 `apex/epilogue`（引擎照旧取最后一个看得见的主线章的最后一条，不改写法）；`hoanna_explore` 的三篇写完，`bestiary` 首领区加三篇。`validate_guide.py` 的 `SKELETON` 同步、`RESERVED` 清空；`guide_lib.load_config_keys` 改读 `pending_config_13e.json`（同 13d 的做法，各路合齐、跑过 :forge:runData 后删掉） | 第十三批 13e |
 | 2026-11-14 | §2 骨架 `gear` 加 `paving_wand`，`void_machines` 加 `ascended_builder`、`builder_module`（建筑魔杖升级，不改写法） | 建筑魔杖升级 |
 
 ---
@@ -68,14 +68,14 @@
 ## 1. 内容文件
 
 ```
-src/main/resources/assets/essentialcraft5/guide/<语言>/<分类id>.json     # 每个分类一个文件
+common/src/main/resources/assets/essentialcraft5/guide/<语言>/<分类id>.json     # 每个分类一个文件
 ```
 
 - 语言目录：`zh_cn`（主）、`en_us`（译本）；`zh_tw`、`zh_hk` 由 `make_traditional.py` 从 zh_cn 生成（**别手改**）。
   zh_cn 和 en_us **结构必须完全一致**：同样的分类字段、条目 id、块、块类型与顺序、`if`、`{cfg:…}` 占位符、链接目标、配方 / 结构字段，只有文字不同。
 - 语言回退**按分类**：当前语言没有某个分类文件时，`zh_*` 回退 zh_cn → en_us；其它语言回退 en_us → zh_cn。
 - 分类 id = 文件名，`[a-z0-9_]+`。
-- 同目录的 `src/generated/resources/assets/essentialcraft5/guide/config_keys.json` 是 datagen 导出的配置键表（§1.5），**不是内容文件**，加载器不读（它只读 `guide/<语言>/`）。
+- 同目录的 `common/src/generated/resources/assets/essentialcraft5/guide/config_keys.json` 是 datagen 导出的配置键表（§1.5），**不是内容文件**，加载器不读（它只读 `guide/<语言>/`）。
 
 ### 1.1 翻译成别的语言（D6）
 
@@ -235,7 +235,7 @@ src/main/resources/assets/essentialcraft5/guide/<语言>/<分类id>.json     # �
   **不许写 `guide.essentialcraft5.*` 键**（这些键要删，validate 报错）。
 - 排版：默认是**立体图**——斜 45° 俯视，左键拖动旋转，右上角「复位」；超过一层时顶栏有层按钮（「全部」+ 各层，点哪层只画到那一层）；
   悬停一格描框出提示，点一下跳到介绍它的条目；图例在图下方，列全部方块并写「×N」（要几个），悬停图例时模型里这种方块全部描框。
-  方块模型是空的、靠方块实体渲染器画的方块（水晶柱、元素水晶、魔力镜）要让渲染器实现 `StaticBlockPreview` 给一帧静止画面（阅读栏里不放常驻动画；元素水晶新建时大小是 1，不实现就几乎看不见）。改了结构图用 `runClient -PecShowroomStruct` 只拍立体图（`ec5_03_guide_<轮>_s3d_*.png`）。
+  方块模型是空的、靠方块实体渲染器画的方块（水晶柱、元素水晶、魔力镜）要让渲染器实现 `StaticBlockPreview` 给一帧静止画面（阅读栏里不放常驻动画；元素水晶新建时大小是 1，不实现就几乎看不见）。改了结构图用 `:forge:runClient -PecShowroomStruct` 只拍立体图（`ec5_03_guide_<轮>_s3d_*.png`）。
   顶上「平面」切回分层俯视图（全手册共用这个选择）：不超过 2 层时并排；超过 2 层加层切换条（点击或滚轮切层，默认显示 `anchor` / 机器所在的层），图例放在图下方，只列当前层用到的字符。
 - 多层图不画 `throw / result`（仪式用 `ritual`）。
 
@@ -329,8 +329,8 @@ src/main/resources/assets/essentialcraft5/guide/<语言>/<分类id>.json     # �
 
 ### 1.5 配置键表 `config_keys.json`
 
-`runData` 时 `datagen/ConfigKeysProvider` 遍历 EC5 的 SERVER 配置规格，导出到
-`src/generated/resources/assets/essentialcraft5/guide/config_keys.json`：
+`:forge:runData` 时 `datagen/ConfigKeysProvider` 遍历 EC5 的 SERVER 配置规格，导出到
+`common/src/generated/resources/assets/essentialcraft5/guide/config_keys.json`：
 
 ```json
 { "_comment": "…", "keys": {
@@ -341,7 +341,7 @@ src/main/resources/assets/essentialcraft5/guide/<语言>/<分类id>.json     # �
 ```
 
 `type` ∈ `boolean / int / long / double / string / enum / list`；数值类有 `min` / `max`（规格里写了范围时），枚举有 `values`，写了注释的有 `comment`（中英两行，常写着单位）。
-**加了、改了配置项要重跑一次 runData**，否则 validate 会说键不存在。
+**加了、改了配置项要重跑一次 :forge:runData**，否则 validate 会说键不存在。
 
 ### 1.6 条件表达式（`if`）
 
@@ -474,6 +474,6 @@ src/main/resources/assets/essentialcraft5/guide/<语言>/<分类id>.json     # �
 | `validate_guide.py [分类…]` | 结构、中英一致、骨架、链接可达与条件一致、物品链接有落脚处（附录报错、别处警告）、附录三列表每格 ≤ 30 字、标签成对、占位符与格式、`if` 语法、配置键（读 `config_keys.json`）、物品 / 方块 / 实体 id、`bauble:` id、进度文件、结构 id、层尺寸、仪式字段、`order` 撞号、中文排版、`tip lore` 数、长段落、字面数等于配置默认值（警告）、结构标签不许是 `guide.essentialcraft5.*` 键。有错误退出码 1 |
 | `meta_scan.py [分类…]` | 正文禁用词（服务器 / 服务端 / 服主 / 本服 / 配置 / 同步 / 已关闭…，中英）；另扫语言文件里的 `guide.essentialcraft5.*` 界面字样。必须 0 命中。另报警告（不算命中）：`optional: true` 的步骤首段写了「要用 / 要做完 / 必须」却没写「可选」 |
 | `gen_migration.py [--dry-run \| --check] [--version N] [--book-dir 目录]` | 老存档迁移表 `data/essentialcraft5/guide_migration/v<N>.json`（版本号默认读 `GuideMigration.CURRENT_VERSION`）；规则写在脚本开头。`--make-baseline <提交>` 重新生成 `baseline_steps.txt`（一次性，已生成） |
-| `make_traditional.py [--guide-only \| --lang-only] [--dry-run] [-v]` | `guide/zh_cn` → `guide/zh_tw`、`guide/zh_hk`，以及 datagen 生成的 `lang/zh_cn.json` → `src/main/resources/.../lang/zh_tw.json`、`zh_hk.json`（OpenCC，默认两样都做；**每次 runData 后重跑**）。转错的词写进脚本的 `OVERRIDES`，`-v` 列出没命中的 |
+| `make_traditional.py [--guide-only \| --lang-only] [--dry-run] [-v]` | `guide/zh_cn` → `guide/zh_tw`、`guide/zh_hk`，以及 datagen 生成的 `lang/zh_cn.json` → `common/src/main/resources/.../lang/zh_tw.json`、`zh_hk.json`（OpenCC，默认两样都做；**每次 :forge:runData 后重跑**）。转错的词写进脚本的 `OVERRIDES`，`-v` 列出没命中的 |
 | `convert_guide.py` | 一次性：旧格式 → 新格式（第一段已跑过）。**旧格式文件 2026-09-29 已删，现在跑不了**，只留作记录；要重跑得先从 git 历史（6076df8）取回旧文件 |
 | `prep_rewrite.py [分类…] [--out 目录]` | 第二段改写的输入清单：每条目的相关配置小节、`_src` 桩（类文件、配置定义处行号）、`{cfg}` 候选（字面数、上下文、建议写法、默认值、配置注释）。默认写到系统临时目录的 `ec5_guide_prep/`，改写时一起用，不进工程 |

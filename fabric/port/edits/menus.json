@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalChestBlockEntity.java",
+    "old": "import net.minecraft.world.MenuProvider;",
+    "new": "import com.flameforge.essentialcraft5.shim.network.EmptyMenuProvider;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalChestBlockEntity.java",
+    "old": "extends BlockEntity implements MenuProvider, LidBlockEntity, Clearable",
+    "new": "extends BlockEntity implements EmptyMenuProvider, LidBlockEntity, Clearable"
+  }
+]

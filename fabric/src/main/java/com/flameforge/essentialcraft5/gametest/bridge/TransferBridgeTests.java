@@ -1,0 +1,199 @@
+package com.flameforge.essentialcraft5.gametest.bridge;
+
+import com.flameforge.essentialcraft5.blockentity.CrafterBlockEntity;
+import com.flameforge.essentialcraft5.blockentity.MRUConverterBlockEntity;
+import com.flameforge.essentialcraft5.blockentity.MagmaticSmelteryBlockEntity;
+import com.flameforge.essentialcraft5.registry.ECConverters;
+import com.flameforge.essentialcraft5.registry.ECCrafter;
+import com.flameforge.essentialcraft5.registry.ECMagmatic;
+import com.flameforge.essentialcraft5.registry.ECStorage;
+import com.flameforge.essentialcraft5.shim.common.capabilities.ForgeCapabilities;
+import com.flameforge.essentialcraft5.shim.fluids.FluidStack;
+import com.flameforge.essentialcraft5.shim.fluids.FluidUtil;
+import com.flameforge.essentialcraft5.shim.fluids.capability.templates.FluidTank;
+import com.flameforge.essentialcraft5.shim.gametest.GameTestHolder;
+import com.flameforge.essentialcraft5.shim.gametest.PrefixGameTestTemplate;
+import com.flameforge.essentialcraft5.shim.items.ItemHandlerHelper;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
+import team.reborn.energy.api.EnergyStorage;
+
+import java.util.UUID;
+
+@GameTestHolder("essentialcraft5")
+@PrefixGameTestTemplate(false)
+public final class TransferBridgeTests {
+    private static final BlockPos POS = new BlockPos(2, 1, 2);
+
+    private TransferBridgeTests() {
+    }
+
+    private static Storage<ItemVariant> storage(GameTestHelper helper) {
+        var found = ItemStorage.SIDED.find(helper.getLevel(), helper.absolutePos(POS), Direction.UP);
+        helper.assertTrue(found != null, "找不到机器的物品接口");
+        return found;
+    }
+
+    @GameTest(template = "empty")
+    public static void chestRollbackRestoresBothSlots(GameTestHelper helper) {
+        helper.setBlock(POS, ECStorage.MAGICAL_CHEST.get());
+        Storage<ItemVariant> chest = storage(helper);
+        ItemVariant stone = ItemVariant.of(Items.COBBLESTONE);
+        try (Transaction outer = Transaction.openOuter()) {
+            helper.assertTrue(chest.insert(stone, 65, outer) == 65, "应跨格放入 65 个");
+            try (Transaction inner = outer.openNested()) {
+                helper.assertTrue(chest.extract(stone, 64, inner) == 64, "内层应能取走一组");
+                inner.commit();
+            }
+        }
+        try (Transaction transaction = Transaction.openOuter()) {
+            helper.assertTrue(chest.extract(stone, 65, transaction) == 0, "外层撤销后两格都应为空");
+            helper.assertTrue(chest.insert(stone, 65, transaction) == 65, "再次放入应成功");
+            transaction.commit();
+        }
+        try (Transaction transaction = Transaction.openOuter()) {
+            helper.assertTrue(chest.extract(stone, 100, transaction) == 65, "一次提交只能取回 65 个");
+            transaction.commit();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void crafterRespectsSlotsAndRollback(GameTestHelper helper) {
+        helper.setBlock(POS, ECCrafter.CRAFTER.get());
+        CrafterBlockEntity machine = (CrafterBlockEntity) helper.getBlockEntity(POS);
+        SlottedStorage<ItemVariant> port = (SlottedStorage<ItemVariant>) storage(helper);
+        ItemVariant planks = ItemVariant.of(Items.OAK_PLANKS);
+        try (Transaction tx = Transaction.openOuter()) {
+            helper.assertTrue(port.insert(planks, 1, tx) == 0, "没有框架时不能给空格送料");
+        }
+        machine.getInventory().setStackInSlot(0, planks.toStack());
+        try (Transaction tx = Transaction.openOuter()) {
+            helper.assertTrue(port.getSlot(CrafterBlockEntity.SLOT_OUTPUT).insert(planks, 1, tx) == 0, "禁止向产物格送料");
+            helper.assertTrue(port.getSlot(0).insert(planks, 1, tx) == 1, "应能给合成格送料");
+            helper.assertTrue(port.getSlot(0).extract(planks, 1, tx) == 0, "不许从原料格抽回");
+        }
+        helper.assertTrue(machine.getInventory().getStackInSlot(0).getCount() == 1 && machine.manualCount(0) == 0,
+                "撤销只能留下原样品，不能提前结算手投计数");
+        try (Transaction tx = Transaction.openOuter()) {
+            helper.assertTrue(port.getSlot(0).insert(planks, 1, tx) == 1, "撤销后应能重试");
+            try (Transaction inner = tx.openNested()) {
+                helper.assertTrue(port.getSlot(0).insert(planks, 3, inner) == 3, "内层应能继续送入");
+            }
+            try (Transaction inner = tx.openNested()) {
+                helper.assertTrue(port.getSlot(0).insert(planks, 2, inner) == 2, "第二次送入失败");
+                inner.commit();
+            }
+            helper.assertTrue(machine.manualCount(0) == 0, "最外层提交前不能结算");
+            tx.commit();
+        }
+        helper.assertTrue(machine.getInventory().getStackInSlot(0).getCount() == 4 && machine.manualCount(0) == 1,
+                "同槽分两次送入仍只有最初的一个是手投");
+        machine.getInventory().setStackInSlot(CrafterBlockEntity.SLOT_OUTPUT, new ItemStack(Items.STICK, 2));
+        try (Transaction tx = Transaction.openOuter()) {
+            helper.assertTrue(port.extract(ItemVariant.of(Items.STICK), 8, tx) == 2, "产物只取实际数量");
+            tx.commit();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void barrelPartialInsertPreservesRemainder(GameTestHelper helper) {
+        helper.setBlock(POS, Blocks.BARREL);
+        var barrel = helper.getBlockEntity(POS);
+        Container inventory = (Container) barrel;
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            inventory.setItem(slot, new ItemStack(Items.STONE, slot == 0 ? 63 : 64));
+        }
+        var port = barrel.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).orElseThrow(AssertionError::new);
+        ItemStack offered = new ItemStack(Items.STONE, 5);
+        helper.assertTrue(ItemHandlerHelper.insertItemStacked(port, offered, true).getCount() == 4
+                && inventory.getItem(0).getCount() == 63, "模拟不得真放入或重复计算余量");
+        ItemStack left = ItemHandlerHelper.insertItemStacked(port, offered, false);
+        helper.assertTrue(left.getCount() == 4 && inventory.getItem(0).getCount() == 64, "只应存进一个");
+        helper.assertTrue(ItemHandlerHelper.insertItemStacked(port, left, false).getCount() == 4, "放不下的仍归调用方");
+        helper.assertTrue(port.extractItem(0, 1, true).getCount() == 1 && inventory.getItem(0).getCount() == 64, "模拟抽取不得改变物品栏");
+        helper.assertTrue(port.extractItem(0, 1, false).getCount() == 1 && inventory.getItem(0).getCount() == 63, "实际抽取只能减少一件");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lavaBucketNeedsRoomForTheWholeBucket(GameTestHelper helper) {
+        ItemStack bucket = new ItemStack(Items.LAVA_BUCKET);
+        FluidTank tank = new FluidTank(1000, fluid -> fluid.getFluid() == Fluids.LAVA);
+        helper.assertTrue(FluidUtil.getFluidContained(bucket).orElseThrow().getAmount() == 1000, "应读到一整桶岩浆");
+        tank.setFluid(new FluidStack(Fluids.LAVA, 1));
+        helper.assertFalse(FluidUtil.tryEmptyContainer(bucket, tank, 1000, null, true).isSuccess(), "不足一桶的空间不能灌入");
+        helper.assertTrue(tank.getFluidAmount() == 1 && bucket.is(Items.LAVA_BUCKET), "放不下时不能改变任一容器");
+        tank.setFluid(FluidStack.EMPTY);
+        var simulated = FluidUtil.tryEmptyContainer(bucket, tank, 1000, null, false);
+        helper.assertTrue(simulated.isSuccess() && simulated.getResult().is(Items.BUCKET) && tank.isEmpty(), "模拟必须返回空桶且不写入");
+        var result = FluidUtil.tryEmptyContainer(bucket, tank, 1000, null, true);
+        helper.assertTrue(result.isSuccess() && result.getResult().is(Items.BUCKET)
+                && result.getResult().getCount() == 1 && tank.getFluidAmount() == 1000, "执行后应接收一整桶，退一个空桶");
+        helper.assertTrue(bucket.is(Items.LAVA_BUCKET), "由机器消耗输入，不能在装填时重复扣除");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void lavaUsesWholeMillibuckets(GameTestHelper helper) {
+        helper.setBlock(POS, ECMagmatic.MAGMATIC_SMELTERY.get());
+        var machine = (MagmaticSmelteryBlockEntity) helper.getBlockEntity(POS);
+        var lava = FluidVariant.of(Fluids.LAVA);
+        var tank = FluidStorage.SIDED.find(helper.getLevel(), helper.absolutePos(POS), Direction.UP);
+        helper.assertTrue(tank != null, "找不到岩浆罐");
+        try (Transaction tx = Transaction.openOuter()) {
+            helper.assertTrue(tank.insert(FluidVariant.of(Fluids.WATER), FluidConstants.BUCKET, tx) == 0, "不能收水");
+            helper.assertTrue(tank.insert(lava, FluidUtil.MILLIBUCKET - 1, tx) == 0, "不吞掉零头");
+            helper.assertTrue(tank.insert(lava, FluidConstants.BUCKET, tx) == FluidConstants.BUCKET, "应收一桶岩浆");
+        }
+        helper.assertTrue(machine.getLavaAmount() == 0, "撤销后岩浆应为空");
+        machine.getTank().setFluid(new FluidStack(Fluids.LAVA, 7500));
+        try (Transaction tx = Transaction.openOuter()) {
+            helper.assertTrue(tank.insert(lava, FluidConstants.BUCKET, tx) == FluidConstants.BUCKET / 2, "最多只剩半桶空间");
+            helper.assertTrue(tank.extract(lava, FluidConstants.BUCKET, tx) == 0, "只许灌入");
+            tx.commit();
+        }
+        helper.assertTrue(machine.getLavaAmount() == 8000, "罐内应为 8000 mB");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void energyRollbackRestoresQuotaAndCounters(GameTestHelper helper) {
+        helper.setBlock(POS, ECConverters.MRU_CONVERTER.get());
+        var machine = (MRUConverterBlockEntity) helper.getBlockEntity(POS);
+        machine.setOwner(UUID.randomUUID(), "energy");
+        machine.markPlaced(0L);
+        helper.onEachTick(() -> machine.getMRUStorage().setMRU(machine.getMRUStorage().getMaxMRU()));
+        helper.startSequence().thenExecuteAfter(25, () -> {
+            var storage = EnergyStorage.SIDED.find(helper.getLevel(), helper.absolutePos(POS), Direction.UP);
+            helper.assertTrue(storage != null, "找不到能量接口");
+            int before = machine.buffer();
+            long sent = machine.totalOutput();
+            try (Transaction tx = Transaction.openOuter()) {
+                helper.assertTrue(storage.extract(1000, tx) == 80, "每刻最多 80");
+            }
+            helper.assertTrue(machine.buffer() == before && machine.totalOutput() == sent, "撤销应归还缓存和累计值");
+            try (Transaction tx = Transaction.openOuter()) {
+                helper.assertTrue(storage.extract(1000, tx) == 80 && storage.extract(1, tx) == 0, "撤销后额度应只恢复一次");
+                tx.commit();
+            }
+            helper.assertTrue(machine.buffer() == before - 80 && machine.totalOutput() == sent + 80, "实际只输出一次");
+        }).thenSucceed();
+    }
+}

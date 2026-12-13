@@ -15,7 +15,7 @@
                或交给 mob_textures.py placeholder 放进资源目录。
 
 用法：
-  python tools/gen/uv_template.py --java src/main/java/.../client/model/XxxModel.java --id xxx
+  python tools/gen/uv_template.py --java common/src/main/java/.../client/model/XxxModel.java --id xxx
   python tools/gen/uv_template.py --parts parts.json --id xxx [--out 目录] [--scale 8]
 
 部位表 JSON：

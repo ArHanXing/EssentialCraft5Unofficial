@@ -1,0 +1,37 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/item/MagicalChiselItem.java",
+    "old": "public ItemStack getCraftingRemainingItem(ItemStack stack) {",
+    "new": "public ItemStack getRecipeRemainder(ItemStack stack) {\n        return getCraftingRemainingItem(stack);\n    }\n\n    @Override\n    public ItemStack getCraftingRemainingItem(ItemStack stack) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/ForgedElementalSwordItem.java",
+    "old": "public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {",
+    "new": "public Multimap<Attribute, AttributeModifier> getAttributeModifiers(ItemStack stack, EquipmentSlot slot) {\n        return getAttributeModifiers(slot, stack);\n    }\n\n    @Override\n    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/GunItem.java",
+    "old": "public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {",
+    "new": "public Multimap<Attribute, AttributeModifier> getAttributeModifiers(ItemStack stack, EquipmentSlot slot) {\n        return getAttributeModifiers(slot, stack);\n    }\n\n    @Override\n    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/VerdictBladeItem.java",
+    "old": "public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {",
+    "new": "public Multimap<Attribute, AttributeModifier> getAttributeModifiers(ItemStack stack, EquipmentSlot slot) {\n        return getAttributeModifiers(slot, stack);\n    }\n\n    @Override\n    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/ElementalTier.java",
+    "old": "    @Override\n    @Nullable\n    public TagKey<Block> getTag() {",
+    "new": "    @Nullable\n    public TagKey<Block> getTag() {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/WindTier.java",
+    "old": "    @Override\n    public TagKey<Block> getTag() {",
+    "new": "    public TagKey<Block> getTag() {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECEssentialTools.java",
+    "old": "        @Override\n        @Nullable\n        public TagKey<Block> getTag() {",
+    "new": "        @Nullable\n        public TagKey<Block> getTag() {"
+  }
+]

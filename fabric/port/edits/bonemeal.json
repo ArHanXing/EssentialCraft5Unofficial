@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/item/StaffOfLifeItem.java",
+    "old": "BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, pos, player)",
+    "new": "net.minecraftforge.event.entity.player.BonemealEvent.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, pos, player)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/HoannaNatureTests.java",
+    "old": "used = BoneMealItem.applyBonemeal(boneMeal, level, grassPos, player);",
+    "new": "used = BonemealEvent.applyBonemeal(boneMeal, level, grassPos, player);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/HoannaNatureTests.java",
+    "old": "helper.assertTrue(BoneMealItem.applyBonemeal(boneMeal, level, grassPos, player)",
+    "new": "helper.assertTrue(BonemealEvent.applyBonemeal(boneMeal, level, grassPos, player)"
+  }
+]

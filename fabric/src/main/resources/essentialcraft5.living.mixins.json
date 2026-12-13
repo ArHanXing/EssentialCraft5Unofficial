@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.flameforge.essentialcraft5.mixin.living",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "BlockBehaviourBreakSpeedMixin",
+    "DamageLivingEntityMixin",
+    "DamagePlayerMixin",
+    "EntityDropsMixin",
+    "LivingEntityEventMixin",
+    "LivingLootMixin",
+    "MobTargetMixin",
+    "PlayerEventMixin",
+    "ServerPlayerEventMixin",
+    "StartAttackingMixin",
+    "ZombieSummonAidMixin",
+    "ItemStackDamageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "ItemMiningProgressMixin"
+  ]
+}

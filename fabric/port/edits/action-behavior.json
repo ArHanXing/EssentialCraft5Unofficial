@@ -1,0 +1,7 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHologram.java",
+    "old": "new Item.Properties().stacksTo(1).rarity(Rarity.RARE), DISC_LENGTH_TICKS),",
+    "new": "new Item.Properties().stacksTo(1).rarity(Rarity.RARE), DISC_LENGTH_TICKS / 20) {\n                // 原版构造器只收整秒，播放和停机按音轨的实际刻数。\n                @Override\n                public int getLengthInTicks() {\n                    return DISC_LENGTH_TICKS;\n                }\n            },"
+  }
+]

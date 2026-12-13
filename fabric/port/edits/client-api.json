@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideClient.java",
+    "old": "InputConstants.UNKNOWN, KEY_CATEGORY);",
+    "new": "InputConstants.UNKNOWN.getValue(), KEY_CATEGORY);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/MagicalDisplayRenderer.java",
+    "old": "stack.getRarity().getStyleModifier()",
+    "new": "stack.getRarity().color"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/VoidClient.java",
+    "old": "ItemProperties.register(ECVoid.MYSTICAL_ACCESSORY.get()",
+    "new": "com.flameforge.essentialcraft5.shim.core.client.ModelPredicates.register(ECVoid.MYSTICAL_ACCESSORY.get()"
+  }
+]

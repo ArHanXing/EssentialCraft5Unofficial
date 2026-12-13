@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:leather_leggings",
+    "minecraft:chainmail_leggings",
+    "minecraft:iron_leggings",
+    "minecraft:golden_leggings",
+    "minecraft:diamond_leggings",
+    "minecraft:netherite_leggings",
+    "essentialcraft5:mhs_leggings",
+    "essentialcraft5:wind_leggings",
+    "essentialcraft5:wind_mage_leggings",
+    "essentialcraft5:void_leggings",
+    "essentialcraft5:inquisitorium_leggings",
+    "essentialcraft5:computer_leggings"
+  ]
+}

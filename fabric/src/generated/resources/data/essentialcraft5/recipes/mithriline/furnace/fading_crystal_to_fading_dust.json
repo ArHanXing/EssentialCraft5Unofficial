@@ -1,0 +1,27 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:fading_crystal"
+      ]
+    },
+    {
+      "condition": "fabric:registry_contains",
+      "registry": "minecraft:item",
+      "values": [
+        "essentialcraft5:fading_dust"
+      ]
+    }
+  ],
+  "type": "essentialcraft5:mithriline_furnace",
+  "ingredient": {
+    "item": "essentialcraft5:fading_crystal"
+  },
+  "result": {
+    "item": "essentialcraft5:fading_dust",
+    "count": 8
+  },
+  "espe": 480
+}

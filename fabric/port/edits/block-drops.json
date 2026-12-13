@@ -1,0 +1,7 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/util/ECProtection.java",
+    "old": "Block.dropResources(state, level, pos, blockEntity, player, tool, false);",
+    "new": "com.flameforge.essentialcraft5.shim.common.ForgeHooks.dropResources(state, level, pos, blockEntity, player, tool, false);"
+  }
+]

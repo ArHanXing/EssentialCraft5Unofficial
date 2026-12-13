@@ -5,7 +5,7 @@
     python tools/gen/ember_inlay_recipes.py          # 写文件
     python tools/gen/ember_inlay_recipes.py --check  # 只核对现有文件和表一致（不一致退出码 1）
 
-输出到 src/main/resources/data/essentialcraft5/recipes/ember_inlay/<余烬 a>_<余烬 b>.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipes/ember_inlay/<余烬 a>_<余烬 b>.json，脚本和结果都提交，改表后重跑。
 写之前先删掉目录里旧的 *.json，表里删掉的配方不会留下旧文件。
 
 规则：
@@ -25,8 +25,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-JAVA = os.path.join(ROOT, 'src', 'main', 'java', 'com', 'flameforge', 'essentialcraft5', 'item', 'ember', 'EmberEffect.java')
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'ember_inlay')
+JAVA = os.path.join(ROOT, 'common', 'src', 'main', 'java', 'com', 'flameforge', 'essentialcraft5', 'item', 'ember', 'EmberEffect.java')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'ember_inlay')
 
 MOD = 'essentialcraft5:'
 EMBERS_TAG = MOD + 'embers'

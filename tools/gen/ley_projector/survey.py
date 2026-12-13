@@ -7,7 +7,7 @@
 做的事：
   1. 备份 run/server.properties，临时改成：存档名 ley_survey_b5（不碰 run/world 和别的存档）、固定种子、只监听 127.0.0.1、
      非默认端口、开 RCON（随机密码）、关看门狗；run/ 下没有 eula.txt 就临时写一个。
-  2. 后台跑 `gradlew runServer`（专用服，只装本模组和 Curios），等 RCON 连得上。
+  2. 后台跑 `gradlew :forge:runServer`（专用服，只装本模组和 Curios），等 RCON 连得上。
   3. 用 RCON 在主世界、下界各强制加载以 (0, 0) 为中心的 25×25 个区块（forceload 每条最多 256 个区块，分三条），
      每分钟 save-all flush 一次、数一下区域文件里生成完的区块，齐了（或超时）就 stop。
   4. 不管成功失败都把 server.properties 还原、删掉临时 eula.txt。
@@ -196,7 +196,7 @@ def main():
             env = dict(os.environ)
             env.setdefault('JAVA_TOOL_OPTIONS', '-Djdk.net.unixdomain.tmpdir=' + os.path.join(ROOT, '.gradle', 'uds-tmp').replace(os.sep, '/'))
             log = open(LOG, 'w', encoding='utf-8', errors='replace')
-            process = subprocess.Popen(['cmd', '/c', os.path.join(ROOT, 'gradlew.bat'), 'runServer', '--console=plain'], cwd=ROOT, env=env,
+            process = subprocess.Popen(['cmd', '/c', os.path.join(ROOT, 'gradlew.bat'), ':forge:runServer', '--console=plain'], cwd=ROOT, env=env,
                                        stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
             print(f'runServer PID {process.pid}，日志 {LOG}')
             rcon = None

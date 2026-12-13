@@ -2,7 +2,7 @@
 """机器工作音效合成器：用 numpy 现算，不依赖任何录音，输出单声道 OGG（Minecraft 只对单声道做空间定位）。
 
 用法：python tools/gen/machine_sounds.py [--check] [--only 名字,名字]
-  生成到 src/main/resources/assets/essentialcraft5/sounds/machine/*.ogg；声音事件定义在 tools/sounds/machines.json。
+  生成到 common/src/main/resources/assets/essentialcraft5/sounds/machine/*.ogg；声音事件定义在 tools/sounds/machines.json。
   --check  不写文件，只做数值检查（峰值、环形片段的接缝是否平滑、时长）。
   --only   只写这几个文件（数值检查照样全做）。Vorbis 编码每次写出来的字节不一样，加新声音时用它，别把没改的旧文件也改一遍。
 
@@ -22,7 +22,7 @@ import soundfile as sf
 SR = 44100
 LOOP_SECONDS = 1.0
 OVERLAP = 0.1
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main", "resources",
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "common", "src", "main", "resources",
                    "assets", "essentialcraft5", "sounds", "machine")
 
 

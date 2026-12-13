@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/KeepNbtRecipes.java",
+    "old": "RecipeSerializer.SHAPED_RECIPE.fromJson(id, json)",
+    "new": "com.flameforge.essentialcraft5.shim.core.recipe.TaggedCrafting.withTag(RecipeSerializer.SHAPED_RECIPE.fromJson(id, json), json)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/recipe/KeepNbtRecipes.java",
+    "old": "RecipeSerializer.SHAPELESS_RECIPE.fromJson(id, json)",
+    "new": "com.flameforge.essentialcraft5.shim.core.recipe.TaggedCrafting.withTag(RecipeSerializer.SHAPELESS_RECIPE.fromJson(id, json), json)"
+  }
+]

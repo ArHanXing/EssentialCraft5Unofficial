@@ -36,7 +36,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ENTITY_TEX = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'entity')
+ENTITY_TEX = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'entity')
 UV_DIR = os.path.join(ROOT, 'tools', 'gen', 'mob_uv')
 
 

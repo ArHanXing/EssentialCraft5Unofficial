@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:coal_ore",
+    "minecraft:copper_ore",
+    "minecraft:diamond_ore",
+    "minecraft:emerald_ore",
+    "minecraft:gold_ore",
+    "minecraft:iron_ore",
+    "minecraft:lapis_ore",
+    "minecraft:redstone_ore",
+    "essentialcraft5:elemental_infused_ore",
+    "essentialcraft5:fire_infused_ore",
+    "essentialcraft5:water_infused_ore",
+    "essentialcraft5:earth_infused_ore",
+    "essentialcraft5:air_infused_ore",
+    "essentialcraft5:mithriline_ore"
+  ]
+}

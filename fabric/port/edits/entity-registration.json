@@ -1,0 +1,247 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECCalamityHeart.java",
+    "old": "            EntityType.Builder.<CalamityHeartEntity>of(CalamityHeartEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<CalamityHeartEntity>of(CalamityHeartEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECCalamityHeart.java",
+    "old": "            EntityType.Builder.<CalamityPillarEntity>of(CalamityPillarEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<CalamityPillarEntity>of(CalamityPillarEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECCalamityHeart.java",
+    "old": "            EntityType.Builder.<CalamityRubbleEntity>of(CalamityRubbleEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<CalamityRubbleEntity>of(CalamityRubbleEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECDemon.java",
+    "old": "            EntityType.Builder.<DemonEntity>of(DemonEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<DemonEntity>of(DemonEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECEntities.java",
+    "old": "    public static <T extends Entity> RegistryObject<EntityType<T>> register(String name, EntityType.Builder<T> builder) {",
+    "new": "    public static <T extends Entity> RegistryObject<EntityType<T>> register(String name, com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder<T> builder) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaHazards.java",
+    "old": "            EntityType.Builder.<PoisonFumeEntity>of(PoisonFumeEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<PoisonFumeEntity>of(PoisonFumeEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesA.java",
+    "old": "            EntityType.Builder.<FrostbittenEntity>of(FrostbittenEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<FrostbittenEntity>of(FrostbittenEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesA.java",
+    "old": "            EntityType.Builder.<ManaPrismEntity>of(ManaPrismEntity::new, MobCategory.MONSTER).sized(0.8F, 1.2F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<ManaPrismEntity>of(ManaPrismEntity::new, MobCategory.MONSTER).sized(0.8F, 1.2F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesA.java",
+    "old": "            EntityType.Builder.<HoannaScavengerEntity>of(HoannaScavengerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<HoannaScavengerEntity>of(HoannaScavengerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesB.java",
+    "old": "            EntityType.Builder.<ChaosAberrantEntity>of(ChaosAberrantEntity::new, MobCategory.MONSTER).sized(1.2F, 1.6F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<ChaosAberrantEntity>of(ChaosAberrantEntity::new, MobCategory.MONSTER).sized(1.2F, 1.6F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesB.java",
+    "old": "            EntityType.Builder.<ChaosLarvaEntity>of(ChaosLarvaEntity::new, MobCategory.MONSTER).sized(0.5F, 0.4F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<ChaosLarvaEntity>of(ChaosLarvaEntity::new, MobCategory.MONSTER).sized(0.5F, 0.4F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesB.java",
+    "old": "            EntityType.Builder.<EmberSpiritEntity>of(EmberSpiritEntity::new, MobCategory.MONSTER).sized(0.6F, 1.2F).fireImmune().clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<EmberSpiritEntity>of(EmberSpiritEntity::new, MobCategory.MONSTER).sized(0.6F, 1.2F).fireImmune().clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesB.java",
+    "old": "            EntityType.Builder.<EmberSpiritBoltEntity>of(EmberSpiritBoltEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<EmberSpiritBoltEntity>of(EmberSpiritBoltEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesB.java",
+    "old": "            EntityType.Builder.<AbyssalEelEntity>of(AbyssalEelEntity::new, MobCategory.MONSTER).sized(0.9F, 0.6F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<AbyssalEelEntity>of(AbyssalEelEntity::new, MobCategory.MONSTER).sized(0.9F, 0.6F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesC.java",
+    "old": "            EntityType.Builder.<InquisitoriumPatrollerEntity>of(InquisitoriumPatrollerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.2F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<InquisitoriumPatrollerEntity>of(InquisitoriumPatrollerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.2F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesC.java",
+    "old": "            EntityType.Builder.<CatacombRevenantEntity>of(CatacombRevenantEntity::new, MobCategory.MONSTER).sized(0.6F, 1.99F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<CatacombRevenantEntity>of(CatacombRevenantEntity::new, MobCategory.MONSTER).sized(0.6F, 1.99F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesC.java",
+    "old": "            EntityType.Builder.<PatrollerDestroyerEntity>of(PatrollerDestroyerEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<PatrollerDestroyerEntity>of(PatrollerDestroyerEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaNativesC.java",
+    "old": "            EntityType.Builder.<RevenantBladeEntity>of(RevenantBladeEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<RevenantBladeEntity>of(RevenantBladeEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoannaStorm.java",
+    "old": "            EntityType.Builder.<LeyStarfallEntity>of(LeyStarfallEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<LeyStarfallEntity>of(LeyStarfallEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoloDecoy.java",
+    "old": "            EntityType.Builder.<HoloDecoyEntity>of(HoloDecoyEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<HoloDecoyEntity>of(HoloDecoyEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHologram.java",
+    "old": "            EntityType.Builder.<HologramEntity>of(HologramEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<HologramEntity>of(HologramEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHologram.java",
+    "old": "            EntityType.Builder.<PlayerCloneEntity>of(PlayerCloneEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<PlayerCloneEntity>of(PlayerCloneEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHologram.java",
+    "old": "            EntityType.Builder.<ArmorDestroyerEntity>of(ArmorDestroyerEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<ArmorDestroyerEntity>of(ArmorDestroyerEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoloWeapons.java",
+    "old": "            EntityType.Builder.<OrbitalStrikeEntity>of(OrbitalStrikeEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<OrbitalStrikeEntity>of(OrbitalStrikeEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoloWeapons.java",
+    "old": "            EntityType.Builder.<DividerFieldEntity>of(DividerFieldEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<DividerFieldEntity>of(DividerFieldEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHoloWeapons.java",
+    "old": "            EntityType.Builder.<DividerProjectileEntity>of(DividerProjectileEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<DividerProjectileEntity>of(DividerProjectileEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECInquisitorium.java",
+    "old": "            EntityType.Builder.<InquisitoriumSentinelEntity>of(InquisitoriumSentinelEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<InquisitoriumSentinelEntity>of(InquisitoriumSentinelEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECMatrix.java",
+    "old": "            EntityType.Builder.<MatrixEchoEntity>of(MatrixEchoEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<MatrixEchoEntity>of(MatrixEchoEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECMatrixShade.java",
+    "old": "            EntityType.Builder.<MatrixShadeEntity>of(MatrixShadeEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<MatrixShadeEntity>of(MatrixShadeEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECMatrixShade.java",
+    "old": "            EntityType.Builder.<MatrixShadeMirror>of(MatrixShadeMirror::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<MatrixShadeMirror>of(MatrixShadeMirror::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECMatrixShade.java",
+    "old": "            EntityType.Builder.<MatrixShadeSpike>of(MatrixShadeSpike::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<MatrixShadeSpike>of(MatrixShadeSpike::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECMatrixShade.java",
+    "old": "            EntityType.Builder.<MatrixShadePillar>of(MatrixShadePillar::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<MatrixShadePillar>of(MatrixShadePillar::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECMRUCU.java",
+    "old": "                EntityType.Builder.<MRUPresenceEntity>of(MRUPresenceEntity::new, MobCategory.MISC)",
+    "new": "                com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<MRUPresenceEntity>of(MRUPresenceEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECMRUGolem.java",
+    "old": "            EntityType.Builder.of(MRUGolemEntity::new, MobCategory.MONSTER).sized(1.4F, 2.6F).clientTrackingRange(10));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.of(MRUGolemEntity::new, MobCategory.MONSTER).sized(1.4F, 2.6F).clientTrackingRange(10));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECNetherEndMobs.java",
+    "old": "            EntityType.Builder.<NetherImpEntity>of(NetherImpEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<NetherImpEntity>of(NetherImpEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECNetherEndMobs.java",
+    "old": "            EntityType.Builder.<NetherImpEmberBoltEntity>of(NetherImpEmberBoltEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<NetherImpEmberBoltEntity>of(NetherImpEmberBoltEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECNetherEndMobs.java",
+    "old": "            EntityType.Builder.<VoidStalkerEntity>of(VoidStalkerEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<VoidStalkerEntity>of(VoidStalkerEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECSunkenDistrict.java",
+    "old": "            EntityType.Builder.<AbyssTyrantEntity>of(AbyssTyrantEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<AbyssTyrantEntity>of(AbyssTyrantEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTownSentry.java",
+    "old": "            EntityType.Builder.<TownSentryEntity>of(TownSentryEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<TownSentryEntity>of(TownSentryEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECTownSentry.java",
+    "old": "            EntityType.Builder.<SentryTurretEntity>of(SentryTurretEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<SentryTurretEntity>of(SentryTurretEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECWildMobs.java",
+    "old": "            EntityType.Builder.of(ElementalWispEntity::new, MobCategory.MONSTER).sized(0.6F, 0.8F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.of(ElementalWispEntity::new, MobCategory.MONSTER).sized(0.6F, 0.8F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECWildMobs.java",
+    "old": "            EntityType.Builder.of(MatrixWraithEntity::new, MobCategory.MONSTER).sized(0.6F, 1.9F).clientTrackingRange(8));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.of(MatrixWraithEntity::new, MobCategory.MONSTER).sized(0.6F, 1.9F).clientTrackingRange(8));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECWildMobs.java",
+    "old": "            EntityType.Builder.<WispBoltEntity>of(WispBoltEntity::new, MobCategory.MISC).sized(0.3125F, 0.3125F).clientTrackingRange(4).updateInterval(10));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<WispBoltEntity>of(WispBoltEntity::new, MobCategory.MISC).sized(0.3125F, 0.3125F).clientTrackingRange(4).updateInterval(10));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECWildMobs.java",
+    "old": "            EntityType.Builder.<StormGustEntity>of(StormGustEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(10));",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<StormGustEntity>of(StormGustEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(10));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECWindMage.java",
+    "old": "            EntityType.Builder.<WindMageEntity>of(WindMageEntity::new, MobCategory.MONSTER)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<WindMageEntity>of(WindMageEntity::new, MobCategory.MONSTER)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECWindMage.java",
+    "old": "            EntityType.Builder.<MRUArrowEntity>of(MRUArrowEntity::new, MobCategory.MISC)",
+    "new": "            com.flameforge.essentialcraft5.shim.core.worldgen.EntityBuilder.<MRUArrowEntity>of(MRUArrowEntity::new, MobCategory.MISC)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECEntities.java",
+    "old": "builder.build(id)",
+    "new": "builder.build()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECEntities.java",
+    "old": "        String id = EssentialCraft5.id(name).toString();\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECMRUCU.java",
+    "old": ".build(MRU_PRESENCE_ID.toString())",
+    "new": ".build()"
+  }
+]

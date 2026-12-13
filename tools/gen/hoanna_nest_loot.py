@@ -5,9 +5,9 @@
     python tools/gen/hoanna_nest_loot.py
 
 输出（脚本和结果都提交，改表后重跑）：
-  - src/main/resources/data/essentialcraft5/hoanna_nests/<id>.json：巢穴类型（格式见 Java 的 hoanna/nest/HoannaNestTypes）。
+  - common/src/main/resources/data/essentialcraft5/hoanna_nests/<id>.json：巢穴类型（格式见 Java 的 hoanna/nest/HoannaNestTypes）。
     一波 = 4 或 3 只这一种怪 + 1 只领头（leader，放出来就是精英）；半径照默认 6 / 16 / 48，回充、收回不写（用配置 general.hoanna_nests.*）。
-  - src/main/resources/data/essentialcraft5/loot_tables/hoanna_nests/<id>.json：奖励表，每名出过力的人掷一份（hoanna/nest/HoannaNests.giveReward）。
+  - common/src/main/resources/data/essentialcraft5/loot_tables/hoanna_nests/<id>.json：奖励表，每名出过力的人掷一份（hoanna/nest/HoannaNests.giveReward）。
     每个池都带 essentialcraft5:from_nest + minecraft:killed_by_player（掷表时 THIS_ENTITY 是这一波最后被打死的那只、KILLER 是领奖人，两条都成立）；
     异变之心 1、异变残质 2~4、海纳尔遗物 1 抽（遗物清单直接用 tools/gen/hoanna_loot.py 的 RELICS，和城塔 / 墓穴箱子同一张），
     辐射陨坑另加辐晶 2~4，沉城卫兵另加渊盐 4~8。没有几率条件：清完一整波就一定拿到（check_progression 记成「有条件、不靠运气」）。
@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import hoanna_loot  # noqa: E402
 
-DATA = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5')
+DATA = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5')
 NESTS = os.path.join(DATA, 'hoanna_nests')
 LOOT = os.path.join(DATA, 'loot_tables', 'hoanna_nests')
 

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 # 从简体生成繁体：研究手册内容 guide/zh_cn -> guide/zh_tw（台湾用语）、guide/zh_hk（香港用语），
-# 以及整个模组的语言文件：datagen 生成的 src/generated/.../lang/zh_cn.json -> src/main/resources/.../lang/zh_tw.json、zh_hk.json。
+# 以及整个模组的语言文件：datagen 生成的 common/src/generated/.../lang/zh_cn.json -> common/src/main/resources/.../lang/zh_tw.json、zh_hk.json。
 #
 # 用法：python tools/guide/make_traditional.py [--guide-only | --lang-only] [--dry-run] [-v]
 #       （需要 pip install opencc-python-reimplemented）
-#   默认两样都做。语言文件是 runData 的产物，**每次 runData 之后要重跑一次**（加 --lang-only 就行）。
+#   默认两样都做。语言文件是 :forge:runData 的产物，**每次 :forge:runData 之后要重跑一次**（加 --lang-only 就行）。
 #   --dry-run 只转换、报数，不写文件；-v 列出一次都没命中的 OVERRIDES。
 # 规矩：zh_tw / zh_hk 全是生成物，不要手改 —— 简体改了就重跑本脚本；
 #       个别转错 / 不地道的词写进下面的 OVERRIDES，重跑时自动套上。
@@ -216,7 +216,7 @@ def gen_guide(lang, dry):
 
 def gen_lang(lang, dry):
     if not os.path.exists(LANG_SRC):
-        print('  没有 %s（先跑 runData），跳过语言文件' % LANG_SRC)
+        print('  没有 %s（先跑 :forge:runData），跳过语言文件' % LANG_SRC)
         return 0
     conv = make_converter(lang)
     with io.open(LANG_SRC, encoding='utf-8') as fh:

@@ -1,0 +1,52 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/entity/DividerFieldEntity.java",
+    "old": "import net.minecraftforge.fluids.FluidType;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/DividerFieldEntity.java",
+    "old": "isPushedByFluid(FluidType type)",
+    "new": "isPushedByFluid()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/HologramEntity.java",
+    "old": "import net.minecraftforge.fluids.FluidType;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/HologramEntity.java",
+    "old": "isPushedByFluid(FluidType type)",
+    "new": "isPushedByFluid()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/OrbitalStrikeEntity.java",
+    "old": "import net.minecraftforge.fluids.FluidType;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/OrbitalStrikeEntity.java",
+    "old": "isPushedByFluid(FluidType type)",
+    "new": "isPushedByFluid()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/PoisonFumeEntity.java",
+    "old": "import net.minecraftforge.fluids.FluidType;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/PoisonFumeEntity.java",
+    "old": "    @Override\n    public boolean canDrownInFluidType(FluidType type) {\n        return false;\n    }\n\n",
+    "new": "    @Override\n    public boolean canBreatheUnderwater() {\n        return true;\n    }\n\n"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/CalamityPillarEntity.java",
+    "old": "import net.minecraftforge.fluids.FluidType;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/CalamityPillarEntity.java",
+    "old": "    @Override\n    public boolean canDrownInFluidType(FluidType type) {\n        return false;\n    }\n\n",
+    "new": "    @Override\n    public boolean canBreatheUnderwater() {\n        return true;\n    }\n\n"
+  }
+]

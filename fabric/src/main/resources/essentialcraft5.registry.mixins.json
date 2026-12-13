@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.flameforge.essentialcraft5.mixin.registry",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "MovementAttributesMixin",
+    "LootTableMixin",
+    "ClimateAccess",
+    "DamageSourceAccess",
+    "AmphibiousStepMixin",
+    "CollisionStepMixin",
+    "MoveStepMixin",
+    "WalkStepMixin",
+    "LegacyEffectMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

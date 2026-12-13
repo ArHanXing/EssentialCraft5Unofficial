@@ -1,0 +1,87 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "import net.minecraft.client.gui.components.AbstractWidget;",
+    "new": "import dev.emi.trinkets.api.TrinketsApi;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "import net.minecraft.client.gui.components.events.GuiEventListener;",
+    "new": "import com.flameforge.essentialcraft5.shim.core.trinkets.SealClientSlots;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "import net.minecraftforge.items.SlotItemHandler;",
+    "new": "import dev.emi.trinkets.TrinketSlot;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "// 功能槽按格子背后的物品栏对象认（SlotItemHandler.getItemHandler() 是不是 getStacks()），不认 Curios 内部包里的格子类，不 mixin 界面类。",
+    "new": "// 创造栏的槽位包装器也沿用原槽的容器，按真实容器身份判断归属。"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "    /** Curios 背包按钮的类（在它的客户端内部包里，按名字认） */\n    private static final String CURIOS_BUTTON = \"top.theillusivec4.curios.client.gui.CuriosButton\";",
+    "new": "    // 分组折叠时角标只占半格。\n    private static final int GROUP_ICON = 8;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "        CuriosApi.getCuriosInventory(player).ifPresent(inventory -> {\n            for (ICurioStacksHandler handler : inventory.getCurios().values()) {\n                handlers.add(handler.getStacks());\n            }\n        });",
+    "new": "        TrinketsApi.TRINKET_COMPONENT.maybeGet(player).ifPresent(component -> {\n            for (var group : component.getInventory().values()) {\n                handlers.addAll(group.values());\n            }\n        });"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "!(slot instanceof SlotItemHandler handlerSlot) || !handlers.contains(handlerSlot.getItemHandler())",
+    "new": "!(slot instanceof TrinketSlot) || !handlers.contains(slot.container)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "        renderButtonBadges(screen, graphics);",
+    "new": "        renderGroupBadges(screen, graphics);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "    // 创造背包不在「物品栏」那一页时，Curios 把按钮设成不可用、不画，visible 却仍是 true，所以还要看 active\n    private static void renderButtonBadges(AbstractContainerScreen<?> screen, GuiGraphics graphics) {\n        for (GuiEventListener child : screen.children()) {\n            if (child instanceof AbstractWidget widget && widget.visible && widget.active && CURIOS_BUTTON.equals(child.getClass().getName())) {\n                // 按钮坐标是屏幕坐标，这一层的原点在界面左上角\n                int x = widget.getX() - ",
+    "new": "    // 已展开的分组在实际格子上画，折叠时才在入口提示。\n    private static void renderGroupBadges(AbstractContainerScreen<?> screen, GuiGraphics graphics) {\n        int left = "
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": " + widget.getWidth() - 5;\n                int y = widget.getY() - ",
+    "new": ";\n        int top = "
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": " - 3;\n                graphics.pose().pushPose();\n                graphics.pose().translate(0F, 0F, ICON_Z);\n                blitIcon(graphics, x, y, 8);\n                graphics.pose().popPose();\n            }\n        }\n    }",
+    "new": ";\n        for (var badge : SealClientSlots.badges(screen, left, top, GROUP_ICON)) {\n            graphics.pose().pushPose();\n            try {\n                graphics.pose().translate(0F, 0F, ICON_Z);\n                blitIcon(graphics, badge.getX(), badge.getY(), GROUP_ICON);\n            } finally {\n                graphics.pose().popPose();\n            }\n        }\n    }"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomSeal.java",
+    "old": "import net.minecraft.world.MenuProvider;",
+    "new": "import com.flameforge.essentialcraft5.shim.core.trinkets.SealClientSlots;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomSeal.java",
+    "old": "import net.minecraftforge.network.NetworkHooks;",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomSeal.java",
+    "old": "展示玩家没有 Curios 饰品栏",
+    "new": "展示玩家没有饰品栏"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomSeal.java",
+    "old": "        }, DevShowroomSeal::openCurios));",
+    "new": "        }, DevShowroomSeal::openTrinkets));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomSeal.java",
+    "old": "        // 创造模式开背包会换成创造栏（那里不在「物品栏」页时没有 Curios 按钮），这一张临时换成生存模式，下一张换回来",
+    "new": "        // 生存背包显示折叠分组，下一张再回到创造模式。"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/DevShowroomSeal.java",
+    "old": "    // 容器类在 Curios 的运行时包里，编译只依赖它的 api，所以按名字建 MenuProvider\n    private static void openCurios(ServerPlayer player) {\n        try {\n            Object provider = Class.forName(\"top.theillusivec4.curios.common.inventory.container.CuriosContainerProvider\")\n                    .getConstructor().newInstance();\n            NetworkHooks.openScreen(player, (MenuProvider) provider);\n        } catch (ReflectiveOperationException | ClassCastException e) {\n            EssentialCraft5.LOGGER.warn(\"[showroom] 打不开 Curios 饰品栏：{}\", e.toString());\n        }\n    }",
+    "new": "    private static void openTrinkets(ServerPlayer player) {\n        player.setGameMode(GameType.SURVIVAL);\n        Minecraft.getInstance().execute(() -> {\n            Minecraft mc = Minecraft.getInstance();\n            mc.getToasts().clear();\n            if (mc.player != null) {\n                mc.setScreen(SealClientSlots.showcase(mc.player));\n            }\n        });\n    }"
+  }
+]

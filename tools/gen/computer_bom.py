@@ -21,7 +21,7 @@ import sys
 from collections import defaultdict
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
-RECIPES = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes')
+RECIPES = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes')
 NS = 'essentialcraft5:'
 
 ARMOR = ['computer_helmet', 'computer_chestplate', 'computer_leggings', 'computer_boots']

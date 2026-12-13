@@ -8,7 +8,7 @@ import os
 
 from PIL import Image
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main', 'resources', 'assets', 'essentialcraft5',
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5',
                     'textures', 'block')
 SOURCE = os.path.join(ROOT, 'demonicpentacle.png')
 TARGET = os.path.join(ROOT, 'icons', 'demonicpentacle.png')

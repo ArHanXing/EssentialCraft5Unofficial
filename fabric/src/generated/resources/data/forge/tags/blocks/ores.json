@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ores/coal",
+    "#forge:ores/copper",
+    "#forge:ores/diamond",
+    "#forge:ores/emerald",
+    "#forge:ores/gold",
+    "#forge:ores/iron",
+    "#forge:ores/lapis",
+    "#forge:ores/redstone",
+    "#forge:ores/quartz",
+    "#forge:ores/netherite_scrap",
+    "#forge:ores/elemental",
+    "#forge:ores/fire_elemental",
+    "#forge:ores/water_elemental",
+    "#forge:ores/earth_elemental",
+    "#forge:ores/air_elemental",
+    "#forge:ores/mithriline",
+    {
+      "id": "#c:ores",
+      "required": false
+    }
+  ]
+}

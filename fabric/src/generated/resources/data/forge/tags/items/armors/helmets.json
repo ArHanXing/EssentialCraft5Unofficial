@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:leather_helmet",
+    "minecraft:turtle_helmet",
+    "minecraft:chainmail_helmet",
+    "minecraft:iron_helmet",
+    "minecraft:golden_helmet",
+    "minecraft:diamond_helmet",
+    "minecraft:netherite_helmet",
+    "essentialcraft5:mhs_helmet",
+    "essentialcraft5:wind_helmet",
+    "essentialcraft5:wind_mage_hood",
+    "essentialcraft5:void_helmet",
+    "essentialcraft5:inquisitorium_helmet",
+    "essentialcraft5:computer_helmet"
+  ]
+}

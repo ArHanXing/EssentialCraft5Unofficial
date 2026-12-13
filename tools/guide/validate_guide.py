@@ -4,7 +4,7 @@
 #   PYTHONIOENCODING=utf-8 python tools/guide/validate_guide.py mru tesla  只报这几个分类的问题（跨分类链接仍按全部文件解析）
 # 退出码：有 ERROR 为 1。规范见同目录 FORMAT.md。
 # 从 KuvaLich 的 validate_guide.py 移植，并吸收了旧 check_guide.py 的检查（进度文件、结构 id、层尺寸、仪式字段、order 撞号、中文排版）。
-# 配置键读 datagen 导出的 src/generated/resources/assets/essentialcraft5/guide/config_keys.json（改了配置项要重跑 runData）。
+# 配置键读 datagen 导出的 common/src/generated/resources/assets/essentialcraft5/guide/config_keys.json（改了配置项要重跑 :forge:runData）。
 # 本文件刻意不写反斜杠（Write / Bash 工具会吃掉一层），需要时用 chr(92) / chr(10)。
 import glob
 import io
@@ -132,10 +132,10 @@ BAUBLES = L.load_baubles()
 
 
 def load_modules():
-    """登记过的宅男套装模块：src/main/java 下 registry/EC*Modules.java 里 ArmorModules.register(ModuleType.builder(EssentialCraft5.id("…")) 的注册名"""
+    """登记过的宅男套装模块：common/src/main/java 下 registry/EC*Modules.java 里 ArmorModules.register(ModuleType.builder(EssentialCraft5.id("…")) 的注册名"""
     ids = set()
     pat = re.compile('ArmorModules[.]register[(]ModuleType[.]builder[(]EssentialCraft5[.]id[(]"([a-z0-9_/.-]+)"[)]')
-    for f in glob.glob(os.path.join(L.ROOT, 'src', 'main', 'java', '**', 'registry', 'EC*Modules.java'), recursive=True):
+    for f in glob.glob(os.path.join(L.ROOT, 'common', 'src', 'main', 'java', '**', 'registry', 'EC*Modules.java'), recursive=True):
         with io.open(f, encoding='utf-8') as fh:
             for m in pat.finditer(fh.read()):
                 ids.add(L.MODID + ':' + m.group(1))
@@ -336,7 +336,7 @@ def cfg_spec(where, key, what):
         return None
     spec = CFG_KEYS.get(key)
     if spec is None:
-        REP.e(where, '%s 里的配置键不存在（config_keys.json 里没有；刚加的配置项要先跑 runData）: %s' % (what, key))
+        REP.e(where, '%s 里的配置键不存在（config_keys.json 里没有；刚加的配置项要先跑 :forge:runData）: %s' % (what, key))
     return spec
 
 
@@ -1173,7 +1173,7 @@ def load_file(lang, cat):
 def main():
     only = set(a for a in sys.argv[1:] if not a.startswith('-'))
     if CFG_KEYS is None:
-        REP.e('config_keys', '没有 %s：先跑一次 runData（datagen 的 ConfigKeysProvider 导出配置键）' % L.CONFIG_KEYS_FILE)
+        REP.e('config_keys', '没有 %s：先跑一次 :forge:runData（datagen 的 ConfigKeysProvider 导出配置键）' % L.CONFIG_KEYS_FILE)
     cats = set()
     for lg in LANGS:
         for f in glob.glob(os.path.join(L.GUIDE, lg, '*.json')):

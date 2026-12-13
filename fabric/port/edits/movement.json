@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/corruption/CorruptionBehaviors.java",
+    "old": "import net.minecraftforge.common.ForgeMod;",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/corruption/CorruptionBehaviors.java",
+    "old": "            case 23 -> player.isEyeInFluidType(ForgeMod.WATER_TYPE.get());",
+    "new": "            case 23 -> player.isEyeInFluid(net.minecraft.tags.FluidTags.WATER);"
+  }
+]

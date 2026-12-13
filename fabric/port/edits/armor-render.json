@@ -1,0 +1,32 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/item/armor/ECArmorItem.java",
+    "old": "public class ECArmorItem extends ArmorItem {",
+    "new": "public class ECArmorItem extends ArmorItem implements IClientItemExtensions.Provider {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/MHSArmorItem.java",
+    "old": "public class MHSArmorItem extends ArmorItem implements IMRUResistanceItem,",
+    "new": "public class MHSArmorItem extends ArmorItem implements IClientItemExtensions.Provider, IMRUResistanceItem,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/PlayerCloneRenderer.java",
+    "old": "getArmorModelHook(entity, stack, slot, base)",
+    "new": "com.flameforge.essentialcraft5.shim.core.client.ArmorRendering.model(entity, stack, slot, base)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/PlayerCloneRenderer.java",
+    "old": "getArmorResource(entity, stack, slot, null),\n                            (color >> 16",
+    "new": "com.flameforge.essentialcraft5.shim.core.client.ArmorRendering.texture(entity, stack, slot, null),\n                            (color >> 16"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/PlayerCloneRenderer.java",
+    "old": "getArmorResource(entity, stack, slot, \"overlay\")",
+    "new": "com.flameforge.essentialcraft5.shim.core.client.ArmorRendering.texture(entity, stack, slot, \"overlay\")"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/render/PlayerCloneRenderer.java",
+    "old": "getArmorResource(entity, stack, slot, null), 1F",
+    "new": "com.flameforge.essentialcraft5.shim.core.client.ArmorRendering.texture(entity, stack, slot, null), 1F"
+  }
+]

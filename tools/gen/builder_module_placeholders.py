@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from builder_placeholders import recolor  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MODULE = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'item', 'module')
+MODULE = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'item', 'module')
 
 # 短名 → (色相 0~1, 饱和度倍率, 亮度倍率)
 TARGETS = {

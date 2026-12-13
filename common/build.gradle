@@ -1,0 +1,30 @@
+apply plugin: 'base'
+
+// common 里用到的加载器类型必须都在 surface.txt 里，Fabric 的转接层照这份清单提供同名类。
+// 只挂在 fabric 的编译前面，Forge 的构建不经过它。
+tasks.register('checkSurface') {
+    def src = file('src/main/java')
+    def list = file('surface.txt')
+    inputs.dir(src)
+    inputs.file(list)
+    doLast {
+        def known = list.readLines('UTF-8')*.trim().findAll { it && !it.startsWith('#') } as Set
+        def pattern = ~/\b(?:net\.minecraftforge|top\.theillusivec4\.curios)\.[a-z_][\w.]*?\.[A-Z]\w*/
+        def extra = new TreeMap<String, Set<String>>()
+        src.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+            if (!f.name.endsWith('.java')) {
+                return
+            }
+            def rel = src.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            (f.getText('UTF-8') =~ pattern).each { String name ->
+                if (!known.contains(name)) {
+                    extra.computeIfAbsent(name) { new TreeSet<String>() } << rel
+                }
+            }
+        }
+        if (extra) {
+            def lines = extra.collect { k, v -> "  ${k}（${v.size()} 个文件，如 ${v.first()}）" }
+            throw new GradleException("common 用到了 surface.txt 里没有的加载器类型，先在 fabric 的转接层补上同名类，再加进 common/surface.txt：\n${lines.join('\n')}")
+        }
+    }
+}

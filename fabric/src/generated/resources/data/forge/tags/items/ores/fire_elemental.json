@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "essentialcraft5:fire_infused_ore",
+    "essentialcraft5:nether_fire_infused_ore",
+    "essentialcraft5:end_fire_infused_ore"
+  ]
+}

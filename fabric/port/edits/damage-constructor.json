@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/util/ECProtection.java",
+    "old": "new DamageSource(damage.typeHolder()",
+    "new": "com.flameforge.essentialcraft5.mixin.registry.DamageSourceAccess.ec5$create(damage.typeHolder()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECDamageTypes.java",
+    "old": "new DamageSource(holder(shooter.level(), MOB_BOLT)",
+    "new": "com.flameforge.essentialcraft5.mixin.registry.DamageSourceAccess.ec5$create(holder(shooter.level(), MOB_BOLT)"
+  }
+]

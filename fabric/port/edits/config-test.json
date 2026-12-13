@@ -1,0 +1,7 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/InquisitoriumTests.java",
+    "old": "                ForgeConfigSpec.Range<?> range = ((ForgeConfigSpec.ValueSpec) raw).getRange();\n                helper.assertTrue(range != null && range.getMax() instanceof Number max && max.doubleValue() <= cap,\n                        path + \" 的上限应不超过原版生命属性的上限 \" + cap + \"，实际 \" + (range == null ? null : range.getMax()));",
+    "new": "                ForgeConfigSpec.ValueSpec spec = (ForgeConfigSpec.ValueSpec) raw;\n                helper.assertTrue(spec.test(cap) && !spec.test(Math.nextUp(cap)),\n                        path + \" 应接受原版生命上限 \" + cap + \" 且拒绝更高值\");"
+  }
+]

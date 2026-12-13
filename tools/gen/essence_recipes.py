@@ -4,7 +4,7 @@
 
     python tools/gen/essence_recipes.py
 
-输出到 src/main/resources/data/essentialcraft5/recipes/essence/*.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipes/essence/*.json，脚本和结果都提交，改表后重跑。
 先删掉目录里旧的 *.json 再写，表里删掉的配方不会留下旧文件。
 
 来源（逐条对过原作 assets/essentialcraft/recipes/ 下同名 JSON）：
@@ -21,7 +21,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'essence')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'essence')
 
 MOD = 'essentialcraft5:'
 ELEMENTS = ['fire', 'water', 'earth', 'air']

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:leather_boots",
+    "minecraft:chainmail_boots",
+    "minecraft:iron_boots",
+    "minecraft:golden_boots",
+    "minecraft:diamond_boots",
+    "minecraft:netherite_boots",
+    "essentialcraft5:mhs_boots",
+    "essentialcraft5:wind_boots",
+    "essentialcraft5:wind_mage_boots",
+    "essentialcraft5:void_boots",
+    "essentialcraft5:inquisitorium_boots",
+    "essentialcraft5:computer_boots"
+  ]
+}

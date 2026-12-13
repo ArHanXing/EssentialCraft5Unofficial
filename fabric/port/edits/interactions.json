@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/block/ElementalCrystalBlock.java",
+    "old": "public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player)",
+    "new": "public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/block/DreadCactusBlock.java",
+    "old": "super(properties);",
+    "new": "super(properties); net.minecraftforge.common.extensions.IForgeBlock.registerPathTypes(this);"
+  }
+]

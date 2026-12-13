@@ -1,0 +1,42 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MRUBlockEntity.java",
+    "old": "package com.flameforge.essentialcraft5.blockentity;",
+    "new": "package com.flameforge.essentialcraft5.blockentity;\n\nimport com.flameforge.essentialcraft5.shim.core.transfer.TransferScope;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalDisplayBlockEntity.java",
+    "old": "package com.flameforge.essentialcraft5.blockentity;",
+    "new": "package com.flameforge.essentialcraft5.blockentity;\n\nimport com.flameforge.essentialcraft5.shim.core.transfer.TransferScope;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MRUConverterBlockEntity.java",
+    "old": "package com.flameforge.essentialcraft5.blockentity;",
+    "new": "package com.flameforge.essentialcraft5.blockentity;\n\nimport com.flameforge.essentialcraft5.shim.core.transfer.TransferScope;"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MRUBlockEntity.java",
+    "old": "onAutomationInserted(slot, offered - rest.getCount());",
+    "new": "TransferScope.afterInsert(MRUBlockEntity.this, slot, offered - rest.getCount(), count -> onAutomationInserted(slot, count));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalDisplayBlockEntity.java",
+    "old": "displayed = stack.copyWithCount(1);\n                changed(false);",
+    "new": "ItemStack previous = displayed;\n                displayed = stack.copyWithCount(1);\n                TransferScope.record(() -> displayed = previous, () -> changed(false));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalDisplayBlockEntity.java",
+    "old": "displayed = count >= displayed.getCount() ? ItemStack.EMPTY : displayed.copyWithCount(displayed.getCount() - count);\n                changed(false);",
+    "new": "ItemStack previous = displayed;\n                displayed = count >= displayed.getCount() ? ItemStack.EMPTY : displayed.copyWithCount(displayed.getCount() - count);\n                TransferScope.record(() -> displayed = previous, () -> changed(false));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MRUConverterBlockEntity.java",
+    "old": "totalOutput += give;\n                server.blockEntityChanged(worldPosition);",
+    "new": "totalOutput += give;\n                TransferScope.record(() -> {\n                    buffer += give;\n                    quotaUsed -= give;\n                    extractedPending -= give;\n                    totalOutput -= give;\n                }, () -> server.blockEntityChanged(worldPosition));"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/screen/element/FluidTankElement.java",
+    "old": "fluid.getFluidType().getDescription()",
+    "new": "new com.flameforge.essentialcraft5.shim.fluids.FluidType(fluid).getDescription()"
+  }
+]

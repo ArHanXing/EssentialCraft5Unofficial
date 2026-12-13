@@ -1,4 +1,4 @@
-"""界面版式检查：读 runClient -PecShowroom -PecGuiAudit 录下的 run/guiaudit/<语言>/*.json，查文字和元素的摆放问题。
+"""界面版式检查：读 :forge:runClient -PecShowroom -PecGuiAudit 录下的 run/guiaudit/<语言>/*.json，查文字和元素的摆放问题。
 
 用法：python tools/guiaudit/analyze.py [run/guiaudit] [--lang zh_cn] [--all]
     默认只列有问题的截图；--all 连没问题的也列出来（看覆盖了哪些界面）。
@@ -239,8 +239,8 @@ def analyze(doc):
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEXTURE_ROOTS = {
-    'essentialcraft5': [os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'assets', 'essentialcraft5'),
-                        os.path.join(HERE, '..', '..', 'src', 'generated', 'resources', 'assets', 'essentialcraft5')],
+    'essentialcraft5': [os.path.join(HERE, '..', '..', 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5'),
+                        os.path.join(HERE, '..', '..', 'common', 'src', 'generated', 'resources', 'assets', 'essentialcraft5')],
     # 原版贴图：从 client-extra.jar 解出 assets/minecraft/textures/gui，路径用环境变量 EC5_VANILLA_ASSETS 指过去
     'minecraft': [os.environ.get('EC5_VANILLA_ASSETS', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'build', 'vanilla', 'assets', 'minecraft'))],
 }

@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/loot/DungeonLootInjection.java",
+    "old": "inject == null || event.getTable().getPool(POOL_NAME) != null",
+    "new": "inject == null"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/loot/DungeonLootInjection.java",
+    "old": "event.getTable().addPool(LootPool.lootPool()\n                .name(POOL_NAME)",
+    "new": "event.addPool(POOL_NAME, LootPool.lootPool()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/RegistryFrameworkTests.java",
+    "old": "dungeon.getPool(DungeonLootInjection.POOL_NAME) != null",
+    "new": "com.flameforge.essentialcraft5.shim.event.LootTableLoadEvent.hasPool(dungeon, DungeonLootInjection.POOL_NAME)"
+  }
+]

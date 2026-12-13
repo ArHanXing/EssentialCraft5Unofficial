@@ -1,0 +1,3 @@
+com/flameforge/essentialcraft5/dev/HybridBuilderSelfTest.java
+com/flameforge/essentialcraft5/dev/HybridSelfTest.java
+com/flameforge/essentialcraft5/compat/botania/BotaniaManaBridge.java

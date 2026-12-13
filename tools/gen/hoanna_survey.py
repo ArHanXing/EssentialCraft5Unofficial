@@ -151,7 +151,7 @@ def generate(locate_rounds, find_biome=None):
         env = dict(os.environ)
         env.setdefault('JAVA_TOOL_OPTIONS', '-Djdk.net.unixdomain.tmpdir=' + os.path.join(ROOT, '.gradle', 'uds-tmp').replace(os.sep, '/'))
         log = open(LOG, 'w', encoding='utf-8', errors='replace')
-        process = subprocess.Popen(['cmd', '/c', os.path.join(ROOT, 'gradlew.bat'), 'runServer', '--console=plain'], cwd=ROOT, env=env,
+        process = subprocess.Popen(['cmd', '/c', os.path.join(ROOT, 'gradlew.bat'), ':forge:runServer', '--console=plain'], cwd=ROOT, env=env,
                                    stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
         print(f'runServer PID {process.pid}，日志 {LOG}，存档 run/{WORLD_NAME}', flush=True)
         rcon = None

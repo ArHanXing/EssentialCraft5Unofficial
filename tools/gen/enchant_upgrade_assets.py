@@ -1,10 +1,10 @@
 """附魔增幅台 / 升华台的贴图和方块模型（自绘，纯 Python + PIL）。
 
 输出：
-  src/main/resources/assets/essentialcraft5/textures/block/enchant_amplifier.png   64×64
-  src/main/resources/assets/essentialcraft5/textures/block/enchant_ascender.png    64×64
-  src/main/resources/assets/essentialcraft5/models/block/enchant_amplifier.json
-  src/main/resources/assets/essentialcraft5/models/block/enchant_ascender.json
+  common/src/main/resources/assets/essentialcraft5/textures/block/enchant_amplifier.png   64×64
+  common/src/main/resources/assets/essentialcraft5/textures/block/enchant_ascender.png    64×64
+  common/src/main/resources/assets/essentialcraft5/models/block/enchant_amplifier.json
+  common/src/main/resources/assets/essentialcraft5/models/block/enchant_ascender.json
 
 贴图是 4×4 个 16×16 的小格（图集），模型的 UV 按小格取。改配色、图案改这里再重跑；预览：python enchant_upgrade_assets.py --preview <目录>。
 增幅台：紫底青纹的讲台，四角青晶；升华台：黑曜石色的高台，红纹，四角红晶。
@@ -16,7 +16,7 @@ import sys
 
 from PIL import Image
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'main', 'resources', 'assets', 'essentialcraft5'))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5'))
 
 TILE = 16
 ATLAS = 4  # 4×4 个小格

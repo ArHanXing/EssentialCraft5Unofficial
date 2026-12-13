@@ -1,0 +1,102 @@
+{
+  "zh_cn/baubles.json": {
+    "entries/0/blocks/8/items/0": "按{keybind:key.inventory}打开背包，将鼠标移到装备槽上即可展开对应的饰品栏。"
+  },
+  "zh_cn/converter.json": {
+    "entries/1/blocks/0/text": "能量（FE）可在支持通用能量接口的机器、电池和电缆间传输。转换器输出的能量可直接供这些设备使用。"
+  },
+  "zh_cn/from_ec4.json": {
+    "entries/0/blocks/3/items/5": "<em>饰品戴在 Trinkets 的饰品栏里</em>，同一种只能戴一件，第二件戴不上，见[[from_ec4/how]]。",
+    "entries/1/blocks/2/rows/10/2": "戴进 Trinkets 饰品栏，同一种只能戴一件，见[[from_ec4/how]]",
+    "entries/6/summary": "Trinkets、标签、手册与按键",
+    "entries/6/blocks/1/text": "饰品栏：Baubles 换成了 Trinkets",
+    "entries/6/blocks/2/text": "原作的 Baubles 饰品栏已改用 Trinkets。按{keybind:key.inventory}打开背包，将鼠标移到装备槽上即可查看饰品栏。",
+    "entries/6/blocks/16/rows/0/2": "{keybind:key.inventory}",
+    "entries/6/blocks/17/text": "原作需要 DummyCore 和 Baubles。Fabric 版需要 Fabric API 和 Trinkets。"
+  },
+  "zh_cn/start.json": {
+    "entries/3/blocks/0/rows/31/if": "mod:trinkets"
+  },
+  "zh_cn/storage.json": {
+    "entries/1/blocks/6/if": "mod:trinkets",
+    "entries/1/blocks/7/if": "!mod:trinkets"
+  },
+  "zh_tw/baubles.json": {
+    "entries/0/blocks/8/items/0": "按下{keybind:key.inventory}開啟背包，將滑鼠移至裝備欄位即可展開對應的飾品欄。"
+  },
+  "zh_tw/converter.json": {
+    "entries/1/blocks/0/text": "能量（FE）可在支援通用能量介面的機器、電池與電纜之間傳輸。轉換器輸出的能量可直接供這些設備使用。"
+  },
+  "zh_tw/from_ec4.json": {
+    "entries/0/blocks/3/items/5": "<em>飾品戴在 Trinkets 的飾品欄裡</em>，同一種只能戴一件，第二件戴不上，見[[from_ec4/how]]。",
+    "entries/1/blocks/2/rows/10/2": "戴進 Trinkets 飾品欄，同一種只能戴一件，見[[from_ec4/how]]",
+    "entries/6/summary": "Trinkets、標籤、手冊與按鍵",
+    "entries/6/blocks/1/text": "飾品欄：Baubles 換成了 Trinkets",
+    "entries/6/blocks/2/text": "原作的 Baubles 飾品欄已改用 Trinkets。按下{keybind:key.inventory}開啟背包，將滑鼠移至裝備欄位即可查看飾品欄。",
+    "entries/6/blocks/16/rows/0/2": "{keybind:key.inventory}",
+    "entries/6/blocks/17/text": "原作需要 DummyCore 和 Baubles。Fabric 版需要 Fabric API 和 Trinkets。"
+  },
+  "zh_tw/start.json": {
+    "entries/3/blocks/0/rows/31/if": "mod:trinkets"
+  },
+  "zh_tw/storage.json": {
+    "entries/1/blocks/6/if": "mod:trinkets",
+    "entries/1/blocks/7/if": "!mod:trinkets"
+  },
+  "zh_hk/baubles.json": {
+    "entries/0/blocks/8/items/0": "按{keybind:key.inventory}打開背包，將滑鼠移到裝備欄位即可展開對應的飾品欄。"
+  },
+  "zh_hk/converter.json": {
+    "entries/1/blocks/0/text": "能量（FE）可在支援通用能量介面的機器、電池和電纜之間傳輸。轉換器輸出的能量可直接供這些設備使用。"
+  },
+  "zh_hk/from_ec4.json": {
+    "entries/0/blocks/3/items/5": "<em>飾品戴在 Trinkets 的飾品欄裏</em>，同一種只能戴一件，第二件戴不上，見[[from_ec4/how]]。",
+    "entries/1/blocks/2/rows/10/2": "戴進 Trinkets 飾品欄，同一種只能戴一件，見[[from_ec4/how]]",
+    "entries/6/summary": "Trinkets、標籤、手冊與按鍵",
+    "entries/6/blocks/1/text": "飾品欄：Baubles 換成了 Trinkets",
+    "entries/6/blocks/2/text": "原作的 Baubles 飾品欄已改用 Trinkets。按{keybind:key.inventory}打開背包，將滑鼠移到裝備欄位即可查看飾品欄。",
+    "entries/6/blocks/16/rows/0/2": "{keybind:key.inventory}",
+    "entries/6/blocks/17/text": "原作需要 DummyCore 和 Baubles。Fabric 版需要 Fabric API 和 Trinkets。"
+  },
+  "zh_hk/start.json": {
+    "entries/3/blocks/0/rows/31/if": "mod:trinkets"
+  },
+  "zh_hk/storage.json": {
+    "entries/1/blocks/6/if": "mod:trinkets",
+    "entries/1/blocks/7/if": "!mod:trinkets"
+  },
+  "en_us/baubles.json": {
+    "entries/0/blocks/8/items/0": "Press {keybind:key.inventory} to open the inventory. Hover over an equipment slot to see its accessory slots."
+  },
+  "en_us/computer.json": {
+    "entries/6/blocks/0/text": "<em>Goal</em> (optional): make a {item:essentialcraft5:computer_board}. Worn in the belt slot of your accessory bar, it lets you fly like in creative mode. It is the board drawn beside the four pieces of armor. The accessory bar is the set of accessory slots on your inventory screen, added by the Trinkets mod. The board needs neither the suit nor MRU.",
+    "entries/7/blocks/3/text": "While the field runs, every player it covers within {cfg:general.computer_seal.radius} blocks loses the effect of everything in their accessory bar, as if nothing were worn. Lasting effects stop, added stats go away, and nothing else can find those items. The items stay where they are, and nothing drops or gets pushed out. The accessory bar here means the accessory slots on the inventory screen, added by the Trinkets mod.",
+    "entries/7/blocks/19/items/1": "Death drops, saving and moving curios around the inventory all work as usual. They just do nothing while worn. You can still put new ones on, and they're sealed the moment you do. Trinkets that allow only one of a kind still allow only one while sealed.",
+    "entries/7/blocks/19/items/4": "Accessories that add accessory slots, such as belts, gloves and capes, are not sealed. They keep working and the slots they grant stay, but other curios placed in those slots are still sealed."
+  },
+  "en_us/converter.json": {
+    "entries/1/blocks/0/text": "The converter supplies energy (FE) to machines, batteries and cables that support the shared energy API."
+  },
+  "en_us/from_ec4.json": {
+    "entries/0/blocks/3/items/5": "<em>Baubles go in the Trinkets slots</em>, and you can wear only one of each kind, so a second copy won't go in ([[from_ec4/how]]).",
+    "entries/1/blocks/2/rows/10/2": "Worn in Trinkets slots, one of each kind at most, see [[from_ec4/how]]",
+    "entries/2/blocks/2/rows/11/cells/1": "Wearing the full Computer Guy's Suit, switch it on in the terminal ({keybind:key.essentialcraft5.computer_terminal}). Players within {cfg:general.computer_seal.radius} blocks who fought you in the last {cfg:general.computer_seal.combat_window_ticks|sec} lose the effects of everything in their Trinkets slots. One real hit between you counts as fighting, whoever struck first. Players standing where you can't change blocks, such as someone else's claim, are left alone, and it does nothing in some worlds",
+    "entries/2/blocks/2/rows/12/cells/1": "Wearing the full Computer Guy's Suit, switch it on in the terminal ({keybind:key.essentialcraft5.computer_terminal}). Other players within {cfg:general.computer_seal.radius} blocks lose the effects of everything in their Trinkets slots. Teammates, players who may not hurt you and players standing where you can't change blocks, such as someone else's claim, are left alone, and it does nothing in some worlds",
+    "entries/6/summary": "Trinkets, tags, the guide and keys",
+    "entries/6/blocks/1/text": "Bauble slots: from Baubles to Trinkets",
+    "entries/6/blocks/2/text": "Trinkets provides the accessory slots that Baubles supplied in the original. Press {keybind:key.inventory} and hover over an equipment slot to see them.",
+    "entries/6/blocks/16/rows/0/2": "{keybind:key.inventory}",
+    "entries/6/blocks/17/text": "The original required DummyCore and Baubles. The Fabric edition requires Fabric API and Trinkets."
+  },
+  "en_us/start.json": {
+    "entries/3/blocks/0/rows/31/if": "mod:trinkets",
+    "entries/3/blocks/0/rows/31/cells/1": "The ring, necklace and belt slots on your inventory screen (added by the Trinkets mod); soul storage and special baubles can be worn there",
+    "entries/5/blocks/6/text": "Trinkets",
+    "entries/5/blocks/7/items/0": "<em>Accessories suddenly stop working and the slots show a sealed icon</em>. Someone nearby is wearing the whole Computer Guy's Suit with the Curio Seal Field on; get more than {cfg:general.computer_seal.radius|add:2} blocks away and they work again ([[computer/seal_field]])."
+  },
+  "en_us/storage.json": {
+    "entries/1/blocks/6/text": "Keep it in your inventory, your offhand or a ring slot of your accessory bar. The accessory bar comes from the Trinkets mod and sits on your inventory screen. MRU is taken from the accessory slots first, then your inventory, then your offhand, and only when all the soul storage on you adds up to enough. Creative mode takes nothing.",
+    "entries/1/blocks/6/if": "mod:trinkets",
+    "entries/1/blocks/7/if": "!mod:trinkets"
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/entity/boss/BossHealthGuard.java",
+    "old": "    private static final EntityDataAccessor<Float> HEALTH = ObfuscationReflectionHelper.getPrivateValue(LivingEntity.class, null, \"f_20961_\");",
+    "new": "    private static final EntityDataAccessor<Float> HEALTH = ObfuscationReflectionHelper.getPrivateValue(LivingEntity.class, null, \"DATA_HEALTH_ID\");"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/BossHealthGuardTests.java",
+    "old": "    private static final EntityDataAccessor<Float> HEALTH = ObfuscationReflectionHelper.getPrivateValue(LivingEntity.class, null, \"f_20961_\");",
+    "new": "    private static final EntityDataAccessor<Float> HEALTH = ObfuscationReflectionHelper.getPrivateValue(LivingEntity.class, null, \"DATA_HEALTH_ID\");"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/CombatModuleTests.java",
+    "old": "    private static final String ENDERMAN_RANDOM_TELEPORT = \"m_32529_\";",
+    "new": "    private static final String ENDERMAN_RANDOM_TELEPORT = \"teleport\";"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/EffectsFrameworkTests.java",
+    "old": "    private static final String ENDERMAN_RANDOM_TELEPORT = \"m_32529_\";",
+    "new": "    private static final String ENDERMAN_RANDOM_TELEPORT = \"teleport\";"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/GearGrowthTests.java",
+    "old": "            ObfuscationReflectionHelper.setPrivateValue(LivingEntity.class, player, 100, \"f_20922_\");",
+    "new": "            ObfuscationReflectionHelper.setPrivateValue(LivingEntity.class, player, 100, \"attackStrengthTicker\");"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/VerdictBladeTests.java",
+    "old": "        ObfuscationReflectionHelper.setPrivateValue(LivingEntity.class, player, ticks, \"f_20922_\");",
+    "new": "        ObfuscationReflectionHelper.setPrivateValue(LivingEntity.class, player, ticks, \"attackStrengthTicker\");"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/InquisitoriumArmorEvents.java",
+    "old": "                durationField = ObfuscationReflectionHelper.findField(MobEffectInstance.class, \"f_19503_\");",
+    "new": "                durationField = ObfuscationReflectionHelper.findField(MobEffectInstance.class, \"duration\");"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/InquisitoriumArmorEvents.java",
+    "old": "                LOGGER.error(\"[EC5] 审判庭律令找不到 MobEffectInstance.duration（f_19503_），缩短有害效果失效\", e);",
+    "new": "                LOGGER.error(\"[EC5] 审判庭律令找不到 MobEffectInstance.duration（duration），缩短有害效果失效\", e);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/StaffOfLifeItem.java",
+    "old": "            return ObfuscationReflectionHelper.findMethod(ZombieVillager.class, \"m_34383_\", UUID.class, int.class);",
+    "new": "            return ObfuscationReflectionHelper.findMethod(ZombieVillager.class, \"startConverting\", UUID.class, int.class);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/StaffOfLifeItem.java",
+    "old": "            EssentialCraft5.LOGGER.warn(\"生命法杖：找不到 ZombieVillager#startConverting（m_34383_），治愈改为写 NBT\", e);",
+    "new": "            EssentialCraft5.LOGGER.warn(\"生命法杖：找不到 ZombieVillager#startConverting（startConverting），治愈改为写 NBT\", e);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/bauble/BaubleEffects.java",
+    "old": "                durationField = ObfuscationReflectionHelper.findField(MobEffectInstance.class, \"f_19503_\");",
+    "new": "                durationField = ObfuscationReflectionHelper.findField(MobEffectInstance.class, \"duration\");"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/bauble/BaubleEffects.java",
+    "old": "                LOGGER.error(\"[EC5] 医师腰带找不到 MobEffectInstance.duration（f_19503_），缩短负面效果失效\", e);",
+    "new": "                LOGGER.error(\"[EC5] 医师腰带找不到 MobEffectInstance.duration（duration），缩短负面效果失效\", e);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/item/module/combat/AccumulatorEvents.java",
+    "old": "    public static final String LAST_HURT_SRG = \"f_20898_\";",
+    "new": "    public static final String LAST_HURT_SRG = \"lastHurt\";"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/util/DeathLootEvents.java",
+    "old": "            return ObfuscationReflectionHelper.findMethod(Mob.class, \"m_21519_\", EquipmentSlot.class);",
+    "new": "            return ObfuscationReflectionHelper.findMethod(Mob.class, \"getEquipmentDropChance\", EquipmentSlot.class);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/util/DeathLootEvents.java",
+    "old": "            EssentialCraft5.LOGGER.error(\"读不到生物装备掉落率（Mob.getEquipmentDropChance / m_21519_），「击杀不掉落」改为保留所有装备\", e);",
+    "new": "            EssentialCraft5.LOGGER.error(\"读不到生物装备掉落率（Mob.getEquipmentDropChance / getEquipmentDropChance），「击杀不掉落」改为保留所有装备\", e);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/util/ECHurtWindow.java",
+    "old": "    public static final String LAST_HURT_SRG = \"f_20898_\";",
+    "new": "    public static final String LAST_HURT_SRG = \"lastHurt\";"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/util/ECItemEntities.java",
+    "old": "    private static final Field THROWER = field(\"f_31988_\", UUID.class);",
+    "new": "    private static final Field THROWER = field(\"thrower\", UUID.class);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/util/ECItemEntities.java",
+    "old": "    private static final Field TARGET = field(\"f_265881_\", UUID.class);",
+    "new": "    private static final Field TARGET = field(\"target\", UUID.class);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/util/ECItemEntities.java",
+    "old": "    private static final Field PICKUP_DELAY = field(\"f_31986_\", int.class);",
+    "new": "    private static final Field PICKUP_DELAY = field(\"pickupDelay\", int.class);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/worldgen/hoanna/placement/SpreadExcludingPlacement.java",
+    "old": "    private static final Field BIOME_SOURCE = ObfuscationReflectionHelper.findField(ChunkGeneratorStructureState.class, \"f_254681_\");",
+    "new": "    private static final Field BIOME_SOURCE = ObfuscationReflectionHelper.findField(ChunkGeneratorStructureState.class, \"biomeSource\");"
+  }
+]

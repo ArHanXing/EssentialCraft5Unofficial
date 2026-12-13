@@ -4,7 +4,7 @@
 
     python tools/gen/mithriline_furnace_recipes.py
 
-输出到 src/main/resources/data/essentialcraft5/recipes/mithriline/furnace/<原料>_to_<产物>.json，脚本和结果都提交，改表后重跑。
+输出到 common/src/main/resources/data/essentialcraft5/recipes/mithriline/furnace/<原料>_to_<产物>.json，脚本和结果都提交，改表后重跑。
 先删掉目录里旧的 *.json 再写，表里删掉的条目不会留下旧文件。
 
 来源：原作 common/registry/RecipesCore.registerMithrilineFurnace（L101-202，102 条），数值照抄：
@@ -26,7 +26,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'mithriline', 'furnace')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'recipes', 'mithriline', 'furnace')
 
 EC = 'essentialcraft5:'
 MC = 'minecraft:'

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.flameforge.essentialcraft5.mixin.gametest",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "GameTestServerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

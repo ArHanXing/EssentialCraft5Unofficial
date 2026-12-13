@@ -1,0 +1,7 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/registry/ECHologram.java",
+    "old": "new RecordItem(DISC_COMPARATOR, RECORD,",
+    "new": "new RecordItem(DISC_COMPARATOR, RECORD.get(),"
+  }
+]

@@ -6,7 +6,7 @@
     python tools/gen/void_veins.py check    # 只打印色差表
     python tools/gen/void_veins.py seed     # 打印起稿用的自动遮罩（见下）
 
-输出 src/main/resources/assets/essentialcraft5/textures/block/{voidstone_veins,voidglass_veins}.png，脚本和结果都提交，改纹路改下面的 VEINS 再重跑。
+输出 common/src/main/resources/assets/essentialcraft5/textures/block/{voidstone_veins,voidglass_veins}.png，脚本和结果都提交，改纹路改下面的 VEINS 再重跑。
 
 为什么要纹路：原作整张贴图乘染料色，而 voidstone.png 平均亮度只有 24 / 255（voidglass 32），乘色后 16 色的 L* 只有 0.7~7.6，
 120 对颜色里有 18 对肉眼分不出（原作也是这样）。现在模型分两层（models/block/dyeable_veined*.json，datagen 见 ECMaterials.veinedDyeableModel）：
@@ -34,7 +34,7 @@ from texlib import delta_e76, delta_e2000, linear_to_lab, read_png_file, srgb_to
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-TEXTURES = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'block')
+TEXTURES = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'block')
 
 # 纹路（16 × 16，第 0 行 / 列与第 15 行 / 列是底图的紫色边框，只在四个出口处压过去）
 #   #  主脉 255     o  支流 215     +  细枝 170     -  细枝末梢 120     h  主脉两侧的暗光     .  透明

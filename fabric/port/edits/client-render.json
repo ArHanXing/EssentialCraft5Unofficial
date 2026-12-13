@@ -1,0 +1,82 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideScale.java",
+    "old": "import net.minecraft.client.gui.Gui;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideScale.java",
+    "old": "import net.minecraftforge.fml.util.ObfuscationReflectionHelper;\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideScale.java",
+    "old": "import javax.annotation.Nullable;\nimport java.lang.reflect.Field;\n\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideScale.java",
+    "old": "    // Gui.screenWidth / screenHeight 是 protected，用 SRG 名 f_92977_ / f_92978_，开发环境由 ObfuscationReflectionHelper 换成官方名\n    @Nullable\n    private static Field screenWidthField;\n    @Nullable\n    private static Field screenHeightField;\n    private static boolean fieldsLooked;\n\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideScale.java",
+    "old": "    // ForgeGui 在发 Pre 之前就记下了屏幕宽高，各浮层按它摆位置\n    private static void syncGuiSize(Minecraft mc, Window w) {\n        if (!fieldsLooked) {\n            fieldsLooked = true;\n            try {\n                // f_92977_ = Gui.screenWidth、f_92978_ = Gui.screenHeight（Gradle 缓存 mcp_mappings.tsrg：eow S / T）\n                screenWidthField = ObfuscationReflectionHelper.findField(Gui.class, \"f_92977_\");\n                screenHeightField = ObfuscationReflectionHelper.findField(Gui.class, \"f_92978_\");\n            } catch (RuntimeException e) {\n                GuideLog.warnOnce(\"scale:gui_fields\", \"找不到 Gui 的屏幕宽高字段，开着手册时快捷栏可能偏位：\" + e);\n                screenWidthField = null;\n                screenHeightField = null;\n            }\n        }\n        if (screenWidthField == null || screenHeightField == null) {\n            return;\n        }\n        try {\n            screenWidthField.setInt(mc.gui, w.getGuiScaledWidth());\n            screenHeightField.setInt(mc.gui, w.getGuiScaledHeight());\n        } catch (IllegalAccessException | RuntimeException e) {\n            GuideLog.warnOnce(\"scale:gui_fields_set\", \"改不了 Gui 的屏幕宽高字段，开着手册时快捷栏可能偏位：\" + e);\n            screenWidthField = null;\n            screenHeightField = null;\n        }\n    }\n\n",
+    "new": ""
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideScale.java",
+    "old": "syncGuiSize(mc, w);",
+    "new": "ForgeHooksClient.syncGuiSize(mc.gui, w);"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/AfflictionHud.java",
+    "old": "&& mouseX >= screen.getGuiLeft() && mouseX < screen.getGuiLeft() + screen.getXSize()\n                && mouseY >= screen.getGuiTop() && mouseY < screen.getGuiTop() + screen.getYSize()",
+    "new": "&& com.flameforge.essentialcraft5.shim.client.ForgeHooksClient.contains(screen, mouseX, mouseY)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/ArmorChargeHud.java",
+    "old": "&& mouseX >= screen.getGuiLeft() && mouseX < screen.getGuiLeft() + screen.getXSize()\n                && mouseY >= screen.getGuiTop() && mouseY < screen.getGuiTop() + screen.getYSize()",
+    "new": "&& com.flameforge.essentialcraft5.shim.client.ForgeHooksClient.contains(screen, mouseX, mouseY)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/guide/GuideEvents.java",
+    "old": "screen.getSlotUnderMouse()",
+    "new": "com.flameforge.essentialcraft5.shim.client.ForgeHooksClient.container(screen).ec5$hoveredSlot()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "screen.getGuiLeft()",
+    "new": "com.flameforge.essentialcraft5.shim.client.ForgeHooksClient.container(screen).ec5$left()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/CurioSealClient.java",
+    "old": "screen.getGuiTop()",
+    "new": "com.flameforge.essentialcraft5.shim.client.ForgeHooksClient.container(screen).ec5$top()"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "            panel.addProperty(\"x\", container.getGuiLeft());\n            panel.addProperty(\"y\", container.getGuiTop());\n            panel.addProperty(\"w\", container.getXSize());\n            panel.addProperty(\"h\", container.getYSize());\n",
+    "new": "            var bounds = com.flameforge.essentialcraft5.shim.client.ForgeHooksClient.container(container);\n            panel.addProperty(\"x\", bounds.ec5$left());\n            panel.addProperty(\"y\", bounds.ec5$top());\n            panel.addProperty(\"w\", bounds.ec5$width());\n            panel.addProperty(\"h\", bounds.ec5$height());\n"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "container.getGuiLeft() + slot",
+    "new": "bounds.ec5$left() + slot"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "container.getGuiTop() + slot",
+    "new": "bounds.ec5$top() + slot"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "public int drawString(Font font, String text, float x, float y, int color, boolean shadow)",
+    "new": "public int drawString(Font font, String text, int x, int y, int color, boolean shadow)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
+    "old": "public int drawString(Font font, FormattedCharSequence text, float x, float y, int color, boolean shadow)",
+    "new": "public int drawString(Font font, FormattedCharSequence text, int x, int y, int color, boolean shadow)"
+  }
+]

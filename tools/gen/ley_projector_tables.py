@@ -4,7 +4,7 @@
 
     python tools/gen/ley_projector_tables.py
 
-输出到 src/main/resources/data/essentialcraft5/loot_tables/ley_projector/{ores,rock}/<维度 ns>/<维度 path>.json，
+输出到 common/src/main/resources/data/essentialcraft5/loot_tables/ley_projector/{ores,rock}/<维度 ns>/<维度 path>.json，
 脚本和结果都提交，**改数值只改下面的 TABLES / ROCK，再重跑**。先删掉 ley_projector/ 下旧的 *.json 再写，表里删掉的维度不会留下旧文件。
 
 表的格式（batch5.md §3.4、policy §4.8）：
@@ -43,7 +43,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'data', 'essentialcraft5', 'loot_tables', 'ley_projector')
+OUT = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'data', 'essentialcraft5', 'loot_tables', 'ley_projector')
 
 TOTAL = 100000
 

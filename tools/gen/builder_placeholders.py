@@ -13,7 +13,7 @@ import sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-SPELLS = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'item', 'spells')
+SPELLS = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures', 'item', 'spells')
 
 # 名字 → (色相 0~1, 饱和度倍率, 亮度倍率)
 TARGETS = {

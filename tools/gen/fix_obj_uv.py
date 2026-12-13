@@ -73,7 +73,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(os.path.dirname(HERE))
 SOURCE_REPO = os.path.join(os.path.dirname(PROJECT), 'EssentialCraft4Unofficial')
 SRC_MODELS = 'src/main/resources/assets/essentialcraft/models/block/'
-ASSETS = os.path.join(PROJECT, 'src', 'main', 'resources', 'assets', 'essentialcraft5')
+ASSETS = os.path.join(PROJECT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5')
 MODEL_DIR = os.path.join(ASSETS, 'models', 'block')
 TEXTURE_DIR = os.path.join(ASSETS, 'textures')
 

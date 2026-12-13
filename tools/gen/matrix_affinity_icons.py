@@ -11,7 +11,7 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TEXTURES = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures')
+TEXTURES = os.path.join(ROOT, 'common', 'src', 'main', 'resources', 'assets', 'essentialcraft5', 'textures')
 AFFINITIES = ('chaos', 'frozen', 'magic', 'shade')
 CROP = (3, 3, 13, 13)
 SIZE = 16

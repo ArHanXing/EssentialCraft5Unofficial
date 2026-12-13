@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/DiggerTests.java",
+    "old": "Enchantments.UNBREAKING.canApplyAtEnchantingTable(tool)",
+    "new": "tool.canApplyAtEnchantingTable(Enchantments.UNBREAKING)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/DiggerTests.java",
+    "old": "Enchantments.BLOCK_EFFICIENCY.canApplyAtEnchantingTable(tool)",
+    "new": "tool.canApplyAtEnchantingTable(Enchantments.BLOCK_EFFICIENCY)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/EssentialToolTests.java",
+    "old": "Enchantments.BLOCK_EFFICIENCY.canApplyAtEnchantingTable(tool)",
+    "new": "tool.canApplyAtEnchantingTable(Enchantments.BLOCK_EFFICIENCY)"
+  }
+]

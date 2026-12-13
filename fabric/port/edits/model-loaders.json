@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/model/GunModel.java",
+    "old": "if (!rootTransform.isIdentity()) {",
+    "new": "if (!rootTransform.equals(Transformation.identity())) {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/model/ForgedSwordModel.java",
+    "old": "if (!rootTransform.isIdentity()) {",
+    "new": "if (!rootTransform.equals(Transformation.identity())) {"
+  }
+]

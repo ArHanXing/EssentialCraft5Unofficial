@@ -1,0 +1,12 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/client/vfx/VfxShaders.java",
+    "old": "event.registerShader(new ShaderInstance(event.getResourceProvider(), EssentialCraft5.id(\"vfx\"),\n                    DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP),",
+    "new": "event.registerShader(EssentialCraft5.id(\"vfx\"), DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/vfx/VfxShaders.java",
+    "old": "event.registerShader(new ShaderInstance(event.getResourceProvider(), EssentialCraft5.id(\"vfx_distort\"),\n                    DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP),",
+    "new": "event.registerShader(EssentialCraft5.id(\"vfx_distort\"), DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP,"
+  }
+]

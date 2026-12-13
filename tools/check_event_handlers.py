@@ -18,7 +18,8 @@ import os
 import re
 import sys
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'java')
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+ROOTS = [os.path.join(REPO, m, 'src', 'main', 'java') for m in ('common', 'forge')]
 
 CLASS_RE = re.compile(r'\b(?:class|record|enum|interface)\s+(\w+)')
 HANDLER_RE = re.compile(
@@ -49,7 +50,8 @@ def class_spans(text):
 
 def main() -> int:
     handlers = collections.defaultdict(list)
-    for path in glob.glob(os.path.join(ROOT, '**', '*.java'), recursive=True):
+    paths = [(root, path) for root in ROOTS for path in glob.glob(os.path.join(root, '**', '*.java'), recursive=True)]
+    for root, path in paths:
         with open(path, encoding='utf-8') as f:
             text = f.read()
         spans = class_spans(text)
@@ -62,7 +64,7 @@ def main() -> int:
                 continue
             owner = max(owners)[1]
             event = m.group(2).split('.')[-1].split('<')[0]
-            handlers[(package, owner, m.group(1), event)].append(os.path.relpath(path, ROOT))
+            handlers[(package, owner, m.group(1), event)].append(os.path.relpath(path, root))
     clashes = {key: files for key, files in handlers.items() if len(files) > 1}
     for (package, owner, method, event), files in sorted(clashes.items()):
         print(f'撞名：{package}.{owner}.{method}({event}) 出现在 {", ".join(sorted(files))}——只有一个会被调用，改类名')
