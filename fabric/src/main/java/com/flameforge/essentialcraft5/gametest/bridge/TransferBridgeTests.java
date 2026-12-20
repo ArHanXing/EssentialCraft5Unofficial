@@ -38,6 +38,8 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.material.Fluids;
 import team.reborn.energy.api.EnergyStorage;
 
@@ -50,6 +52,25 @@ public final class TransferBridgeTests {
     private static final BlockPos POS = new BlockPos(2, 1, 2);
 
     private TransferBridgeTests() {
+    }
+
+    @GameTest(template = "empty")
+    public static void chestLifecycleHasConcreteMethods(GameTestHelper helper) {
+        try {
+            BlockEntity.class.getDeclaredMethod("onLoad");
+            BlockEntity.class.getDeclaredMethod("invalidateCaps");
+        } catch (NoSuchMethodException e) {
+            helper.fail("方块实体缺少类实现：" + e.getMessage());
+        }
+        var chest = new ChestBlockEntity(BlockPos.ZERO, Blocks.CHEST.defaultBlockState());
+        chest.setItem(0, new ItemStack(Items.STONE, 7));
+        chest.onLoad();
+        chest.onChunkUnloaded();
+        chest.invalidateCaps();
+        chest.onLoad();
+        helper.assertTrue(chest.getItem(0).is(Items.STONE) && chest.getItem(0).getCount() == 7,
+                "箱子卸载再加载不应丢失物品");
+        helper.succeed();
     }
 
     private static Storage<ItemVariant> storage(GameTestHelper helper) {

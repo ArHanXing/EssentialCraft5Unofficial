@@ -1,6 +1,7 @@
 import groovy.json.JsonSlurper
 import java.util.regex.Matcher
 
+version = mod_version
 apply plugin: 'fabric-loom'
 
 base { archivesName = "${rootProject.name}-fabric-${minecraft_version}" }
@@ -102,6 +103,12 @@ def gameTestRegistrationTest = tasks.register('gameTestRegistrationTest', JavaEx
     mainClass = 'com.flameforge.essentialcraft5.shim.gametest.GameTestRegistrationTest'
 }
 
+def sealHooksTest = tasks.register('sealHooksTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.entity.boss.seal.SealHooksTest'
+}
+
 def transferScopeTest = tasks.register('transferScopeTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
@@ -133,6 +140,12 @@ def objModelTest = tasks.register('objModelTest', JavaExec) {
     args rootProject.projectDir.absolutePath
 }
 
+def dimensionEffectsTest = tasks.register('dimensionEffectsTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.client.DimensionEffectsTest'
+}
+
 def blockLayersTest = tasks.register('blockLayersTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
@@ -140,7 +153,7 @@ def blockLayersTest = tasks.register('blockLayersTest', JavaExec) {
     args rootProject.projectDir.absolutePath
 }
 
-tasks.named('check') { dependsOn trinketSlotsTest, objModelTest, blockLayersTest, protocolCheckTest, simpleChannelTest, transferScopeTest, genericEventTest, gameTestRegistrationTest, capabilityTest }
+tasks.named('check') { dependsOn trinketSlotsTest, objModelTest, blockLayersTest, protocolCheckTest, simpleChannelTest, transferScopeTest, genericEventTest, gameTestRegistrationTest, capabilityTest, sealHooksTest, dimensionEffectsTest }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 

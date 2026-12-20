@@ -1,18 +1,36 @@
 package com.flameforge.essentialcraft5.gametest.bridge;
 
 import com.flameforge.essentialcraft5.registry.ECEffects;
+import com.flameforge.essentialcraft5.registry.ECHoannaHazards;
 import com.flameforge.essentialcraft5.shim.gametest.GameTestHolder;
 import com.flameforge.essentialcraft5.shim.gametest.PrefixGameTestTemplate;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.Items;
 
 @GameTestHolder("essentialcraft5")
 @PrefixGameTestTemplate(false)
 public final class LegacyEffectTests {
     private LegacyEffectTests() {
+    }
+
+    @GameTest(template = "empty")
+    public static void milkKeepsEffectOverrides(GameTestHelper helper) {
+        try {
+            MobEffect.class.getDeclaredMethod("getCurativeItems");
+        } catch (NoSuchMethodException e) {
+            helper.fail("解药列表缺少类实现：" + e.getMessage());
+        }
+        var cures = MobEffects.MOVEMENT_SPEED.getCurativeItems();
+        helper.assertTrue(cures.size() == 1 && cures.get(0).is(Items.MILK_BUCKET), "牛奶应能解除速度");
+        cures.clear();
+        helper.assertTrue(MobEffects.MOVEMENT_SPEED.getCurativeItems().size() == 1, "每次查询应返回独立列表");
+        helper.assertTrue(ECHoannaHazards.RADIATION.get().getCurativeItems().isEmpty(), "辐射仍然没有解药");
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

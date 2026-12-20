@@ -1,5 +1,15 @@
 [
   {
+    "file": "com/flameforge/essentialcraft5/client/hoanna/HoannaEffects.java",
+    "old": "public boolean renderSky(",
+    "new": "public boolean ec5$renderSky("
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/hoanna/HoannaEffects.java",
+    "old": "public void adjustLightmapColors(",
+    "new": "public void ec5$adjustLightmapColors("
+  },
+  {
     "file": "com/flameforge/essentialcraft5/client/guide/GuideScale.java",
     "old": "import net.minecraft.client.gui.Gui;\n",
     "new": ""

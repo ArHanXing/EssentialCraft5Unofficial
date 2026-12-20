@@ -16,6 +16,17 @@ abstract class BlockEntityCapabilitiesMixin implements ICapabilityProviderImpl, 
     // 奇数表示已加载，每次进出区块都让旧连接失效。
     @Unique private long ec5$epoch;
 
+    // Porting Lib 的同名默认方法为空。这里保留能力的恢复和失效，子类仍可覆写。
+    @Override
+    public void onLoad() {
+        IForgeBlockEntity.super.onLoad();
+    }
+
+    @Override
+    public void invalidateCaps() {
+        ICapabilityProviderImpl.super.invalidateCaps();
+    }
+
     @Override
     public long ec5$epoch() {
         return ec5$epoch;
