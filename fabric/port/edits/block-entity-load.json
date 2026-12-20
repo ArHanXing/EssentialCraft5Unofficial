@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/ForceDomeBlockEntity.java",
+    "old": "public void onLoad() {\n        super.onLoad();",
+    "new": "public void ec5$onLoad() {\n        super.ec5$onLoad();"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/LeyCondenserBlockEntity.java",
+    "old": "public void onLoad() {\n        super.onLoad();",
+    "new": "public void ec5$onLoad() {\n        super.ec5$onLoad();"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/NestCoreBlockEntity.java",
+    "old": "public void onLoad() {\n        super.onLoad();",
+    "new": "public void ec5$onLoad() {\n        super.ec5$onLoad();"
+  }
+]

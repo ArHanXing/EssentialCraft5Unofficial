@@ -1,6 +1,10 @@
 package com.flameforge.essentialcraft5.gametest.bridge;
 
 import com.flameforge.essentialcraft5.registry.ECEffects;
+import com.flameforge.essentialcraft5.registry.ECHoannaHazards;
+import com.flameforge.essentialcraft5.shim.common.EffectCure;
+import com.flameforge.essentialcraft5.shim.common.EffectCures;
+import com.flameforge.essentialcraft5.shim.common.extensions.IMobEffectExtension;
 import com.flameforge.essentialcraft5.shim.gametest.GameTestHolder;
 import com.flameforge.essentialcraft5.shim.gametest.PrefixGameTestTemplate;
 import net.minecraft.gametest.framework.GameTest;
@@ -9,10 +13,32 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
+
 @GameTestHolder("essentialcraft5")
 @PrefixGameTestTemplate(false)
 public final class LegacyEffectTests {
     private LegacyEffectTests() {
+    }
+
+    @GameTest(template = "empty")
+    public static void isolatedEffectCures(GameTestHelper helper) {
+        helper.assertFalse(Arrays.stream(IMobEffectExtension.class.getMethods())
+                .anyMatch(method -> method.getName().equals("fillEffectCures")), "解药扩展不能占用通用入口");
+        checkCures(helper, new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200), EffectCures.DEFAULT_CURES);
+        checkCures(helper, new MobEffectInstance(MobEffects.POISON, 200),
+                Set.of(EffectCures.MILK, EffectCures.HONEY, EffectCures.PROTECTED_BY_TOTEM));
+        checkCures(helper, new MobEffectInstance(ECHoannaHazards.RADIATION, 200),
+                Set.of(EffectCures.PROTECTED_BY_TOTEM));
+        helper.succeed();
+    }
+
+    private static void checkCures(GameTestHelper helper, MobEffectInstance effect, Set<EffectCure> expected) {
+        Set<EffectCure> actual = new HashSet<>();
+        effect.getEffect().value().ec5$fillEffectCures(actual, effect);
+        helper.assertTrue(actual.equals(expected), "效果的解药不匹配 " + effect + " " + actual);
     }
 
     @GameTest(template = "empty")

@@ -13,7 +13,7 @@ public interface IBlockEntityExtension {
         return ModelData.EMPTY;
     }
 
-    default void onLoad() {
+    default void ec5$onLoad() {
         invalidateCapabilities();
     }
 

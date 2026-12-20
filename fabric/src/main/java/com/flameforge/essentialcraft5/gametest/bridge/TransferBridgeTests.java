@@ -7,8 +7,11 @@ import com.flameforge.essentialcraft5.blockentity.MRUConverterBlockEntity;
 import com.flameforge.essentialcraft5.blockentity.MagmaticSmelteryBlockEntity;
 import com.flameforge.essentialcraft5.registry.ECConverters;
 import com.flameforge.essentialcraft5.registry.ECCrafter;
+import com.flameforge.essentialcraft5.registry.ECHoannaFramework;
 import com.flameforge.essentialcraft5.registry.ECMagmatic;
 import com.flameforge.essentialcraft5.registry.ECStorage;
+import com.flameforge.essentialcraft5.shim.capabilities.CapabilityLifetime;
+import com.flameforge.essentialcraft5.shim.common.extensions.IBlockEntityExtension;
 import com.flameforge.essentialcraft5.shim.capabilities.BlockCapabilityCache;
 import com.flameforge.essentialcraft5.shim.capabilities.Capabilities;
 import com.flameforge.essentialcraft5.shim.core.transfer.ExternalEnergy;
@@ -63,6 +66,31 @@ public final class TransferBridgeTests {
         var found = ItemStorage.SIDED.find(helper.getLevel(), helper.absolutePos(POS), Direction.UP);
         helper.assertTrue(found != null, "找不到机器的物品接口");
         return found;
+    }
+
+    @GameTest(template = "empty")
+    public static void isolatedBlockEntityLoad(GameTestHelper helper) {
+        for (var method : IBlockEntityExtension.class.getMethods()) {
+            helper.assertTrue(!method.getName().equals("onLoad") || method.getParameterCount() != 0,
+                    "不要向所有方块实体注入通用的 onLoad()");
+        }
+        for (var block : java.util.List.of(Blocks.CHEST, ECHoannaFramework.NEST_CORE.get())) {
+            helper.setBlock(POS, block);
+            var entity = helper.getLevel().getBlockEntity(helper.absolutePos(POS));
+            helper.assertTrue(entity != null, "缺少方块实体：" + block);
+            CapabilityLifetime.load(entity);
+            var first = CapabilityLifetime.available(entity);
+            CapabilityLifetime.load(entity);
+            helper.assertTrue(first.getAsBoolean(), "重复加载不应使接口失效：" + block);
+            CapabilityLifetime.unload(entity);
+            helper.assertTrue(!first.getAsBoolean(), "卸载后接口仍可用：" + block);
+            CapabilityLifetime.load(entity);
+            var second = CapabilityLifetime.available(entity);
+            helper.assertTrue(!first.getAsBoolean() && second.getAsBoolean(), "重载应只启用新接口：" + block);
+            helper.setBlock(POS, Blocks.AIR);
+            helper.assertTrue(!second.getAsBoolean(), "移除后接口仍可用：" + block);
+        }
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

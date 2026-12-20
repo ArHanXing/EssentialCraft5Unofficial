@@ -38,7 +38,7 @@ public interface CapabilityLifetime {
             lifetime.ec5$setLoaded(true);
             // 其他方块实体可能已有同名回调，只更新它们的传输接口。
             if (local(entity)) {
-                entity.onLoad();
+                entity.ec5$onLoad();
             } else {
                 invalidate(entity);
             }

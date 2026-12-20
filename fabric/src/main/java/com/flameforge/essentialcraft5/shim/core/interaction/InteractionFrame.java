@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.flameforge.essentialcraft5.shim.common.EffectCure;
+import com.flameforge.essentialcraft5.shim.common.PortingLibCures;
 import com.flameforge.essentialcraft5.shim.event.ItemAttributeModifierEvent;
 import com.flameforge.essentialcraft5.shim.event.entity.player.PlayerInteractEvent;
 import net.minecraft.core.BlockPos;
@@ -109,11 +110,14 @@ public final class InteractionFrame implements AutoCloseable {
         if (entity.level().isClientSide) {
             return false;
         }
+        if (PortingLibCures.isLoaded()) {
+            return PortingLibCures.remove(entity, cure);
+        }
         boolean changed = false;
         Set<EffectCure> cures = new LinkedHashSet<>();
         for (MobEffectInstance active : List.copyOf(entity.getActiveEffects())) {
             cures.clear();
-            active.getEffect().value().fillEffectCures(cures, active);
+            active.getEffect().value().ec5$fillEffectCures(cures, active);
             if (cures.contains(cure)) {
                 changed |= entity.removeEffect(active.getEffect());
             }

@@ -29,7 +29,7 @@ public final class RegisterDimensionSpecialEffectsEvent extends Event {
         float distance = context.gameRenderer().getRenderDistance();
         float tick = context.tickCounter().getGameTimeDeltaPartialTick(false);
         Runnable setupFog = () -> FogRenderer.setupFog(camera, FogRenderer.FogMode.FOG_SKY, distance, foggy, tick);
-        ((IDimensionSpecialEffectsExtension) effects).renderSky(context.world(), (int) context.world().getGameTime(),
+        ((IDimensionSpecialEffectsExtension) effects).ec5$renderSky(context.world(), (int) context.world().getGameTime(),
                 tick, context.positionMatrix(), camera, context.projectionMatrix(), foggy, setupFog);
     }
 }

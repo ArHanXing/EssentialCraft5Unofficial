@@ -1,0 +1,17 @@
+[
+  {
+    "file": "com/flameforge/essentialcraft5/effect/RadiationEffect.java",
+    "old": "extends MobEffect {",
+    "new": "extends com.flameforge.essentialcraft5.shim.core.damage.CureAwareEffect {"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/effect/RadiationEffect.java",
+    "old": "public void fillEffectCures(",
+    "new": "public void ec5$fillEffectCures("
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/HoannaHazardsTests.java",
+    "old": "RADIATION.get().fillEffectCures(",
+    "new": "RADIATION.get().ec5$fillEffectCures("
+  }
+]

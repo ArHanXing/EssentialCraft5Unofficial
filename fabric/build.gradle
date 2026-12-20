@@ -120,6 +120,12 @@ def objModelTest = tasks.register('objModelTest', JavaExec) {
     args rootProject.projectDir.absolutePath
 }
 
+def dimensionEffectsTest = tasks.register('dimensionEffectsTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.shim.client.DimensionEffectsTest'
+}
+
 def blockLayersTest = tasks.register('blockLayersTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
@@ -127,7 +133,7 @@ def blockLayersTest = tasks.register('blockLayersTest', JavaExec) {
     args rootProject.projectDir.absolutePath
 }
 
-tasks.named('check') { dependsOn trinketSlotsTest, objModelTest, blockLayersTest, transferScopeTest, protocolCheckTest, genericEventTest, gameTestRegistrationTest, sealHooksTest }
+tasks.named('check') { dependsOn trinketSlotsTest, objModelTest, blockLayersTest, transferScopeTest, protocolCheckTest, genericEventTest, gameTestRegistrationTest, sealHooksTest, dimensionEffectsTest }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 

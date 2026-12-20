@@ -48,5 +48,15 @@
     "file": "com/flameforge/essentialcraft5/dev/GuiAudit.java",
     "old": "public int drawString(Font font, FormattedCharSequence text, float x, float y, int color, boolean shadow)",
     "new": "public int drawString(Font font, FormattedCharSequence text, int x, int y, int color, boolean shadow)"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/hoanna/HoannaEffects.java",
+    "old": "public boolean renderSky(",
+    "new": "public boolean ec5$renderSky("
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/client/hoanna/HoannaEffects.java",
+    "old": "public void adjustLightmapColors(",
+    "new": "public void ec5$adjustLightmapColors("
   }
 ]

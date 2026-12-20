@@ -16,7 +16,7 @@ public abstract class LightTextureMixin {
     private float ec5$lightmap(float nightVision, float tick, @Local ClientLevel level, @Local(index = 3) float skyDarken,
                                @Local(index = 11) float flicker, @Local(index = 15) float skyLight,
                                @Local(index = 14) int block, @Local(index = 13) int sky, @Local(index = 12) Vector3f rgb) {
-        ((IDimensionSpecialEffectsExtension) level.effects()).adjustLightmapColors(level, tick, skyDarken, flicker, skyLight,
+        ((IDimensionSpecialEffectsExtension) level.effects()).ec5$adjustLightmapColors(level, tick, skyDarken, flicker, skyLight,
                 block, sky, rgb);
         return nightVision;
     }
