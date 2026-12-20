@@ -7,6 +7,7 @@ import com.flameforge.essentialcraft5.shim.event.EventHooks;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -99,7 +100,15 @@ public interface IItemStackExtension {
 
     default int getBurnTime(RecipeType<?> recipeType) {
         ItemStack stack = (ItemStack) this;
-        return stack.isEmpty() ? 0 : stack.getItem().getBurnTime(stack, recipeType);
+        if (stack.isEmpty()) {
+            return 0;
+        }
+        int ticks = stack.getItem().getBurnTime(stack, recipeType);
+        if (ticks < 0) {
+            throw new IllegalStateException("Stack of item " + BuiltInRegistries.ITEM.getKey(stack.getItem())
+                    + " has a negative burn time");
+        }
+        return ticks;
     }
 
     default boolean hasCraftingRemainingItem() {

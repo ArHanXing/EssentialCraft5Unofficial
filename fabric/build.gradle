@@ -1,6 +1,7 @@
 import groovy.json.JsonSlurper
 import java.util.regex.Matcher
 
+version = mod_version
 apply plugin: 'fabric-loom'
 
 base { archivesName = "${rootProject.name}-fabric-${minecraft_version}" }
@@ -88,6 +89,12 @@ def gameTestRegistrationTest = tasks.register('gameTestRegistrationTest', JavaEx
     mainClass = 'com.flameforge.essentialcraft5.shim.gametest.GameTestRegistrationTest'
 }
 
+def sealHooksTest = tasks.register('sealHooksTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.flameforge.essentialcraft5.entity.boss.seal.SealHooksTest'
+}
+
 def protocolCheckTest = tasks.register('protocolCheckTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
@@ -120,7 +127,7 @@ def blockLayersTest = tasks.register('blockLayersTest', JavaExec) {
     args rootProject.projectDir.absolutePath
 }
 
-tasks.named('check') { dependsOn trinketSlotsTest, objModelTest, blockLayersTest, transferScopeTest, protocolCheckTest, genericEventTest, gameTestRegistrationTest }
+tasks.named('check') { dependsOn trinketSlotsTest, objModelTest, blockLayersTest, transferScopeTest, protocolCheckTest, genericEventTest, gameTestRegistrationTest, sealHooksTest }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 

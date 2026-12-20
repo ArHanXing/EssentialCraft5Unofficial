@@ -5,20 +5,113 @@ import com.flameforge.essentialcraft5.item.EssentialTool;
 import com.flameforge.essentialcraft5.registry.ECComputer;
 import com.flameforge.essentialcraft5.registry.ECDecorations;
 import com.flameforge.essentialcraft5.registry.ECEssentialTools;
+import com.flameforge.essentialcraft5.registry.ECHomewardCompass;
 import com.flameforge.essentialcraft5.shim.core.item.ItemHooks;
 import com.flameforge.essentialcraft5.shim.gametest.GameTestHolder;
 import com.flameforge.essentialcraft5.shim.gametest.PrefixGameTestTemplate;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 
 @GameTestHolder("essentialcraft5")
 @PrefixGameTestTemplate(false)
 public final class ItemExtensionBridgeTests {
     private ItemExtensionBridgeTests() {
+    }
+
+    @GameTest(template = "empty")
+    public static void overlappingExtensionsHaveConcreteMethods(GameTestHelper helper) {
+        // 只调用一次无法发现退回接口默认实现的情况，单模组环境下它仍然能运行。
+        try {
+            Item.class.getDeclaredMethod("shouldCauseReequipAnimation", ItemStack.class, ItemStack.class, boolean.class);
+            Item.class.getDeclaredMethod("getEnchantmentLevel", ItemStack.class, Holder.class);
+            Item.class.getDeclaredMethod("getBurnTime", ItemStack.class, RecipeType.class);
+            Item.class.getDeclaredMethod("onItemUseFirst", ItemStack.class, UseOnContext.class);
+            Item.class.getDeclaredMethod("getFoodProperties", ItemStack.class, LivingEntity.class);
+            Item.class.getDeclaredMethod("onDroppedByPlayer", ItemStack.class, Player.class);
+            ItemStack.class.getDeclaredMethod("getBurnTime", RecipeType.class);
+            ItemStack.class.getDeclaredMethod("onItemUseFirst", UseOnContext.class);
+            ItemStack.class.getDeclaredMethod("onDroppedByPlayer", Player.class);
+            ItemStack.class.getDeclaredMethod("getEnchantmentLevel", Holder.class);
+        } catch (NoSuchMethodException e) {
+            helper.fail("扩展方法缺少类实现：" + e.getMessage());
+        }
+        ItemStack apple = new ItemStack(Items.APPLE);
+        helper.assertTrue(!Items.APPLE.shouldCauseReequipAnimation(apple, apple, false)
+                && Items.APPLE.shouldCauseReequipAnimation(apple, apple.copy(), false), "普通物品应沿用原有抬手判定");
+        helper.assertTrue(apple.getFoodProperties(null) == apple.get(DataComponents.FOOD)
+                && apple.onDroppedByPlayer(null), "普通食物仍可食用和丢弃");
+        var sharpness = helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(Enchantments.SHARPNESS);
+        ItemStack sword = new ItemStack(Items.IRON_SWORD);
+        sword.enchant(sharpness, 2);
+        helper.assertTrue(sword.getEnchantmentLevel(sharpness) == 2, "未封印的剑应保留附魔等级");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void negativeBurnTimeIsRejected(GameTestHelper helper) {
+        // 注册表会把负值当成移除，仅在本次同步调用期间模拟异常燃料值。
+        var fuels = AbstractFurnaceBlockEntity.getFuel();
+        Integer previous = fuels.put(Items.BARRIER, -1);
+        try {
+            new ItemStack(Items.BARRIER).getBurnTime(RecipeType.SMELTING);
+            helper.fail("燃烧时间为负时应拒绝该燃料");
+        } catch (IllegalStateException e) {
+            helper.assertTrue(e.getMessage().contains("minecraft:barrier"), "燃料错误应标明物品");
+        } finally {
+            if (previous == null) {
+                fuels.remove(Items.BARRIER);
+            } else {
+                fuels.put(Items.BARRIER, previous);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void firstUseCountsOnlyOnceAfterPermissionCheck(GameTestHelper helper) {
+        var player = ProtectionFrameworkTests.realPlayer(helper);
+        var compass = new ItemStack(ECHomewardCompass.HOMEWARD_COMPASS.get());
+        var stat = Stats.ITEM_USED.get(compass.getItem());
+        player.setItemInHand(InteractionHand.MAIN_HAND, compass);
+        BlockPos floor = new BlockPos(2, 1, 2);
+        helper.setBlock(floor, Blocks.STONE);
+        BlockPos pos = helper.absolutePos(floor);
+        var context = new UseOnContext(player, InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0.5, 0), Direction.UP, pos, false));
+        player.setGameMode(GameType.SURVIVAL);
+        helper.assertTrue(compass.onItemUseFirst(context) == InteractionResult.PASS
+                && player.getStats().getValue(stat) == 0, "未潜行时应放行且不计使用次数");
+        player.setShiftKeyDown(true);
+        player.setGameMode(GameType.ADVENTURE);
+        helper.assertTrue(compass.onItemUseFirst(context) == InteractionResult.PASS
+                && player.getStats().getValue(stat) == 0, "冒险模式下无权绑定时不应计数");
+        player.setGameMode(GameType.SURVIVAL);
+        helper.assertTrue(compass.onItemUseFirst(context) == InteractionResult.CONSUME
+                && player.getStats().getValue(stat) == 1, "服务端绑定成功应只计一次");
+        helper.succeed();
     }
 
     @GameTest(template = "empty")
