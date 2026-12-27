@@ -79,8 +79,6 @@ public final class ClientEvents {
         ClientTickEvents.END_CLIENT_TICK.register(client -> GAME_BUS.post(new ClientTickEvent.Post()));
         ClientPlayConnectionEvents.JOIN.register((listener, sender, client) ->
                 GAME_BUS.post(new ClientPlayerNetworkEvent.LoggingIn()));
-        ClientPlayConnectionEvents.DISCONNECT.register((listener, client) ->
-                GAME_BUS.post(new ClientPlayerNetworkEvent.LoggingOut()));
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) ->
                 !GAME_BUS.post(new ClientChatReceivedEvent.System(message, overlay)).isCanceled());
     }

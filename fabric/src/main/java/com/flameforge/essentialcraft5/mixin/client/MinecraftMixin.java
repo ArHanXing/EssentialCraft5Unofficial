@@ -3,12 +3,14 @@ package com.flameforge.essentialcraft5.mixin.client;
 import com.flameforge.essentialcraft5.shim.client.event.InputEvent;
 import com.flameforge.essentialcraft5.shim.client.event.ScreenEvent;
 import com.flameforge.essentialcraft5.shim.core.ShimLoading;
+import com.flameforge.essentialcraft5.shim.core.wire.ClientPlayerEvents;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +24,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Minecraft.class)
 public abstract class MinecraftMixin {
     @Shadow public LocalPlayer player;
+
+    // Fabric 的换世界事件跳过 null。这里与渲染同步，避免在 Netty 断线回调中释放资源或把清理拖到下次登录。
+    @Inject(method = "updateLevelInEngines", at = @At("HEAD"), require = 1)
+    private void ec5$levelCleared(ClientLevel level, CallbackInfo ci) {
+        if (level == null) {
+            ClientPlayerEvents.onLevelCleared();
+        }
+    }
 
     @Inject(method = "setScreen", at = @At("HEAD"), cancellable = true, require = 1)
     private void ec5$opening(Screen screen, CallbackInfo ci) {

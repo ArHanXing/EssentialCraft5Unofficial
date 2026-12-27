@@ -13,5 +13,55 @@
     "file": "com/flameforge/essentialcraft5/blockentity/NestCoreBlockEntity.java",
     "old": "public void onLoad() {\n        super.onLoad();",
     "new": "public void ec5$onLoad() {\n        super.ec5$onLoad();"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MimicBlockEntity.java",
+    "old": "public void onDataPacket(",
+    "new": "public void ec5$onDataPacket("
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MimicBlockEntity.java",
+    "old": "public void handleUpdateTag(",
+    "new": "public void ec5$handleUpdateTag("
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MimicBlockEntity.java",
+    "old": "super.handleUpdateTag(",
+    "new": "super.ec5$handleUpdateTag("
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/MagicalChestBlockEntity.java",
+    "old": "public void handleUpdateTag(",
+    "new": "public void ec5$handleUpdateTag("
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/blockentity/EnrichmentControllerBlockEntity.java",
+    "old": "public void handleUpdateTag(",
+    "new": "public void ec5$handleUpdateTag("
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/MachineAmbienceTests.java",
+    "old": "                    copy.handleUpdateTag(tag,",
+    "new": "                    copy.ec5$handleUpdateTag(tag,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/MachineAmbienceTests.java",
+    "old": "\n        copy.handleUpdateTag(tag,",
+    "new": "\n        copy.ec5$handleUpdateTag(tag,"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/MachineAmbienceTests.java",
+    "old": "copy.handleUpdateTag(new CompoundTag(),",
+    "new": "copy.ec5$handleUpdateTag(new CompoundTag(),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/MirrorTests.java",
+    "old": "client.onDataPacket(null, ClientboundBlockEntityDataPacket.create(mirror),",
+    "new": "client.ec5$onDataPacket(null, ClientboundBlockEntityDataPacket.create(mirror),"
+  },
+  {
+    "file": "com/flameforge/essentialcraft5/gametest/MirrorTests.java",
+    "old": "client.onDataPacket(null, packet,",
+    "new": "client.ec5$onDataPacket(null, packet,"
   }
 ]

@@ -20,9 +20,9 @@ abstract class BlockEntityPacketMixin {
         }
         ClientPacketListener listener = (ClientPacketListener) (Object) this;
         if (receiver instanceof BlockEntityUpdates.WithPacket handler) {
-            handler.onDataPacket(listener.getConnection(), packet, listener.registryAccess());
+            handler.ec5$onDataPacket(listener.getConnection(), packet, listener.registryAccess());
         } else {
-            receiver.handleUpdateTag(packet.getTag(), listener.registryAccess());
+            receiver.ec5$handleUpdateTag(packet.getTag(), listener.registryAccess());
         }
         ci.cancel();
     }

@@ -14,22 +14,22 @@ public interface IBlockEntityExtension {
     }
 
     default void ec5$onLoad() {
-        invalidateCapabilities();
+        ec5$invalidateCapabilities();
     }
 
     default void onChunkUnloaded() {
-        invalidateCapabilities();
+        ec5$invalidateCapabilities();
     }
 
-    default void invalidateCapabilities() {
+    default void ec5$invalidateCapabilities() {
         CapabilityLifetime.invalidate((BlockEntity) this);
     }
 
-    default void handleUpdateTag(CompoundTag tag, HolderLookup.Provider provider) {
+    default void ec5$handleUpdateTag(CompoundTag tag, HolderLookup.Provider provider) {
         ((BlockEntity) this).loadWithComponents(tag, provider);
     }
 
-    default void onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider provider) {
+    default void ec5$onDataPacket(Connection connection, ClientboundBlockEntityDataPacket packet, HolderLookup.Provider provider) {
         if (!packet.getTag().isEmpty()) {
             ((BlockEntity) this).loadWithComponents(packet.getTag(), provider);
         }

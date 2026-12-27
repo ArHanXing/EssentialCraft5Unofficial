@@ -2,9 +2,12 @@ package com.flameforge.essentialcraft5.gametest.bridge;
 
 import com.flameforge.essentialcraft5.api.ECCapabilities;
 import com.flameforge.essentialcraft5.blockentity.CrafterBlockEntity;
+import com.flameforge.essentialcraft5.blockentity.EnrichmentControllerBlockEntity;
+import com.flameforge.essentialcraft5.blockentity.MagicalChestBlockEntity;
 import com.flameforge.essentialcraft5.blockentity.MagicalDisplayBlockEntity;
 import com.flameforge.essentialcraft5.blockentity.MRUConverterBlockEntity;
 import com.flameforge.essentialcraft5.blockentity.MagmaticSmelteryBlockEntity;
+import com.flameforge.essentialcraft5.blockentity.MimicBlockEntity;
 import com.flameforge.essentialcraft5.registry.ECConverters;
 import com.flameforge.essentialcraft5.registry.ECCrafter;
 import com.flameforge.essentialcraft5.registry.ECHoannaFramework;
@@ -36,6 +39,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
@@ -43,11 +47,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HopperBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluids;
 import team.reborn.energy.api.EnergyStorage;
 import team.reborn.energy.api.base.SimpleEnergyStorage;
@@ -90,6 +96,48 @@ public final class TransferBridgeTests {
             helper.setBlock(POS, Blocks.AIR);
             helper.assertTrue(!second.getAsBoolean(), "移除后接口仍可用：" + block);
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void isolatedBlockEntityUpdates(GameTestHelper helper) {
+        // 即使基类直接实现了同名方法，按声明类识别覆写的其他模组也会误接管所有更新包。
+        for (var owner : java.util.List.of(IBlockEntityExtension.class, BlockEntity.class,
+                MimicBlockEntity.class, MagicalChestBlockEntity.class, EnrichmentControllerBlockEntity.class)) {
+            for (var method : owner.getDeclaredMethods()) {
+                switch (method.getName()) {
+                    case "handleUpdateTag", "onDataPacket", "invalidateCapabilities" ->
+                            helper.fail("方块实体更新方法未隔离：" + method);
+                }
+            }
+        }
+        helper.setBlock(POS, Blocks.SPAWNER);
+        var spawner = helper.getBlockEntity(POS);
+        var registries = helper.getLevel().registryAccess();
+        var name = Component.literal("test");
+        spawner.setComponents(DataComponentMap.builder().set(DataComponents.CUSTOM_NAME, name).build());
+        var tag = spawner.saveWithoutMetadata(registries);
+        spawner.setComponents(DataComponentMap.EMPTY);
+        tag.putShort("Delay", (short) 321);
+        spawner.ec5$handleUpdateTag(tag, registries);
+        helper.assertTrue(spawner.getUpdateTag(registries).getShort("Delay") == 321
+                        && name.equals(spawner.components().get(DataComponents.CUSTOM_NAME)),
+                "区块更新应同时读入刷怪延迟和组件");
+
+        tag.putShort("Delay", (short) 123);
+        spawner.setComponents(DataComponentMap.EMPTY);
+        spawner.ec5$onDataPacket(null, ClientboundBlockEntityDataPacket.create(spawner, (be, lookup) -> tag), registries);
+        spawner.ec5$onDataPacket(null, ClientboundBlockEntityDataPacket.create(spawner, (be, lookup) -> new CompoundTag()), registries);
+        helper.assertTrue(spawner.getUpdateTag(registries).getShort("Delay") == 123
+                        && name.equals(spawner.components().get(DataComponents.CUSTOM_NAME)),
+                "单独更新包应读入数据和组件，默认处理应忽略空包");
+
+        CapabilityLifetime.load(spawner);
+        var old = CapabilityLifetime.available(spawner);
+        helper.assertTrue(old.getAsBoolean(), "加载后刷怪笼接口应可用");
+        spawner.ec5$invalidateCapabilities();
+        helper.assertTrue(!old.getAsBoolean() && CapabilityLifetime.available(spawner).getAsBoolean(),
+                "作废缓存不能卸载刷怪笼或复用旧接口");
         helper.succeed();
     }
 

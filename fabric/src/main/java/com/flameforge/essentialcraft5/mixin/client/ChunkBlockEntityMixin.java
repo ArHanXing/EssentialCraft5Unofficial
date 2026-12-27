@@ -18,7 +18,7 @@ abstract class ChunkBlockEntityMixin {
             require = 1)
     private void ec5$applyChunkTag(BlockEntity entity, CompoundTag tag, HolderLookup.Provider registries, Operation<Void> original) {
         if (entity instanceof BlockEntityUpdates receiver) {
-            receiver.handleUpdateTag(tag, registries);
+            receiver.ec5$handleUpdateTag(tag, registries);
         } else {
             original.call(entity, tag, registries);
         }
