@@ -37,7 +37,7 @@
   },
   "message.essentialcraft5.hoanna.no_arrival_site": {
     "en": "There is nowhere to arrive on the Hoanna side right now; try again later",
-    "zh": "无法在海纳尔找到安全未知，过一会儿再试"
+    "zh": "无法在海纳尔找到安全位置，过一会儿再试"
   },
   "message.essentialcraft5.hoanna.returned_to_spawn": {
     "en": "No Gate to Hoanna nearby, so the wind carried you back to your spawn point",

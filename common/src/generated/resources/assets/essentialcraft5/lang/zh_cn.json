@@ -2430,7 +2430,7 @@
   "message.essentialcraft5.gun.overload_ready": "过载射线已充满，下一发将爆发",
   "message.essentialcraft5.hoanna.cooldown": "正在加载...",
   "message.essentialcraft5.hoanna.disabled": "海纳尔之门没有回应",
-  "message.essentialcraft5.hoanna.no_arrival_site": "无法在海纳尔找到安全未知，过一会儿再试",
+  "message.essentialcraft5.hoanna.no_arrival_site": "无法在海纳尔找到安全位置，过一会儿再试",
   "message.essentialcraft5.hoanna.returned_to_spawn": "附近没有海纳尔之门，「风」将你送回了重生点",
   "message.essentialcraft5.hoanna.riding": "请先下马",
   "message.essentialcraft5.hoanna_event.darkness.end": "光已回归！",
